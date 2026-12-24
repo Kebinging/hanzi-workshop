@@ -1,0 +1,2323 @@
+# Permanent word ids: hanzi|pinyin|id. Saved progress on every device points at these ids, so never change one.
+# New words are appended here by `npm run content`; commit this file with them.
+# Correcting a word's hanzi or pinyin: make the same correction on its line here and keep the id.
+# Removing a word: put "-" in front of its line, so the id is never given to another word.
+爱|ài|w_ai
+八|bā|w_ba
+爸爸|bà ba|w_baba
+杯子|bēi zi|w_beizi
+北京|běi jīng|w_beijing
+本|běn|w_ben
+不|bù|w_bu
+不客气|bú kè qi|w_bukeqi
+菜|cài|w_cai
+茶|chá|w_cha
+吃|chī|w_chi
+出租车|chū zū chē|w_chuzuche
+打电话|dǎ diàn huà|w_dadianhua
+大|dà|w_da
+的|de|w_de
+点|diǎn|w_dian
+电脑|diàn nǎo|w_diannao
+电视|diàn shì|w_dianshi
+电影|diàn yǐng|w_dianying
+东西|dōng xi|w_dongxi
+都|dōu|w_dou
+读|dú|w_du
+对不起|duì bu qǐ|w_duibuqi
+多|duō|w_duo
+多少|duō shao|w_duoshao
+儿子|ér zi|w_erzi
+二|èr|w_er
+饭店|fàn diàn|w_fandian
+飞机|fēi jī|w_feiji
+分钟|fēn zhōng|w_fenzhong
+高兴|gāo xìng|w_gaoxing
+个|gè|w_ge
+工作|gōng zuò|w_gongzuo
+狗|gǒu|w_gou
+汉语|hàn yǔ|w_hanyu
+好|hǎo|w_hao
+号|hào|w_hao_2
+喝|hē|w_he
+和|hé|w_he_2
+很|hěn|w_hen
+后面|hòu miàn|w_houmian
+回|huí|w_hui
+会|huì|w_hui_2
+几|jǐ|w_ji
+家|jiā|w_jia
+叫|jiào|w_jiao
+今天|jīn tiān|w_jintian
+九|jiǔ|w_jiu
+开|kāi|w_kai
+看|kàn|w_kan
+看见|kàn jiàn|w_kanjian
+块|kuài|w_kuai
+来|lái|w_lai
+老师|lǎo shī|w_laoshi
+了|le|w_le
+冷|lěng|w_leng
+里|lǐ|w_li
+六|liù|w_liu
+吗|ma|w_ma
+妈妈|mā ma|w_mama
+买|mǎi|w_mai
+猫|māo|w_mao
+没关系|méi guān xi|w_meiguanxi
+没有|méi yǒu|w_meiyou
+米饭|mǐ fàn|w_mifan
+名字|míng zi|w_mingzi
+明天|míng tiān|w_mingtian
+哪|nǎ|w_na
+哪儿|nǎr|w_nar
+那|nà|w_na_2
+呢|ne|w_ne
+能|néng|w_neng
+你|nǐ|w_ni
+你们|nǐ men|w_nimen
+年|nián|w_nian
+女儿|nǚ ér|w_nuer
+朋友|péng you|w_pengyou
+漂亮|piào liang|w_piaoliang
+苹果|píng guǒ|w_pingguo
+七|qī|w_qi
+前面|qián miàn|w_qianmian
+钱|qián|w_qian
+请|qǐng|w_qing
+去|qù|w_qu
+热|rè|w_re
+人|rén|w_ren
+认识|rèn shi|w_renshi
+三|sān|w_san
+商店|shāng diàn|w_shangdian
+上|shàng|w_shang
+上午|shàng wǔ|w_shangwu
+少|shǎo|w_shao
+谁|shéi|w_shei
+什么|shén me|w_shenme
+十|shí|w_shi
+时候|shí hou|w_shihou
+是|shì|w_shi_2
+书|shū|w_shu
+水|shuǐ|w_shui
+水果|shuǐ guǒ|w_shuiguo
+睡觉|shuì jiào|w_shuijiao
+说|shuō|w_shuo
+四|sì|w_si
+岁|suì|w_sui
+他|tā|w_ta
+她|tā|w_ta_2
+他们|tā men|w_tamen
+太|tài|w_tai
+天气|tiān qì|w_tianqi
+听|tīng|w_ting
+同学|tóng xué|w_tongxue
+喂|wèi|w_wei
+我|wǒ|w_wo
+我们|wǒ men|w_women
+五|wǔ|w_wu
+喜欢|xǐ huan|w_xihuan
+下|xià|w_xia
+下午|xià wǔ|w_xiawu
+下雨|xià yǔ|w_xiayu
+先生|xiān sheng|w_xiansheng
+现在|xiàn zài|w_xianzai
+想|xiǎng|w_xiang
+小|xiǎo|w_xiao
+小姐|xiǎo jiě|w_xiaojie
+些|xiē|w_xie
+写|xiě|w_xie_2
+谢谢|xiè xie|w_xiexie
+星期|xīng qī|w_xingqi
+学生|xué sheng|w_xuesheng
+学习|xué xí|w_xuexi
+学校|xué xiào|w_xuexiao
+一|yī|w_yi
+一点儿|yì diǎnr|w_yidianr
+衣服|yī fu|w_yifu
+医生|yī shēng|w_yisheng
+医院|yī yuàn|w_yiyuan
+椅子|yǐ zi|w_yizi
+有|yǒu|w_you
+月|yuè|w_yue
+在|zài|w_zai
+再见|zài jiàn|w_zaijian
+怎么|zěn me|w_zenme
+怎么样|zěn me yàng|w_zenmeyang
+这|zhè|w_zhe
+这儿|zhèr|w_zher
+那儿|nàr|w_nar_2
+中国|zhōng guó|w_zhongguo
+中午|zhōng wǔ|w_zhongwu
+住|zhù|w_zhu
+桌子|zhuō zi|w_zhuozi
+字|zì|w_zi
+昨天|zuó tiān|w_zuotian
+坐|zuò|w_zuo
+做|zuò|w_zuo_2
+手|shǒu|w_shou
+饭|fàn|w_fan
+打|dǎ|w_da_2
+学|xué|w_xue
+家里|jiā lǐ|w_jiali
+没|méi|w_mei
+杯|bēi|w_bei
+吧|ba|w_ba_2
+白|bái|w_bai
+百|bǎi|w_bai_2
+帮助|bāng zhù|w_bangzhu
+报纸|bào zhǐ|w_baozhi
+比|bǐ|w_bi
+别|bié|w_bie
+长|cháng|w_chang2
+唱歌|chàng gē|w_changge
+出|chū|w_chu
+穿|chuān|w_chuan
+次|cì|w_ci
+从|cóng|w_cong
+错|cuò|w_cuo
+打篮球|dǎ lán qiú|w_dalanqiu
+大家|dà jiā|w_dajia
+到|dào|w_dao
+得|de|w_de_comp
+等|děng|w_deng
+弟弟|dì di|w_didi
+第一|dì yī|w_diyi
+懂|dǒng|w_dong
+对|duì|w_dui
+房间|fáng jiān|w_fangjian
+非常|fēi cháng|w_feichang
+服务员|fú wù yuán|w_fuwuyuan
+高|gāo|w_gao
+告诉|gào su|w_gaosu
+哥哥|gē ge|w_gege
+给|gěi|w_gei
+公共汽车|gōng gòng qì chē|w_gonggongqiche
+公司|gōng sī|w_gongsi
+贵|guì|w_gui
+过|guo|w_guo_asp
+还|hái|w_hai2
+孩子|hái zi|w_haizi
+好吃|hǎo chī|w_haochi
+黑|hēi|w_hei
+红|hóng|w_hong
+欢迎|huān yíng|w_huanying
+回答|huí dá|w_huida
+机场|jī chǎng|w_jichang
+鸡蛋|jī dàn|w_jidan
+件|jiàn|w_jian
+教室|jiào shì|w_jiaoshi
+姐姐|jiě jie|w_jiejie
+介绍|jiè shào|w_jieshao
+进|jìn|w_jin
+近|jìn|w_jin_2
+就|jiù|w_jiu_2
+觉得|jué de|w_juede
+咖啡|kā fēi|w_kafei
+开始|kāi shǐ|w_kaishi
+考试|kǎo shì|w_kaoshi
+可能|kě néng|w_keneng
+可以|kě yǐ|w_keyi
+课|kè|w_ke
+快|kuài|w_kuai_2
+快乐|kuài lè|w_kuaile
+累|lèi|w_lei
+离|lí|w_li_2
+两|liǎng|w_liang
+零|líng|w_ling
+路|lù|w_lu
+旅游|lǚ yóu|w_luyou
+卖|mài|w_mai_2
+慢|màn|w_man
+忙|máng|w_mang
+每|měi|w_mei_2
+妹妹|mèi mei|w_meimei
+门|mén|w_men
+面条|miàn tiáo|w_miantiao
+男|nán|w_nan
+您|nín|w_nin
+牛奶|niú nǎi|w_niunai
+女|nǚ|w_nu
+旁边|páng biān|w_pangbian
+跑步|pǎo bù|w_paobu
+便宜|pián yi|w_pianyi
+票|piào|w_piao
+妻子|qī zi|w_qizi
+起床|qǐ chuáng|w_qichuang
+千|qiān|w_qian_2
+铅笔|qiān bǐ|w_qianbi
+晴|qíng|w_qing_2
+去年|qù nián|w_qunian
+让|ràng|w_rang
+日|rì|w_ri
+上班|shàng bān|w_shangban
+身体|shēn tǐ|w_shenti
+生病|shēng bìng|w_shengbing
+生日|shēng rì|w_shengri
+时间|shí jiān|w_shijian
+事情|shì qing|w_shiqing
+手表|shǒu biǎo|w_shoubiao
+手机|shǒu jī|w_shouji
+说话|shuō huà|w_shuohua
+送|sòng|w_song
+虽然|suī rán|w_suiran
+但是|dàn shì|w_danshi
+它|tā|w_ta_3
+踢足球|tī zú qiú|w_tizuqiu
+题|tí|w_ti
+跳舞|tiào wǔ|w_tiaowu
+外|wài|w_wai
+完|wán|w_wan
+玩|wán|w_wan_2
+晚上|wǎn shang|w_wanshang
+往|wǎng|w_wang
+为什么|wèi shén me|w_weishenme
+问|wèn|w_wen
+问题|wèn tí|w_wenti
+西瓜|xī guā|w_xigua
+希望|xī wàng|w_xiwang
+洗|xǐ|w_xi
+小时|xiǎo shí|w_xiaoshi
+笑|xiào|w_xiao_2
+新|xīn|w_xin
+姓|xìng|w_xing
+休息|xiū xi|w_xiuxi
+雪|xuě|w_xue_2
+颜色|yán sè|w_yanse
+眼睛|yǎn jing|w_yanjing
+羊肉|yáng ròu|w_yangrou
+药|yào|w_yao
+要|yào|w_yao_2
+也|yě|w_ye
+一起|yì qǐ|w_yiqi
+一下|yí xià|w_yixia
+已经|yǐ jīng|w_yijing
+意思|yì si|w_yisi
+因为|yīn wèi|w_yinwei
+所以|suǒ yǐ|w_suoyi
+阴|yīn|w_yin
+游泳|yóu yǒng|w_youyong
+右边|yòu bian|w_youbian
+鱼|yú|w_yu
+远|yuǎn|w_yuan
+运动|yùn dòng|w_yundong
+再|zài|w_zai_2
+早上|zǎo shang|w_zaoshang
+丈夫|zhàng fu|w_zhangfu
+找|zhǎo|w_zhao
+着|zhe|w_zhe_asp
+真|zhēn|w_zhen
+正在|zhèng zài|w_zhengzai
+知道|zhī dào|w_zhidao
+准备|zhǔn bèi|w_zhunbei
+走|zǒu|w_zou
+最|zuì|w_zui
+左边|zuǒ bian|w_zuobian
+啊|a|w_a
+爱好|ài hào|w_aihao
+班|bān|w_ban
+搬|bān|w_ban_2
+办法|bàn fǎ|w_banfa
+包|bāo|w_bao
+饱|bǎo|w_bao_2
+比赛|bǐ sài|w_bisai
+别人|bié rén|w_bieren
+冰箱|bīng xiāng|w_bingxiang
+参加|cān jiā|w_canjia
+超市|chāo shì|w_chaoshi
+衬衫|chèn shān|w_chenshan
+成绩|chéng jì|w_chengji
+城市|chéng shì|w_chengshi
+春|chūn|w_chun
+词典|cí diǎn|w_cidian
+聪明|cōng ming|w_congming
+带|dài|w_dai
+担心|dān xīn|w_danxin
+地图|dì tú|w_ditu
+灯|dēng|w_deng_2
+地方|dì fang|w_difang
+东|dōng|w_dong_2
+冬|dōng|w_dong_3
+动物|dòng wù|w_dongwu
+短|duǎn|w_duan
+发烧|fā shāo|w_fashao
+放|fàng|w_fang
+放心|fàng xīn|w_fangxin
+分|fēn|w_fen
+复习|fù xí|w_fuxi
+干净|gān jìng|w_ganjing
+感冒|gǎn mào|w_ganmao
+个子|gè zi|w_gezi
+跟|gēn|w_gen
+公斤|gōng jīn|w_gongjin
+公园|gōng yuán|w_gongyuan
+故事|gù shi|w_gushi
+关|guān|w_guan
+关心|guān xīn|w_guanxin
+国家|guó jiā|w_guojia
+害怕|hài pà|w_haipa
+花|huā|w_hua
+画|huà|w_hua_2
+坏|huài|w_huai
+简单|jiǎn dān|w_jiandan
+见面|jiàn miàn|w_jianmian
+讲|jiǎng|w_jiang
+教|jiāo|w_jiao_2
+接|jiē|w_jie
+节日|jié rì|w_jieri
+节目|jié mù|w_jiemu
+借|jiè|w_jie_2
+经常|jīng cháng|w_jingchang
+久|jiǔ|w_jiu_3
+句子|jù zi|w_juzi
+可爱|kě ài|w_keai
+渴|kě|w_ke_2
+客人|kè rén|w_keren
+空调|kōng tiáo|w_kongtiao
+口|kǒu|w_kou
+哭|kū|w_ku
+裤子|kù zi|w_kuzi
+筷子|kuài zi|w_kuaizi
+蓝|lán|w_lan
+老|lǎo|w_lao
+离开|lí kāi|w_likai
+礼物|lǐ wù|w_liwu
+历史|lì shǐ|w_lishi
+脸|liǎn|w_lian
+练习|liàn xí|w_lianxi
+辆|liàng|w_liang_2
+邻居|lín jū|w_linju
+楼|lóu|w_lou
+绿|lǜ|w_lu_2
+马|mǎ|w_ma_2
+帽子|mào zi|w_maozi
+米|mǐ|w_mi
+面包|miàn bāo|w_mianbao
+明白|míng bai|w_mingbai
+拿|ná|w_na_3
+奶奶|nǎi nai|w_nainai
+南|nán|w_nan_2
+难|nán|w_nan_3
+难过|nán guò|w_nanguo
+年级|nián jí|w_nianji
+年轻|nián qīng|w_nianqing
+鸟|niǎo|w_niao
+啤酒|pí jiǔ|w_pijiu
+其他|qí tā|w_qita
+骑|qí|w_qi_2
+起飞|qǐ fēi|w_qifei
+清楚|qīng chu|w_qingchu
+秋|qiū|w_qiu
+裙子|qún zi|w_qunzi
+热情|rè qíng|w_reqing
+容易|róng yì|w_rongyi
+伞|sǎn|w_san_2
+上网|shàng wǎng|w_shangwang
+生气|shēng qì|w_shengqi
+声音|shēng yīn|w_shengyin
+试|shì|w_shi_3
+舒服|shū fu|w_shufu
+特别|tè bié|w_tebie
+提高|tí gāo|w_tigao
+甜|tián|w_tian
+条|tiáo|w_tiao
+同事|tóng shì|w_tongshi
+同意|tóng yì|w_tongyi
+头发|tóu fa|w_toufa
+图书馆|tú shū guǎn|w_tushuguan
+碗|wǎn|w_wan_3
+万|wàn|w_wan_4
+位|wèi|w_wei_2
+西|xī|w_xi_2
+洗手间|xǐ shǒu jiān|w_xishoujian
+夏|xià|w_xia_2
+先|xiān|w_xian
+相信|xiāng xìn|w_xiangxin
+香蕉|xiāng jiāo|w_xiangjiao
+向|xiàng|w_xiang_2
+小心|xiǎo xīn|w_xiaoxin
+鞋|xié|w_xie_3
+新鲜|xīn xiān|w_xinxian
+信|xìn|w_xin_2
+兴趣|xìng qù|w_xingqu
+爷爷|yé ye|w_yeye
+一共|yí gòng|w_yigong
+一样|yí yàng|w_yiyang
+以后|yǐ hòu|w_yihou
+音乐|yīn yuè|w_yinyue
+用|yòng|w_yong
+游戏|yóu xì|w_youxi
+有名|yǒu míng|w_youming
+元|yuán|w_yuan_2
+站|zhàn|w_zhan
+张|zhāng|w_zhang
+照片|zhào piàn|w_zhaopian
+照相机|zhào xiàng jī|w_zhaoxiangji
+中间|zhōng jiān|w_zhongjian
+种|zhǒng|w_zhong
+重要|zhòng yào|w_zhongyao
+祝|zhù|w_zhu_2
+注意|zhù yì|w_zhuyi
+自己|zì jǐ|w_ziji
+作业|zuò yè|w_zuoye
+蛋糕|dàn gāo|w_dangao
+菜单|cài dān|w_caidan
+洗澡|xǐ zǎo|w_xizao
+帮忙|bāng máng|w_bangmang
+车站|chē zhàn|w_chezhan
+火车|huǒ chē|w_huoche
+自行车|zì xíng chē|w_zixingche
+早饭|zǎo fàn|w_zaofan
+晚饭|wǎn fàn|w_wanfan
+中文|zhōng wén|w_zhongwen
+汉字|hàn zì|w_hanzi
+英语|yīng yǔ|w_yingyu
+外国|wài guó|w_waiguo
+大学|dà xué|w_daxue
+房子|fáng zi|w_fangzi
+电话|diàn huà|w_dianhua
+号码|hào mǎ|w_haoma
+歌|gē|w_ge_2
+好看|hǎo kàn|w_haokan
+好听|hǎo tīng|w_haoting
+下班|xià bān|w_xiaban
+上课|shàng kè|w_shangke
+下课|xià kè|w_xiake
+生活|shēng huó|w_shenghuo
+天|tiān|w_tian_2
+早|zǎo|w_zao
+晚|wǎn|w_wan_5
+见|jiàn|w_jian_2
+可是|kě shì|w_keshi
+外面|wài miàn|w_waimian
+这里|zhè lǐ|w_zheli
+那里|nà lǐ|w_nali
+开会|kāi huì|w_kaihui
+词|cí|w_ci_2
+有意思|yǒu yì si|w_youyisi
+后来|hòu lái|w_houlai
+雨|yǔ|w_yu_2
+风|fēng|w_feng
+山|shān|w_shan
+要是|yào shi|w_yaoshi
+不错|bú cuò|w_bucuo
+刚|gāng|w_gang
+刚才|gāng cái|w_gangcai
+才|cái|w_cai_2
+一般|yì bān|w_yiban
+周末|zhōu mò|w_zhoumo
+最近|zuì jìn|w_zuijin
+以前|yǐ qián|w_yiqian
+过去|guò qù|w_guoqu
+半|bàn|w_ban_3
+刻|kè|w_ke_3
+一会儿|yí huìr|w_yihuir
+迟到|chí dào|w_chidao
+着急|zháo jí|w_zhaoji
+习惯|xí guàn|w_xiguan
+需要|xū yào|w_xuyao
+打扫|dǎ sǎo|w_dasao
+安静|ān jìng|w_anjing
+记得|jì de|w_jide
+忘记|wàng jì|w_wangji
+地铁|dì tiě|w_ditie
+附近|fù jìn|w_fujin
+银行|yín háng|w_yinhang
+办公室|bàn gōng shì|w_bangongshi
+会议|huì yì|w_huiyi
+结束|jié shù|w_jieshu
+完成|wán chéng|w_wancheng
+检查|jiǎn chá|w_jiancha
+认真|rèn zhēn|w_renzhen
+努力|nǔ lì|w_nuli
+电梯|diàn tī|w_dianti
+层|céng|w_ceng
+锻炼|duàn liàn|w_duanlian
+健康|jiàn kāng|w_jiankang
+饿|è|w_e
+换|huàn|w_huan
+打算|dǎ suàn|w_dasuan
+决定|jué dìng|w_jueding
+发现|fā xiàn|w_faxian
+其实|qí shí|w_qishi
+当然|dāng rán|w_dangran
+一定|yí dìng|w_yiding
+方便|fāng biàn|w_fangbian
+然后|rán hòu|w_ranhou
+又|yòu|w_you_2
+一直|yì zhí|w_yizhi
+总是|zǒng shì|w_zongshi
+遍|biàn|w_bian
+半天|bàn tiān|w_bantian
+计划|jì huà|w_jihua
+安排|ān pái|w_anpai
+有时候|yǒu shí hou|w_youshihou
+平时|píng shí|w_pingshi
+重新|chóng xīn|w_chongxin
+准时|zhǔn shí|w_zhunshi
+提前|tí qián|w_tiqian
+刷牙|shuā yá|w_shuaya
+洗脸|xǐ liǎn|w_xilian
+午饭|wǔ fàn|w_wufan
+散步|sàn bù|w_sanbu
+爬山|pá shān|w_pashan
+上学|shàng xué|w_shangxue
+放学|fàng xué|w_fangxue
+预习|yù xí|w_yuxi
+课文|kè wén|w_kewen
+生词|shēng cí|w_shengci
+之前|zhī qián|w_zhiqian
+之后|zhī hòu|w_zhihou
+最后|zuì hòu|w_zuihou
+接着|jiē zhe|w_jiezhe
+马上|mǎ shàng|w_mashang
+公里|gōng lǐ|w_gongli
+路上|lù shang|w_lushang
+开车|kāi chē|w_kaiche
+出发|chū fā|w_chufa
+回来|huí lai|w_huilai
+经过|jīng guò|w_jingguo
+季节|jì jié|w_jijie
+毕业|bì yè|w_biye
+坚持|jiān chí|w_jianchi
+门口|mén kǒu|w_menkou
+段|duàn|w_duan_2
+好久|hǎo jiǔ|w_haojiu
+同时|tóng shí|w_tongshi_2
+周|zhōu|w_zhou
+比较|bǐ jiào|w_bijiao
+更|gèng|w_geng
+越|yuè|w_yue_2
+越来越|yuè lái yuè|w_yuelaiyue
+极|jí|w_ji_2
+差不多|chà bu duō|w_chabuduo
+相同|xiāng tóng|w_xiangtong
+不同|bù tóng|w_butong
+区别|qū bié|w_qubie
+厘米|lí mǐ|w_limi
+重|zhòng|w_zhong_2
+轻|qīng|w_qing_3
+胖|pàng|w_pang
+瘦|shòu|w_shou_2
+矮|ǎi|w_ai_2
+脏|zāng|w_zang
+旧|jiù|w_jiu_4
+热闹|rè nao|w_renao
+水平|shuǐ píng|w_shuiping
+度|dù|w_du_2
+暖和|nuǎn huo|w_nuanhuo
+凉快|liáng kuai|w_liangkuai
+刮风|guā fēng|w_guafeng
+夏天|xià tiān|w_xiatian
+冬天|dōng tiān|w_dongtian
+北方|běi fāng|w_beifang
+南方|nán fāng|w_nanfang
+环境|huán jìng|w_huanjing
+满意|mǎn yì|w_manyi
+奇怪|qí guài|w_qiguai
+十分|shí fēn|w_shifen
+糟糕|zāo gāo|w_zaogao
+死|sǐ|w_si_2
+复杂|fù zá|w_fuza
+有点儿|yǒu diǎnr|w_youdianr
+样子|yàng zi|w_yangzi
+像|xiàng|w_xiang_3
+世界|shì jiè|w_shijie
+文化|wén huà|w_wenhua
+熊猫|xióng māo|w_xiongmao
+葡萄|pú tao|w_putao
+年纪|nián jì|w_nianji_2
+那么|nà me|w_name
+这么|zhè me|w_zheme
+跑|pǎo|w_pao
+流利|liú lì|w_liuli
+厉害|lì hai|w_lihai
+不得了|bù dé liǎo|w_budeliao
+多么|duō me|w_duome
+表演|biǎo yǎn|w_biaoyan
+动作|dòng zuò|w_dongzuo
+唱|chàng|w_chang
+画儿|huàr|w_huar
+帅|shuài|w_shuai
+笨|bèn|w_ben_2
+仔细|zǐ xì|w_zixi
+轻松|qīng sōng|w_qingsong
+紧张|jǐn zhāng|w_jinzhang
+激动|jī dòng|w_jidong
+愉快|yú kuài|w_yukuai
+伤心|shāng xīn|w_shangxin
+吃惊|chī jīng|w_chijing
+发音|fā yīn|w_fayin
+考|kǎo|w_kao
+起|qǐ|w_qi_3
+睡|shuì|w_shui_2
+长|zhǎng|w_zhang3
+收拾|shōu shi|w_shoushi
+整齐|zhěng qí|w_zhengqi
+鼻子|bí zi|w_bizi
+耳朵|ěr duo|w_erduo
+嘴|zuǐ|w_zui_2
+腿|tuǐ|w_tui
+脚|jiǎo|w_jiao_3
+头|tóu|w_tou
+篮球|lán qiú|w_lanqiu
+足球|zú qiú|w_zuqiu
+跳|tiào|w_tiao_2
+味道|wèi dao|w_weidao
+香|xiāng|w_xiang_4
+辣|là|w_la
+咸|xián|w_xian_2
+酸|suān|w_suan
+苦|kǔ|w_ku_2
+客气|kè qi|w_keqi
+帮|bāng|w_bang
+地|de|w_de_adv
+成|chéng|w_cheng
+钥匙|yào shi|w_yaoshi_2
+丢|diū|w_diu
+修|xiū|w_xiu
+翻译|fān yì|w_fanyi
+改|gǎi|w_gai
+记|jì|w_ji_3
+答案|dá àn|w_daan
+作文|zuò wén|w_zuowen
+盘子|pán zi|w_panzi
+擦|cā|w_ca
+还|huán|w_huan2
+交|jiāo|w_jiao_4
+寄|jì|w_ji_4
+邮局|yóu jú|w_youju
+地址|dì zhǐ|w_dizhi
+停|tíng|w_ting_2
+车|chē|w_che
+箱子|xiāng zi|w_xiangzi
+聊天|liáo tiān|w_liaotian
+照相|zhào xiàng|w_zhaoxiang
+结婚|jié hūn|w_jiehun
+请客|qǐng kè|w_qingke
+理发|lǐ fà|w_lifa
+打印|dǎ yìn|w_dayin
+电子邮件|diàn zǐ yóu jiàn|w_dianziyoujian
+打开|dǎ kāi|w_dakai
+窗户|chuāng hu|w_chuanghu
+洗衣机|xǐ yī jī|w_xiyiji
+书包|shū bāo|w_shubao
+本子|běn zi|w_benzi
+笔|bǐ|w_bi_2
+纸|zhǐ|w_zhi
+字典|zì diǎn|w_zidian
+课本|kè běn|w_keben
+黑板|hēi bǎn|w_heiban
+差|chà|w_cha_2
+忘|wàng|w_wang_2
+发|fā|w_fa
+收|shōu|w_shou_3
+话|huà|w_hua_3
+机票|jī piào|w_jipiao
+上来|shàng lai|w_shanglai
+上去|shàng qu|w_shangqu
+下来|xià lai|w_xialai
+下去|xià qu|w_xiaqu
+进来|jìn lai|w_jinlai
+进去|jìn qu|w_jinqu
+出来|chū lai|w_chulai
+出去|chū qu|w_chuqu
+回去|huí qu|w_huiqu
+过来|guò lai|w_guolai
+过去|guò qu|w_guoqu_v
+起来|qǐ lai|w_qilai
+楼上|lóu shàng|w_loushang
+楼下|lóu xià|w_louxia
+墙|qiáng|w_qiang
+地上|dì shang|w_dishang
+床|chuáng|w_chuang
+沙发|shā fā|w_shafa
+挂|guà|w_gua
+躺|tǎng|w_tang
+花园|huā yuán|w_huayuan
+草|cǎo|w_cao
+河|hé|w_he_3
+海|hǎi|w_hai
+船|chuán|w_chuan_2
+桥|qiáo|w_qiao
+街道|jiē dào|w_jiedao
+路口|lù kǒu|w_lukou
+对面|duì miàn|w_duimian
+东边|dōng bian|w_dongbian
+西边|xī bian|w_xibian
+南边|nán bian|w_nanbian
+北边|běi bian|w_beibian
+突然|tū rán|w_turan
+飞|fēi|w_fei
+爬|pá|w_pa
+掉|diào|w_diao
+抱|bào|w_bao_3
+只|zhī|w_zhi_2
+座|zuò|w_zuo_3
+猫咪|māo mī|w_maomi
+树|shù|w_shu_2
+小狗|xiǎo gǒu|w_xiaogou
+中|zhōng|w_zhong_3
+得|děi|w_dei3
+了|liǎo|w_liao3
+必须|bì xū|w_bixu
+应该|yīng gāi|w_yinggai
+不用|bú yòng|w_buyong
+不必|bú bì|w_bubi
+完全|wán quán|w_wanquan
+力气|lì qi|w_liqi
+动|dòng|w_dong_4
+装|zhuāng|w_zhuang
+座位|zuò wèi|w_zuowei
+楼梯|lóu tī|w_louti
+行李|xíng li|w_xingli
+提|tí|w_ti_2
+内容|nèi róng|w_neirong
+外语|wài yǔ|w_waiyu
+普通话|pǔ tōng huà|w_putonghua
+口语|kǒu yǔ|w_kouyu
+听力|tīng lì|w_tingli
+阅读|yuè dú|w_yuedu
+题目|tí mù|w_timu
+剩|shèng|w_sheng
+钱包|qián bāo|w_qianbao
+现金|xiàn jīn|w_xianjin
+价格|jià gé|w_jiage
+打折|dǎ zhé|w_dazhe
+合适|hé shì|w_heshi
+来得及|lái de jí|w_laideji
+来不及|lái bu jí|w_laibuji
+赶|gǎn|w_gan
+晚点|wǎn diǎn|w_wandian
+航班|háng bān|w_hangban
+护照|hù zhào|w_huzhao
+签证|qiān zhèng|w_qianzheng
+恐怕|kǒng pà|w_kongpa
+也许|yě xǔ|w_yexu
+肯定|kěn dìng|w_kending
+估计|gū jì|w_guji
+机会|jī huì|w_jihui
+办|bàn|w_ban_4
+成功|chéng gōng|w_chenggong
+把|bǎ|w_ba_3
+扔|rēng|w_reng
+垃圾|lā jī|w_laji
+瓶子|píng zi|w_pingzi
+盒子|hé zi|w_hezi
+袋子|dài zi|w_daizi
+刀|dāo|w_dao_2
+肉|ròu|w_rou
+汤|tāng|w_tang_2
+盐|yán|w_yan
+糖|táng|w_tang_3
+油|yóu|w_you_3
+切|qiē|w_qie
+煮|zhǔ|w_zhu_3
+炒|chǎo|w_chao
+倒|dào|w_dao_3
+留|liú|w_liu_2
+弄|nòng|w_nong
+乱|luàn|w_luan
+整理|zhěng lǐ|w_zhengli
+美元|měi yuán|w_meiyuan
+人民币|rén mín bì|w_renminbi
+衣柜|yī guì|w_yigui
+抽屉|chōu ti|w_chouti
+地板|dì bǎn|w_diban
+被子|bèi zi|w_beizi_2
+毛巾|máo jīn|w_maojin
+牙膏|yá gāo|w_yagao
+镜子|jìng zi|w_jingzi
+厨房|chú fáng|w_chufang
+客厅|kè tīng|w_keting
+卧室|wò shì|w_woshi
+阳台|yáng tái|w_yangtai
+卡|kǎ|w_ka
+冰|bīng|w_bing
+凉|liáng|w_liang_3
+西红柿|xī hóng shì|w_xihongshi
+土豆|tǔ dòu|w_tudou
+饺子|jiǎo zi|w_jiaozi
+被|bèi|w_bei_2
+偷|tōu|w_tou_2
+小偷|xiǎo tōu|w_xiaotou
+骗|piàn|w_pian
+撞|zhuàng|w_zhuang_2
+打破|dǎ pò|w_dapo
+破|pò|w_po
+吹|chuī|w_chui
+刮|guā|w_gua_2
+批评|pī píng|w_piping
+表扬|biǎo yáng|w_biaoyang
+选|xuǎn|w_xuan
+选择|xuǎn zé|w_xuanze
+当|dāng|w_dang
+班长|bān zhǎng|w_banzhang
+经理|jīng lǐ|w_jingli
+光|guāng|w_guang
+连|lián|w_lian_2
+句|jù|w_ju
+停电|tíng diàn|w_tingdian
+警察|jǐng chá|w_jingcha
+受伤|shòu shāng|w_shoushang
+疼|téng|w_teng
+新闻|xīn wén|w_xinwen
+小说|xiǎo shuō|w_xiaoshuo
+出生|chū shēng|w_chusheng
+留学|liú xué|w_liuxue
+抓|zhuā|w_zhua
+结果|jié guǒ|w_jieguo
+消息|xiāo xi|w_xiaoxi
+网上|wǎng shàng|w_wangshang
+安全|ān quán|w_anquan
+危险|wēi xiǎn|w_weixian
+钢笔|gāng bǐ|w_gangbi
+书架|shū jià|w_shujia
+玻璃|bō li|w_boli
+碎|suì|w_sui_2
+湿|shī|w_shi_4
+树叶|shù yè|w_shuye
+主意|zhǔ yi|w_zhuyi_2
+如果|rú guǒ|w_ruguo
+的话|de huà|w_dehua
+只要|zhǐ yào|w_zhiyao
+只有|zhǐ yǒu|w_zhiyou
+除了|chú le|w_chule
+以外|yǐ wài|w_yiwai
+还是|hái shi|w_haishi
+或者|huò zhě|w_huozhe
+减肥|jiǎn féi|w_jianfei
+失败|shī bài|w_shibai
+条件|tiáo jiàn|w_tiaojian
+解决|jiě jué|w_jiejue
+打针|dǎ zhēn|w_dazhen
+护士|hù shi|w_hushi
+饮料|yǐn liào|w_yinliao
+果汁|guǒ zhī|w_guozhi
+酒|jiǔ|w_jiu_5
+抽烟|chōu yān|w_chouyan
+牛肉|niú ròu|w_niurou
+鸡肉|jī ròu|w_jirou
+蔬菜|shū cài|w_shucai
+饭馆|fàn guǎn|w_fanguan
+外卖|wài mài|w_waimai
+免费|miǎn fèi|w_mianfei
+演唱会|yǎn chàng huì|w_yanchanghui
+门票|mén piào|w_menpiao
+排队|pái duì|w_paidui
+报名|bào míng|w_baoming
+赢|yíng|w_ying
+输|shū|w_shu_3
+球赛|qiú sài|w_qiusai
+队|duì|w_dui_2
+加油|jiā yóu|w_jiayou
+放弃|fàng qì|w_fangqi
+理想|lǐ xiǎng|w_lixiang
+将来|jiāng lái|w_jianglai
+律师|lǜ shī|w_lushi
+老板|lǎo bǎn|w_laoban
+面试|miàn shì|w_mianshi
+旅行|lǚ xíng|w_luxing
+不但|bú dàn|w_budan
+而且|ér qiě|w_erqie
+一边|yì biān|w_yibian
+为了|wèi le|w_weile
+来说|lái shuō|w_laishuo
+关于|guān yú|w_guanyu
+方面|fāng miàn|w_fangmian
+意见|yì jiàn|w_yijian
+看法|kàn fǎ|w_kanfa
+建议|jiàn yì|w_jianyi
+经验|jīng yàn|w_jingyan
+了解|liǎo jiě|w_liaojie
+留学生|liú xué shēng|w_liuxuesheng
+交流|jiāo liú|w_jiaoliu
+讨论|tǎo lùn|w_taolun
+研究|yán jiū|w_yanjiu
+发展|fā zhǎn|w_fazhan
+变化|biàn huà|w_bianhua
+农村|nóng cūn|w_nongcun
+年轻人|nián qīng rén|w_nianqingren
+老年人|lǎo nián rén|w_laonianren
+交通|jiāo tōng|w_jiaotong
+堵车|dǔ chē|w_duche
+污染|wū rǎn|w_wuran
+空气|kōng qì|w_kongqi
+节约|jié yuē|w_jieyue
+保护|bǎo hù|w_baohu
+质量|zhì liàng|w_zhiliang
+价钱|jià qian|w_jiaqian
+服务|fú wù|w_fuwu
+好处|hǎo chu|w_haochu
+坏处|huài chu|w_huaichu
+健身房|jiàn shēn fáng|w_jianshenfang
+友好|yǒu hǎo|w_youhao
+热心|rè xīn|w_rexin
+礼貌|lǐ mào|w_limao
+互相|hù xiāng|w_huxiang
+共同|gòng tóng|w_gongtong
+原因|yuán yīn|w_yuanyin
+目的|mù dì|w_mudi
+放假|fàng jià|w_fangjia
+请假|qǐng jià|w_qingjia
+终于|zhōng yú|w_zhongyu
+只|zhǐ|w_zhi3
+几乎|jī hū|w_jihu
+好像|hǎo xiàng|w_haoxiang
+不过|bú guò|w_buguo
+从前|cóng qián|w_congqian
+老人|lǎo rén|w_laoren
+小孩儿|xiǎo háir|w_xiaohair
+森林|sēn lín|w_senlin
+老虎|lǎo hǔ|w_laohu
+兔子|tù zi|w_tuzi
+第二天|dì èr tiān|w_diertian
+婚礼|hūn lǐ|w_hunli
+照顾|zhào gu|w_zhaogu
+想念|xiǎng niàn|w_xiangnian
+难忘|nán wàng|w_nanwang
+经历|jīng lì|w_jingli_2
+永远|yǒng yuǎn|w_yongyuan
+感动|gǎn dòng|w_gandong
+感谢|gǎn xiè|w_ganxie
+惊喜|jīng xǐ|w_jingxi
+聚会|jù huì|w_juhui
+假期|jià qī|w_jiaqi
+寒假|hán jià|w_hanjia
+暑假|shǔ jià|w_shujia_2
+春节|chūn jié|w_chunjie
+过年|guò nián|w_guonian
+红包|hóng bāo|w_hongbao
+亲戚|qīn qi|w_qinqi
+家人|jiā rén|w_jiaren
+父母|fù mǔ|w_fumu
+孙子|sūn zi|w_sunzi
+小时候|xiǎo shí hou|w_xiaoshihou
+长大|zhǎng dà|w_zhangda
+变|biàn|w_bian_2
+回忆|huí yì|w_huiyi_2
+老家|lǎo jiā|w_laojia
+火车站|huǒ chē zhàn|w_huochezhan
+竟然|jìng rán|w_jingran
+居然|jū rán|w_juran
+难道|nán dào|w_nandao
+到底|dào dǐ|w_daodi
+究竟|jiū jìng|w_jiujing
+并|bìng|w_bing_2
+往往|wǎng wǎng|w_wangwang
+曾经|céng jīng|w_cengjing
+从来|cóng lái|w_conglai
+职业|zhí yè|w_zhiye
+工资|gōng zī|w_gongzi
+招聘|zhāo pìn|w_zhaopin
+应聘|yìng pìn|w_yingpin
+简历|jiǎn lì|w_jianli
+负责|fù zé|w_fuze
+任务|rèn wu|w_renwu
+加班|jiā bān|w_jiaban
+辞职|cí zhí|w_cizhi
+顾客|gù kè|w_guke
+合同|hé tong|w_hetong
+材料|cái liào|w_cailiao
+文件|wén jiàn|w_wenjian
+复印|fù yìn|w_fuyin
+传真|chuán zhēn|w_chuanzhen
+准确|zhǔn què|w_zhunque
+及时|jí shí|w_jishi
+按时|àn shí|w_anshi
+效率|xiào lǜ|w_xiaolu
+能力|néng lì|w_nengli
+优秀|yōu xiù|w_youxiu
+提供|tí gōng|w_tigong
+联系|lián xì|w_lianxi_2
+适应|shì yìng|w_shiying
+责任|zé rèn|w_zeren
+压力|yā lì|w_yali
+收入|shōu rù|w_shouru
+奖金|jiǎng jīn|w_jiangjin
+专业|zhuān yè|w_zhuanye
+方法|fāng fǎ|w_fangfa
+积累|jī lěi|w_jilei
+规定|guī dìng|w_guiding
+正式|zhèng shì|w_zhengshi
+失望|shī wàng|w_shiwang
+继续|jì xù|w_jixu
+推迟|tuī chí|w_tuichi
+符合|fú hé|w_fuhe
+要求|yāo qiú|w_yaoqiu
+允许|yǔn xǔ|w_yunxu
+保证|bǎo zhèng|w_baozheng
+部门|bù mén|w_bumen
+常常|cháng cháng|w_changchang
+即使|jí shǐ|w_jishi_2
+无论|wú lùn|w_wulun
+不管|bù guǎn|w_buguan
+既然|jì rán|w_jiran
+尽管|jǐn guǎn|w_jinguan
+否则|fǒu zé|w_fouze
+要不然|yào bu rán|w_yaoburan
+除非|chú fēi|w_chufei
+关系|guān xi|w_guanxi
+友谊|yǒu yì|w_youyi
+信任|xìn rèn|w_xinren
+理解|lǐ jiě|w_lijie
+原谅|yuán liàng|w_yuanliang
+道歉|dào qiàn|w_daoqian
+误会|wù huì|w_wuhui
+吵架|chǎo jià|w_chaojia
+矛盾|máo dùn|w_maodun
+性格|xìng gé|w_xingge
+脾气|pí qi|w_piqi
+幽默|yōu mò|w_youmo
+耐心|nài xīn|w_naixin
+诚实|chéng shí|w_chengshi_2
+善良|shàn liáng|w_shanliang
+骄傲|jiāo ào|w_jiaoao
+自信|zì xìn|w_zixin
+尊重|zūn zhòng|w_zunzhong
+拒绝|jù jué|w_jujue
+答应|dā ying|w_daying
+陪|péi|w_pei
+熟悉|shú xī|w_shuxi
+陌生|mò shēng|w_mosheng
+邀请|yāo qǐng|w_yaoqing
+拜访|bài fǎng|w_baifang
+主动|zhǔ dòng|w_zhudong
+感情|gǎn qíng|w_ganqing
+羡慕|xiàn mù|w_xianmu
+同情|tóng qíng|w_tongqing
+支持|zhī chí|w_zhichi
+鼓励|gǔ lì|w_guli
+开玩笑|kāi wán xiào|w_kaiwanxiao
+讨厌|tǎo yàn|w_taoyan
+害羞|hài xiū|w_haixiu
+粗心|cū xīn|w_cuxin
+马虎|mǎ hu|w_mahu
+仍然|réng rán|w_rengran
+毕竟|bì jìng|w_bijing
+对方|duì fāng|w_duifang
+年龄|nián líng|w_nianling
+父亲|fù qīn|w_fuqin
+母亲|mǔ qīn|w_muqin
+与其|yǔ qí|w_yuqi
+不如|bù rú|w_buru
+宁可|nìng kě|w_ningke
+相比|xiāng bǐ|w_xiangbi
+考虑|kǎo lǜ|w_kaolu
+犹豫|yóu yù|w_youyu
+后悔|hòu huǐ|w_houhui
+值得|zhí de|w_zhide
+优点|yōu diǎn|w_youdian
+缺点|quē diǎn|w_quedian
+标准|biāo zhǔn|w_biaozhun
+理由|lǐ yóu|w_liyou
+实际|shí jì|w_shiji
+可惜|kě xī|w_kexi
+只好|zhǐ hǎo|w_zhihao
+反对|fǎn duì|w_fandui
+顺便|shùn biàn|w_shunbian
+浪费|làng fèi|w_langfei
+节省|jié shěng|w_jiesheng
+判断|pàn duàn|w_panduan
+确定|què dìng|w_queding
+适合|shì hé|w_shihe
+普遍|pǔ biàn|w_pubian
+特点|tè diǎn|w_tedian
+原来|yuán lái|w_yuanlai
+本来|běn lái|w_benlai
+千万|qiān wàn|w_qianwan
+必要|bì yào|w_biyao
+主要|zhǔ yào|w_zhuyao
+重点|zhòng diǎn|w_zhongdian
+方向|fāng xiàng|w_fangxiang
+目标|mù biāo|w_mubiao
+明显|míng xiǎn|w_mingxian
+正确|zhèng què|w_zhengque
+错误|cuò wù|w_cuowu
+精彩|jīng cǎi|w_jingcai
+房租|fáng zū|w_fangzu
+租|zū|w_zu
+降低|jiàng dī|w_jiangdi
+增加|zēng jiā|w_zengjia
+减少|jiǎn shǎo|w_jianshao
+够|gòu|w_gou_2
+至少|zhì shǎo|w_zhishao
+最好|zuì hǎo|w_zuihao
+挑|tiāo|w_tiao_3
+出国|chū guó|w_chuguo
+研究生|yán jiū shēng|w_yanjiusheng
+硕士|shuò shì|w_shuoshi
+博士|bó shì|w_boshi
+申请|shēn qǐng|w_shenqing
+通过|tōng guò|w_tongguo
+由于|yóu yú|w_youyu_2
+因此|yīn cǐ|w_yinci
+于是|yú shì|w_yushi
+既|jì|w_ji_5
+另|lìng|w_ling_2
+首先|shǒu xiān|w_shouxian
+其次|qí cì|w_qici
+记忆|jì yì|w_jiyi
+语法|yǔ fǎ|w_yufa
+词语|cí yǔ|w_ciyu
+拼音|pīn yīn|w_pinyin
+文章|wén zhāng|w_wenzhang
+基础|jī chǔ|w_jichu
+掌握|zhǎng wò|w_zhangwo
+知识|zhī shi|w_zhishi
+教育|jiào yù|w_jiaoyu
+教授|jiào shòu|w_jiaoshou
+学期|xué qī|w_xueqi
+及格|jí gé|w_jige
+填空|tián kòng|w_tiankong
+页|yè|w_ye_2
+篇|piān|w_pian_2
+网站|wǎng zhàn|w_wangzhan
+资料|zī liào|w_ziliao
+讲座|jiǎng zuò|w_jiangzuo
+课程|kè chéng|w_kecheng
+作者|zuò zhě|w_zuozhe
+观点|guān diǎn|w_guandian
+总结|zǒng jié|w_zongjie
+例子|lì zi|w_lizi
+例如|lì rú|w_liru
+比如|bǐ rú|w_biru
+解释|jiě shì|w_jieshi
+说明|shuō míng|w_shuoming
+表示|biǎo shì|w_biaoshi
+重复|chóng fù|w_chongfu
+进步|jìn bù|w_jinbu
+方式|fāng shì|w_fangshi
+效果|xiào guǒ|w_xiaoguo
+互联网|hù lián wǎng|w_hulianwang
+科学|kē xué|w_kexue
+数学|shù xué|w_shuxue
+语言|yǔ yán|w_yuyan
+表达|biǎo dá|w_biaoda
+沟通|gōu tōng|w_goutong
+证明|zhèng míng|w_zhengming
+困难|kùn nan|w_kunnan
+规律|guī lǜ|w_guilu
+专心|zhuān xīn|w_zhuanxin
+稍微|shāo wēi|w_shaowei
+尤其|yóu qí|w_youqi
+相当|xiāng dāng|w_xiangdang
+挺|tǐng|w_ting_3
+格外|gé wài|w_gewai
+差点儿|chà diǎnr|w_chadianr
+简直|jiǎn zhí|w_jianzhi
+咳嗽|ké sou|w_kesou
+肚子|dù zi|w_duzi
+牙齿|yá chǐ|w_yachi
+血|xuè|w_xue_3
+皮肤|pí fū|w_pifu
+病|bìng|w_bing_3
+困|kùn|w_kun
+精神|jīng shen|w_jingshen
+严重|yán zhòng|w_yanzhong
+痛|tòng|w_tong
+难受|nán shòu|w_nanshou
+恢复|huī fù|w_huifu
+保持|bǎo chí|w_baochi
+营养|yíng yǎng|w_yingyang
+食物|shí wù|w_shiwu
+体育|tǐ yù|w_tiyu
+网球|wǎng qiú|w_wangqiu
+乒乓球|pīng pāng qiú|w_pingpangqiu
+羽毛球|yǔ máo qiú|w_yumaoqiu
+速度|sù dù|w_sudu
+汗|hàn|w_han
+弱|ruò|w_ruo
+强|qiáng|w_qiang_2
+呼吸|hū xī|w_huxi
+做梦|zuò mèng|w_zuomeng
+胳膊|gē bo|w_gebo
+眼镜|yǎn jìng|w_yanjing_2
+戴|dài|w_dai_2
+脱|tuō|w_tuo
+温度|wēn dù|w_wendu
+感觉|gǎn jué|w_ganjue
+活动|huó dòng|w_huodong
+运动员|yùn dòng yuán|w_yundongyuan
+正常|zhèng cháng|w_zhengchang
+矿泉水|kuàng quán shuǐ|w_kuangquanshui
+巧克力|qiǎo kè lì|w_qiaokeli
+饼干|bǐng gān|w_binggan
+包子|bāo zi|w_baozi
+毛病|máo bing|w_maobing
+生命|shēng mìng|w_shengming
+腰|yāo|w_yao_3
+背|bèi|w_bei_3
+嗓子|sǎng zi|w_sangzi
+随着|suí zhe|w_suizhe
+直到|zhí dào|w_zhidao_2
+导游|dǎo yóu|w_daoyou
+景色|jǐng sè|w_jingse
+风景|fēng jǐng|w_fengjing
+迷路|mí lù|w_milu
+距离|jù lí|w_juli
+高速公路|gāo sù gōng lù|w_gaosugonglu
+加油站|jiā yóu zhàn|w_jiayouzhan
+司机|sī jī|w_siji
+乘客|chéng kè|w_chengke
+登机牌|dēng jī pái|w_dengjipai
+到达|dào dá|w_daoda
+降落|jiàng luò|w_jiangluo
+往返|wǎng fǎn|w_wangfan
+酒店|jiǔ diàn|w_jiudian
+宾馆|bīn guǎn|w_binguan
+预订|yù dìng|w_yuding
+入口|rù kǒu|w_rukou
+出口|chū kǒu|w_chukou
+当地|dāng dì|w_dangdi
+大使馆|dà shǐ guǎn|w_dashiguan
+国际|guó jì|w_guoji
+首都|shǒu dū|w_shoudu
+省|shěng|w_sheng_2
+郊区|jiāo qū|w_jiaoqu
+转|zhuǎn|w_zhuan
+拐|guǎi|w_guai
+游客|yóu kè|w_youke
+地点|dì diǎn|w_didian
+位置|wèi zhi|w_weizhi
+放松|fàng sōng|w_fangsong
+行李箱|xíng li xiāng|w_xinglixiang
+出差|chū chāi|w_chuchai
+麻烦|má fan|w_mafan
+顺利|shùn lì|w_shunli
+意外|yì wài|w_yiwai_2
+发生|fā shēng|w_fasheng
+遇到|yù dào|w_yudao
+兴奋|xīng fèn|w_xingfen
+拍|pāi|w_pai
+停车场|tíng chē chǎng|w_tingchechang
+红绿灯|hóng lǜ dēng|w_hongludeng
+街|jiē|w_jie_3
+广场|guǎng chǎng|w_guangchang
+中心|zhōng xīn|w_zhongxin
+周围|zhōu wéi|w_zhouwei
+出门|chū mén|w_chumen
+回国|huí guó|w_huiguo
+乘坐|chéng zuò|w_chengzuo
+受到|shòu dào|w_shoudao
+由|yóu|w_you_4
+对于|duì yú|w_duiyu
+至于|zhì yú|w_zhiyu
+根据|gēn jù|w_genju
+按照|àn zhào|w_anzhao
+作为|zuò wéi|w_zuowei_2
+社会|shè huì|w_shehui
+记者|jì zhě|w_jizhe
+报道|bào dào|w_baodao
+电视台|diàn shì tái|w_dianshitai
+广播|guǎng bō|w_guangbo
+信息|xìn xī|w_xinxi
+法律|fǎ lǜ|w_falu
+政府|zhèng fǔ|w_zhengfu
+民族|mín zú|w_minzu
+人口|rén kǒu|w_renkou
+经济|jīng jì|w_jingji
+科技|kē jì|w_keji
+公共|gōng gòng|w_gonggong
+志愿者|zhì yuàn zhě|w_zhiyuanzhe
+组织|zǔ zhī|w_zuzhi
+举行|jǔ xíng|w_juxing
+举办|jǔ bàn|w_juban
+影响|yǐng xiǎng|w_yingxiang
+重视|zhòng shì|w_zhongshi
+引起|yǐn qǐ|w_yinqi
+调查|diào chá|w_diaocha
+数字|shù zì|w_shuzi
+数量|shù liàng|w_shuliang
+现象|xiàn xiàng|w_xianxiang
+情况|qíng kuàng|w_qingkuang
+管理|guǎn lǐ|w_guanli
+禁止|jìn zhǐ|w_jinzhi
+遵守|zūn shǒu|w_zunshou
+事故|shì gù|w_shigu
+居民|jū mín|w_jumin
+普通|pǔ tōng|w_putong
+代表|dài biǎo|w_daibiao
+提醒|tí xǐng|w_tixing
+通知|tōng zhī|w_tongzhi
+增长|zēng zhǎng|w_zengzhang
+改变|gǎi biàn|w_gaibian
+积极|jī jí|w_jiji
+全|quán|w_quan
+整个|zhěng gè|w_zhengge
+到处|dào chù|w_daochu
+短信|duǎn xìn|w_duanxin
+密码|mì mǎ|w_mima
+真实|zhēn shí|w_zhenshi
+嘛|ma|w_ma_3
+不得不|bù dé bù|w_budebu
+非|fēi|w_fei_2
+难怪|nán guài|w_nanguai
+幸亏|xìng kuī|w_xingkui
+好在|hǎo zài|w_haozai
+何况|hé kuàng|w_hekuang
+心情|xīn qíng|w_xinqing
+态度|tài du|w_taidu
+开心|kāi xīn|w_kaixin
+无聊|wú liáo|w_wuliao
+烦恼|fán nǎo|w_fannao
+得意|dé yì|w_deyi
+痛苦|tòng kǔ|w_tongku
+幸福|xìng fú|w_xingfu
+运气|yùn qi|w_yunqi
+倒霉|dǎo méi|w_daomei
+眼泪|yǎn lèi|w_yanlei
+微笑|wēi xiào|w_weixiao
+表情|biǎo qíng|w_biaoqing
+尴尬|gān gà|w_ganga
+心|xīn|w_xin_3
+温暖|wēn nuǎn|w_wennuan
+孤单|gū dān|w_gudan
+冷静|lěng jìng|w_lengjing
+怀疑|huái yí|w_huaiyi
+梦想|mèng xiǎng|w_mengxiang
+愿意|yuàn yì|w_yuanyi
+乐观|lè guān|w_leguan
+悲观|bēi guān|w_beiguan
+勇敢|yǒng gǎn|w_yonggan
+胆小|dǎn xiǎo|w_danxiao
+坚强|jiān qiáng|w_jianqiang
+安慰|ān wèi|w_anwei
+爱情|ài qíng|w_aiqing
+浪漫|làng màn|w_langman
+吸引|xī yǐn|w_xiyin
+好奇|hào qí|w_haoqi
+敢|gǎn|w_gan_2
+怕|pà|w_pa_2
+骂|mà|w_ma_4
+吵|chǎo|w_chao_2
+抱怨|bào yuàn|w_baoyuan
+遗憾|yí hàn|w_yihan
+可怜|kě lián|w_kelian
+祝贺|zhù hè|w_zhuhe
+祝福|zhù fú|w_zhufu
+恭喜|gōng xǐ|w_gongxi
+忍不住|rěn bu zhù|w_renbuzhu
+打扰|dǎ rǎo|w_darao
+不可|bù kě|w_buke
+左右|zuǒ yòu|w_zuoyou
+百分之|bǎi fēn zhī|w_baifenzhi
+倍|bèi|w_bei_4
+一半|yí bàn|w_yiban_2
+各|gè|w_ge_3
+所有|suǒ yǒu|w_suoyou
+全部|quán bù|w_quanbu
+一切|yí qiè|w_yiqie
+什么的|shén me de|w_shenmede
+等等|děng děng|w_dengdeng
+购物|gòu wù|w_gouwu
+商场|shāng chǎng|w_shangchang
+付款|fù kuǎn|w_fukuan
+信用卡|xìn yòng kǎ|w_xinyongka
+零钱|líng qián|w_lingqian
+售货员|shòu huò yuán|w_shouhuoyuan
+快递|kuài dì|w_kuaidi
+包裹|bāo guǒ|w_baoguo
+退|tuì|w_tui_2
+赚|zhuàn|w_zhuan_2
+存|cún|w_cun
+取|qǔ|w_qu_2
+总共|zǒng gòng|w_zonggong
+亿|yì|w_yi_2
+计算|jì suàn|w_jisuan
+涨|zhǎng|w_zhang_2
+广告|guǎng gào|w_guanggao
+商品|shāng pǐn|w_shangpin
+毛|máo|w_mao_2
+角|jiǎo|w_jiao_5
+大约|dà yuē|w_dayue
+平均|píng jūn|w_pingjun
+超过|chāo guò|w_chaoguo
+达到|dá dào|w_dadao
+足够|zú gòu|w_zugou
+缺少|quē shǎo|w_queshao
+费用|fèi yong|w_feiyong
+袜子|wà zi|w_wazi
+手套|shǒu tào|w_shoutao
+围巾|wéi jīn|w_weijin
+毛衣|máo yī|w_maoyi
+皮鞋|pí xié|w_pixie
+塑料袋|sù liào dài|w_suliaodai
+家具|jiā jù|w_jiaju
+电池|diàn chí|w_dianchi
+数|shǔ|w_shu_4
+双|shuāng|w_shuang
+份|fèn|w_fen_2
+瓶|píng|w_ping
+收据|shōu jù|w_shouju
+成为|chéng wéi|w_chengwei
+满|mǎn|w_man_2
+有的|yǒu de|w_youde
+而|ér|w_er_2
+自然|zì rán|w_ziran
+地球|dì qiú|w_diqiu
+气候|qì hòu|w_qihou
+阳光|yáng guāng|w_yangguang
+太阳|tài yáng|w_taiyang
+月亮|yuè liang|w_yueliang
+星星|xīng xing|w_xingxing
+云|yún|w_yun
+干燥|gān zào|w_ganzao
+植物|zhí wù|w_zhiwu
+叶子|yè zi|w_yezi
+海洋|hǎi yáng|w_haiyang
+湖|hú|w_hu
+现代|xiàn dài|w_xiandai
+渐渐|jiàn jiàn|w_jianjian
+天空|tiān kōng|w_tiankong_2
+雾|wù|w_wu_2
+美丽|měi lì|w_meili
+种|zhòng|w_zhong4v
+动物园|dòng wù yuán|w_dongwuyuan
+牛|niú|w_niu
+羊|yáng|w_yang
+猪|zhū|w_zhu_4
+鸡|jī|w_ji_6
+蚊子|wén zi|w_wenzi
+世纪|shì jì|w_shiji_2
+年代|nián dài|w_niandai
+未来|wèi lái|w_weilai
+消失|xiāo shī|w_xiaoshi_2
+出现|chū xiàn|w_chuxian
+存在|cún zài|w_cunzai
+产生|chǎn shēng|w_chansheng
+塑料|sù liào|w_suliao
+电|diàn|w_dian_2
+冻|dòng|w_dong_5
+干|gān|w_gan_3
+深|shēn|w_shen
+浅|qiǎn|w_qian_3
+宽|kuān|w_kuan
+窄|zhǎi|w_zhai
+厚|hòu|w_hou
+薄|báo|w_bao_4
+亮|liàng|w_liang_4
+暗|àn|w_an
+低|dī|w_di
+沙漠|shā mò|w_shamo
+传统|chuán tǒng|w_chuantong
+风俗|fēng sú|w_fengsu
+中秋节|zhōng qiū jié|w_zhongqiujie
+月饼|yuè bing|w_yuebing
+拜年|bài nián|w_bainian
+庆祝|qìng zhù|w_qingzhu
+艺术|yì shù|w_yishu
+京剧|jīng jù|w_jingju
+演出|yǎn chū|w_yanchu
+演员|yǎn yuán|w_yanyuan
+观众|guān zhòng|w_guanzhong
+舞台|wǔ tái|w_wutai
+诗|shī|w_shi_5
+书法|shū fǎ|w_shufa
+画家|huà jiā|w_huajia
+作家|zuò jiā|w_zuojia
+作品|zuò pǐn|w_zuopin
+古代|gǔ dài|w_gudai
+博物馆|bó wù guǎn|w_bowuguan
+建筑|jiàn zhù|w_jianzhu
+功夫|gōng fu|w_gongfu
+文字|wén zì|w_wenzi_2
+成语|chéng yǔ|w_chengyu
+意义|yì yì|w_yiyi
+特色|tè sè|w_tese
+著名|zhù míng|w_zhuming
+欣赏|xīn shǎng|w_xinshang
+烟花|yān huā|w_yanhua
+端午节|duān wǔ jié|w_duanwujie
+龙|lóng|w_long
+圆|yuán|w_yuan_3
+家庭|jiā tíng|w_jiating
+干杯|gān bēi|w_ganbei
+流行|liú xíng|w_liuxing
+保留|bǎo liú|w_baoliu
+丰富|fēng fù|w_fengfu
+掌声|zhǎng shēng|w_zhangsheng
+弹|tán|w_tan
+钢琴|gāng qín|w_gangqin
+吉他|jí tā|w_jita
+展览|zhǎn lǎn|w_zhanlan
+参观|cān guān|w_canguan
+发明|fā míng|w_faming
+烤鸭|kǎo yā|w_kaoya
+纪念|jì niàn|w_jinian
+尊敬|zūn jìng|w_zunjing
+幸运|xìng yùn|w_xingyun
+文明|wén míng|w_wenming
+茶叶|chá yè|w_chaye
+宝贵|bǎo guì|w_baogui
+据说|jù shuō|w_jushuo
+可见|kě jiàn|w_kejian
+总之|zǒng zhī|w_zongzhi
+总的来说|zǒng de lái shuō|w_zongdelaishuo
+另外|lìng wài|w_lingwai
+此外|cǐ wài|w_ciwai
+甚至|shèn zhì|w_shenzhi
+并且|bìng qiě|w_bingqie
+听说|tīng shuō|w_tingshuo
+愿望|yuàn wàng|w_yuanwang
+实现|shí xiàn|w_shixian
+挑战|tiǎo zhàn|w_tiaozhan
+克服|kè fú|w_kefu
+信心|xìn xīn|w_xinxin
+技术|jì shù|w_jishu
+网络|wǎng luò|w_wangluo
+机器人|jī qì rén|w_jiqiren
+人生|rén shēng|w_rensheng
+一辈子|yí bèi zi|w_yibeizi
+退休|tuì xiū|w_tuixiu
+进行|jìn xíng|w_jinxing
+提出|tí chū|w_tichu
+建立|jiàn lì|w_jianli_2
+创造|chuàng zào|w_chuangzao
+结论|jié lùn|w_jielun
+合作|hé zuò|w_hezuo
+竞争|jìng zhēng|w_jingzheng
+美好|měi hǎo|w_meihao
+勇气|yǒng qì|w_yongqi
+养|yǎng|w_yang_2
+搬家|bān jiā|w_banjia
+珍惜|zhēn xī|w_zhenxi
+时代|shí dài|w_shidai
+不仅|bù jǐn|w_bujin
+反而|fǎn ér|w_faner
+却|què|w_que
+然而|rán ér|w_raner
+这样|zhè yàng|w_zheyang
+那样|nà yàng|w_nayang
+如何|rú hé|w_ruhe
+怎样|zěn yàng|w_zenyang
+是否|shì fǒu|w_shifou
+以及|yǐ jí|w_yiji
+包括|bāo kuò|w_baokuo
+其中|qí zhōng|w_qizhong
+之一|zhī yī|w_zhiyi
+某|mǒu|w_mou
+任何|rèn hé|w_renhe
+部分|bù fen|w_bufen
+只是|zhǐ shì|w_zhishi_2
+果然|guǒ rán|w_guoran
+万一|wàn yī|w_wanyi
+未必|wèi bì|w_weibi
+不见得|bú jiàn de|w_bujiande
+何必|hé bì|w_hebi
+难免|nán miǎn|w_nanmian
+不免|bù miǎn|w_bumian
+似乎|sì hū|w_sihu
+升职|shēng zhí|w_shengzhi
+待遇|dài yù|w_daiyu
+员工|yuán gōng|w_yuangong
+领导|lǐng dǎo|w_lingdao
+经营|jīng yíng|w_jingying
+企业|qǐ yè|w_qiye
+单位|dān wèi|w_danwei
+岗位|gǎng wèi|w_gangwei
+录取|lù qǔ|w_luqu
+合格|hé gé|w_hege
+资格|zī gé|w_zige
+培训|péi xùn|w_peixun
+技能|jì néng|w_jineng
+本领|běn lǐng|w_benling
+业务|yè wù|w_yewu
+项目|xiàng mù|w_xiangmu
+客户|kè hù|w_kehu
+谈判|tán pàn|w_tanpan
+协议|xié yì|w_xieyi
+签字|qiān zì|w_qianzi
+制度|zhì dù|w_zhidu
+措施|cuò shī|w_cuoshi
+优势|yōu shì|w_youshi
+对手|duì shǒu|w_duishou
+成就|chéng jiù|w_chengjiu
+成果|chéng guǒ|w_chengguo
+奖励|jiǎng lì|w_jiangli
+批准|pī zhǔn|w_pizhun
+失业|shī yè|w_shiye
+创业|chuàng yè|w_chuangye
+机构|jī gòu|w_jigou
+秘书|mì shū|w_mishu
+主任|zhǔ rèn|w_zhuren
+会计|kuài jì|w_kuaiji
+工程师|gōng chéng shī|w_gongchengshi
+设计|shè jì|w_sheji
+方案|fāng àn|w_fangan
+报告|bào gào|w_baogao
+发言|fā yán|w_fayan
+表现|biǎo xiàn|w_biaoxian
+评价|píng jià|w_pingjia
+承担|chéng dān|w_chengdan
+负担|fù dān|w_fudan
+义务|yì wù|w_yiwu
+权利|quán lì|w_quanli
+勤奋|qín fèn|w_qinfen
+踏实|tā shi|w_tashi
+失误|shī wù|w_shiwu_2
+改进|gǎi jìn|w_gaijin
+改善|gǎi shàn|w_gaishan
+节奏|jié zòu|w_jiezou
+忙碌|máng lù|w_manglu
+哪怕|nǎ pà|w_napa
+要不是|yào bú shì|w_yaobushi
+假如|jiǎ rú|w_jiaru
+倘若|tǎng ruò|w_tangruo
+一旦|yí dàn|w_yidan
+固然|gù rán|w_guran
+即便|jí biàn|w_jibian
+婚姻|hūn yīn|w_hunyin
+夫妻|fū qī|w_fuqi
+婆婆|pó po|w_popo
+媳妇|xí fu|w_xifu
+女婿|nǚ xu|w_nuxu
+姥姥|lǎo lao|w_laolao
+外婆|wài pó|w_waipo
+兄弟|xiōng dì|w_xiongdi
+姐妹|jiě mèi|w_jiemei
+亲人|qīn rén|w_qinren
+长辈|zhǎng bèi|w_zhangbei
+晚辈|wǎn bèi|w_wanbei
+后代|hòu dài|w_houdai
+祖先|zǔ xiān|w_zuxian
+家务|jiā wù|w_jiawu
+怀孕|huái yùn|w_huaiyun
+抚养|fǔ yǎng|w_fuyang
+培养|péi yǎng|w_peiyang
+成长|chéng zhǎng|w_chengzhang
+青春|qīng chūn|w_qingchun
+青少年|qīng shào nián|w_qingshaonian
+儿童|ér tóng|w_ertong
+宝贝|bǎo bèi|w_baobei
+独立|dú lì|w_duli
+依赖|yī lài|w_yilai
+依靠|yī kào|w_yikao
+关怀|guān huái|w_guanhuai
+体贴|tǐ tiē|w_titie
+温柔|wēn róu|w_wenrou
+孝顺|xiào shùn|w_xiaoshun
+离婚|lí hūn|w_lihun
+和好|hé hǎo|w_hehao
+包容|bāo róng|w_baorong
+陪伴|péi bàn|w_peiban
+团聚|tuán jù|w_tuanju
+团圆|tuán yuán|w_tuanyuan
+分别|fēn bié|w_fenbie
+告别|gào bié|w_gaobie
+牵挂|qiān guà|w_qiangua
+操心|cāo xīn|w_caoxin
+唠叨|láo dao|w_laodao
+嫌|xián|w_xian_3
+宠|chǒng|w_chong
+家乡|jiā xiāng|w_jiaxiang
+故乡|gù xiāng|w_guxiang
+房屋|fáng wū|w_fangwu
+装修|zhuāng xiū|w_zhuangxiu
+恋爱|liàn ài|w_lianai
+嫁|jià|w_jia_2
+娶|qǔ|w_qu_3
+照料|zhào liào|w_zhaoliao
+亲爱|qīn ài|w_qinai
+和睦|hé mù|w_hemu
+以便|yǐ biàn|w_yibian_2
+以免|yǐ miǎn|w_yimian
+从而|cóng ér|w_conger
+因而|yīn ér|w_yiner
+进而|jìn ér|w_jiner
+由此可见|yóu cǐ kě jiàn|w_youcikejian
+市场|shì chǎng|w_shichang
+投资|tóu zī|w_touzi
+股票|gǔ piào|w_gupiao
+利润|lì rùn|w_lirun
+成本|chéng běn|w_chengben
+支出|zhī chū|w_zhichu
+消费|xiāo fèi|w_xiaofei
+价值|jià zhí|w_jiazhi
+物价|wù jià|w_wujia
+贷款|dài kuǎn|w_daikuan
+利息|lì xī|w_lixi
+存款|cún kuǎn|w_cunkuan
+账户|zhàng hù|w_zhanghu
+汇率|huì lǜ|w_huilu
+货币|huò bì|w_huobi
+资金|zī jīn|w_zijin
+财产|cái chǎn|w_caichan
+富|fù|w_fu
+穷|qióng|w_qiong
+贫困|pín kùn|w_pinkun
+富裕|fù yù|w_fuyu
+生产|shēng chǎn|w_shengchan
+产品|chǎn pǐn|w_chanpin
+品牌|pǐn pái|w_pinpai
+商业|shāng yè|w_shangye
+贸易|mào yì|w_maoyi_2
+进口|jìn kǒu|w_jinkou
+交易|jiāo yì|w_jiaoyi
+销售|xiāo shòu|w_xiaoshou
+营业|yíng yè|w_yingye
+零售|líng shòu|w_lingshou
+优惠|yōu huì|w_youhui
+税|shuì|w_shui_3
+发票|fā piào|w_fapiao
+账单|zhàng dān|w_zhangdan
+预算|yù suàn|w_yusuan
+赔偿|péi cháng|w_peichang
+损失|sǔn shī|w_sunshi
+下降|xià jiàng|w_xiajiang
+上升|shàng shēng|w_shangsheng
+繁荣|fán róng|w_fanrong
+危机|wēi jī|w_weiji
+风险|fēng xiǎn|w_fengxian
+保险|bǎo xiǎn|w_baoxian
+行业|háng yè|w_hangye
+工厂|gōng chǎng|w_gongchang
+工人|gōng rén|w_gongren
+农民|nóng mín|w_nongmin
+合算|hé suàn|w_hesuan
+实惠|shí huì|w_shihui
+破产|pò chǎn|w_pochan
+效益|xiào yì|w_xiaoyi
+供应|gōng yìng|w_gongying
+需求|xū qiú|w_xuqiu
+舍不得|shě bu de|w_shebude
+恨不得|hèn bu de|w_henbude
+免不了|miǎn bu liǎo|w_mianbuliao
+少不了|shǎo bu liǎo|w_shaobuliao
+说不定|shuō bu dìng|w_shuobuding
+不由得|bù yóu de|w_buyoude
+巴不得|bā bu de|w_babude
+心理|xīn lǐ|w_xinli
+情绪|qíng xù|w_qingxu
+焦虑|jiāo lǜ|w_jiaolu
+失眠|shī mián|w_shimian
+疲劳|pí láo|w_pilao
+精力|jīng lì|w_jingli_3
+健身|jiàn shēn|w_jianshen
+饮食|yǐn shí|w_yinshi
+睡眠|shuì mián|w_shuimian
+熬夜|áo yè|w_aoye
+作息|zuò xī|w_zuoxi
+戒烟|jiè yān|w_jieyan
+吸烟|xī yān|w_xiyan
+治疗|zhì liáo|w_zhiliao
+手术|shǒu shù|w_shoushu
+住院|zhù yuàn|w_zhuyuan
+出院|chū yuàn|w_chuyuan
+医疗|yī liáo|w_yiliao
+症状|zhèng zhuàng|w_zhengzhuang
+过敏|guò mǐn|w_guomin
+感染|gǎn rǎn|w_ganran
+预防|yù fáng|w_yufang
+康复|kāng fù|w_kangfu
+体检|tǐ jiǎn|w_tijian
+血压|xuè yā|w_xueya
+心脏|xīn zàng|w_xinzang
+大脑|dà nǎo|w_danao
+肌肉|jī ròu|w_jirou_2
+骨头|gǔ tou|w_gutou
+肩膀|jiān bǎng|w_jianbang
+脖子|bó zi|w_bozi
+眉毛|méi mao|w_meimao
+嘴唇|zuǐ chún|w_zuichun
+寿命|shòu mìng|w_shouming
+长寿|cháng shòu|w_changshou
+衰老|shuāi lǎo|w_shuailao
+苗条|miáo tiao|w_miaotiao
+肥胖|féi pàng|w_feipang
+体重|tǐ zhòng|w_tizhong
+身材|shēn cái|w_shencai
+姿势|zī shì|w_zishi
+心态|xīn tài|w_xintai
+消极|xiāo jí|w_xiaoji
+情感|qíng gǎn|w_qinggan
+发泄|fā xiè|w_faxie
+孤独|gū dú|w_gudu
+寂寞|jì mò|w_jimo
+胃|wèi|w_wei_3
+牙|yá|w_ya
+药物|yào wù|w_yaowu
+诊断|zhěn duàn|w_zhenduan
+护理|hù lǐ|w_huli
+按摩|àn mó|w_anmo
+以|yǐ|w_yi_3
+为|wéi|w_wei_4
+当作|dàng zuò|w_dangzuo
+看作|kàn zuò|w_kanzuo
+将|jiāng|w_jiang_2
+于|yú|w_yu_3
+组成|zǔ chéng|w_zucheng
+所|suǒ|w_suo
+科学家|kē xué jiā|w_kexuejia
+实验|shí yàn|w_shiyan
+数据|shù jù|w_shuju
+理论|lǐ lùn|w_lilun
+原理|yuán lǐ|w_yuanli
+软件|ruǎn jiàn|w_ruanjian
+硬件|yìng jiàn|w_yingjian
+程序|chéng xù|w_chengxu
+人工|rén gōng|w_rengong
+智能|zhì néng|w_zhineng
+机器|jī qì|w_jiqi
+设备|shè bèi|w_shebei
+仪器|yí qì|w_yiqi_2
+物理|wù lǐ|w_wuli
+化学|huà xué|w_huaxue
+生物|shēng wù|w_shengwu
+地理|dì lǐ|w_dili
+宇宙|yǔ zhòu|w_yuzhou
+太空|tài kōng|w_taikong
+星球|xīng qiú|w_xingqiu
+卫星|wèi xīng|w_weixing
+火箭|huǒ jiàn|w_huojian
+能源|néng yuán|w_nengyuan
+资源|zī yuán|w_ziyuan
+金属|jīn shǔ|w_jinshu
+物质|wù zhì|w_wuzhi
+分析|fēn xī|w_fenxi
+假设|jiǎ shè|w_jiashe
+推测|tuī cè|w_tuice
+观察|guān chá|w_guancha
+测量|cè liáng|w_celiang
+统计|tǒng jì|w_tongji
+比例|bǐ lì|w_bili
+精确|jīng què|w_jingque
+误差|wù chā|w_wucha
+创新|chuàng xīn|w_chuangxin
+发达|fā dá|w_fada
+先进|xiān jìn|w_xianjin_2
+落后|luò hòu|w_luohou
+领域|lǐng yù|w_lingyu
+专家|zhuān jiā|w_zhuanjia
+学者|xué zhě|w_xuezhe
+规模|guī mó|w_guimo
+电子|diàn zǐ|w_dianzi
+信号|xìn hào|w_xinhao
+系统|xì tǒng|w_xitong
+功能|gōng néng|w_gongneng
+操作|cāo zuò|w_caozuo
+密切|mì qiè|w_miqie
+显示|xiǎn shì|w_xianshi
+结构|jié gòu|w_jiegou
+模型|mó xíng|w_moxing
+而言|ér yán|w_eryan
+看来|kàn lái|w_kanlai
+换句话说|huàn jù huà shuō|w_huanjuhuashuo
+也就是说|yě jiù shì shuō|w_yejiushishuo
+总而言之|zǒng ér yán zhī|w_zongeryanzhi
+况且|kuàng qiě|w_kuangqie
+媒体|méi tǐ|w_meiti
+采访|cǎi fǎng|w_caifang
+主持人|zhǔ chí rén|w_zhuchiren
+频道|pín dào|w_pindao
+网友|wǎng yǒu|w_wangyou
+评论|píng lùn|w_pinglun
+立场|lì chǎng|w_lichang
+角度|jiǎo dù|w_jiaodu
+争论|zhēng lùn|w_zhenglun
+辩论|biàn lùn|w_bianlun
+赞成|zàn chéng|w_zancheng
+公开|gōng kāi|w_gongkai
+真相|zhēn xiàng|w_zhenxiang
+可靠|kě kào|w_kekao
+客观|kè guān|w_keguan
+主观|zhǔ guān|w_zhuguan
+片面|piàn miàn|w_pianmian
+全面|quán miàn|w_quanmian
+合理|hé lǐ|w_heli
+道理|dào li|w_daoli
+事实|shì shí|w_shishi
+证据|zhèng jù|w_zhengju
+例外|lì wài|w_liwai
+趋势|qū shì|w_qushi
+热点|rè diǎn|w_redian
+话题|huà tí|w_huati
+关注|guān zhù|w_guanzhu
+宣传|xuān chuán|w_xuanchuan
+传播|chuán bō|w_chuanbo
+发表|fā biǎo|w_fabiao
+读者|dú zhě|w_duzhe
+杂志|zá zhì|w_zazhi
+出版|chū bǎn|w_chuban
+言论|yán lùn|w_yanlun
+强调|qiáng diào|w_qiangdiao
+承认|chéng rèn|w_chengren
+否认|fǒu rèn|w_fouren
+说服|shuō fú|w_shuofu
+误解|wù jiě|w_wujie
+一致|yí zhì|w_yizhi_2
+分歧|fēn qí|w_fenqi
+反映|fǎn yìng|w_fanying
+反应|fǎn yìng|w_fanying_2
+声明|shēng míng|w_shengming_2
+时事|shí shì|w_shishi_2
+报刊|bào kān|w_baokan
+栏目|lán mù|w_lanmu
+互动|hù dòng|w_hudong
+转发|zhuǎn fā|w_zhuanfa
+点击|diǎn jī|w_dianji
+平台|píng tái|w_pingtai
+用户|yòng hù|w_yonghu
+隐私|yǐn sī|w_yinsi
+舆论|yú lùn|w_yulun
+自从|zì cóng|w_zicong
+以来|yǐ lái|w_yilai_2
+趁|chèn|w_chen
+沿着|yán zhe|w_yanzhe
+朝|cháo|w_chao_3
+凭|píng|w_ping_2
+按|àn|w_an_2
+市区|shì qū|w_shiqu
+居住|jū zhù|w_juzhu
+住宅|zhù zhái|w_zhuzhai
+房价|fáng jià|w_fangjia_2
+公寓|gōng yù|w_gongyu
+小区|xiǎo qū|w_xiaoqu
+社区|shè qū|w_shequ
+物业|wù yè|w_wuye
+公交|gōng jiāo|w_gongjiao
+车辆|chē liàng|w_cheliang
+拥挤|yōng jǐ|w_yongji
+堵|dǔ|w_du_3
+驾驶|jià shǐ|w_jiashi
+驾照|jià zhào|w_jiazhao
+车厢|chē xiāng|w_chexiang
+站台|zhàn tái|w_zhantai
+车道|chē dào|w_chedao
+马路|mǎ lù|w_malu
+人行道|rén xíng dào|w_renxingdao
+路线|lù xiàn|w_luxian
+导航|dǎo háng|w_daohang
+便利|biàn lì|w_bianli
+繁华|fán huá|w_fanhua
+噪音|zào yīn|w_zaoyin
+治安|zhì ān|w_zhian
+设施|shè shī|w_sheshi
+规划|guī huà|w_guihua
+建设|jiàn shè|w_jianshe
+改造|gǎi zào|w_gaizao
+拆|chāi|w_chai
+修建|xiū jiàn|w_xiujian
+桥梁|qiáo liáng|w_qiaoliang
+隧道|suì dào|w_suidao
+大厦|dà shà|w_dasha
+街头|jiē tóu|w_jietou
+夜景|yè jǐng|w_yejing
+灯光|dēng guāng|w_dengguang
+绿化|lǜ huà|w_luhua
+垃圾桶|lā jī tǒng|w_lajitong
+回收|huí shōu|w_huishou
+节能|jié néng|w_jieneng
+共享|gòng xiǎng|w_gongxiang
+步行|bù xíng|w_buxing
+打车|dǎ chē|w_dache
+租房|zū fáng|w_zufang
+房东|fáng dōng|w_fangdong
+搬迁|bān qiān|w_banqian
+移民|yí mín|w_yimin
+密集|mì jí|w_miji
+宽敞|kuān chang|w_kuanchang
+狭窄|xiá zhǎi|w_xiazhai
+快捷|kuài jié|w_kuaijie
+准点|zhǔn diǎn|w_zhundian
+总算|zǒng suàn|w_zongsuan
+偶然|ǒu rán|w_ouran
+时而|shí ér|w_shier
+人物|rén wù|w_renwu_2
+传记|zhuàn jì|w_zhuanji
+一生|yì shēng|w_yisheng_2
+命运|mìng yùn|w_mingyun
+机遇|jī yù|w_jiyu
+挫折|cuò zhé|w_cuozhe
+奋斗|fèn dòu|w_fendou
+名人|míng rén|w_mingren
+英雄|yīng xióng|w_yingxiong
+伟大|wěi dà|w_weida
+平凡|píng fán|w_pingfan
+天才|tiān cái|w_tiancai
+才能|cái néng|w_caineng
+才华|cái huá|w_caihua
+谦虚|qiān xū|w_qianxu
+诚恳|chéng kěn|w_chengken
+自豪|zì háo|w_zihao
+感激|gǎn jī|w_ganji
+往事|wǎng shì|w_wangshi
+当年|dāng nián|w_dangnian
+童年|tóng nián|w_tongnian
+少年|shào nián|w_shaonian
+晚年|wǎn nián|w_wannian
+去世|qù shì|w_qushi_2
+诞生|dàn shēng|w_dansheng
+面临|miàn lín|w_mianlin
+转变|zhuǎn biàn|w_zhuanbian
+决心|jué xīn|w_juexin
+毅力|yì lì|w_yili
+信念|xìn niàn|w_xinnian
+追求|zhuī qiú|w_zhuiqiu
+荣誉|róng yù|w_rongyu
+声誉|shēng yù|w_shengyu
+获得|huò dé|w_huode
+赢得|yíng dé|w_yingde
+失去|shī qù|w_shiqu_2
+珍贵|zhēn guì|w_zhengui
+恰好|qià hǎo|w_qiahao
+刚好|gāng hǎo|w_ganghao
+碰巧|pèng qiǎo|w_pengqiao
+迷茫|mí máng|w_mimang
+艰难|jiān nán|w_jiannan
+辛苦|xīn kǔ|w_xinku
+勤劳|qín láo|w_qinlao
+朴素|pǔ sù|w_pusu
+节俭|jié jiǎn|w_jiejian
+慷慨|kāng kǎi|w_kangkai
+热爱|rè ài|w_reai
+贡献|gòng xiàn|w_gongxian
+启发|qǐ fā|w_qifa
+鼓舞|gǔ wǔ|w_guwu
+感受|gǎn shòu|w_ganshou
+体会|tǐ huì|w_tihui
+过程|guò chéng|w_guocheng
+结局|jié jú|w_jieju
+开头|kāi tóu|w_kaitou
+情节|qíng jié|w_qingjie
+宁愿|nìng yuàn|w_ningyuan
+要么|yào me|w_yaome
+并非|bìng fēi|w_bingfei
+教学|jiào xué|w_jiaoxue
+课堂|kè táng|w_ketang
+学科|xué kē|w_xueke
+学历|xué lì|w_xueli
+文凭|wén píng|w_wenping
+学位|xué wèi|w_xuewei
+本科|běn kē|w_benke
+导师|dǎo shī|w_daoshi
+校长|xiào zhǎng|w_xiaozhang
+教师|jiào shī|w_jiaoshi_2
+入学|rù xué|w_ruxue
+招生|zhāo shēng|w_zhaosheng
+报考|bào kǎo|w_baokao
+分数|fēn shù|w_fenshu
+满分|mǎn fēn|w_manfen
+排名|pái míng|w_paiming
+竞赛|jìng sài|w_jingsai
+奖学金|jiǎng xué jīn|w_jiangxuejin
+学费|xué fèi|w_xuefei
+教材|jiào cái|w_jiaocai
+论文|lùn wén|w_lunwen
+背诵|bèi sòng|w_beisong
+思考|sī kǎo|w_sikao
+思维|sī wéi|w_siwei
+逻辑|luó ji|w_luoji
+智力|zhì lì|w_zhili
+天赋|tiān fù|w_tianfu
+被动|bèi dòng|w_beidong
+自觉|zì jué|w_zijue
+自学|zì xué|w_zixue
+辅导|fǔ dǎo|w_fudao
+补习|bǔ xí|w_buxi
+家教|jiā jiào|w_jiajiao
+公平|gōng píng|w_gongping
+素质|sù zhì|w_suzhi
+品德|pǐn dé|w_pinde
+学问|xué wen|w_xuewen
+常识|cháng shí|w_changshi
+熟练|shú liàn|w_shulian
+杰出|jié chū|w_jiechu
+提问|tí wèn|w_tiwen
+讲解|jiǎng jiě|w_jiangjie
+示范|shì fàn|w_shifan
+指导|zhǐ dǎo|w_zhidao_3
+批改|pī gǎi|w_pigai
+测验|cè yàn|w_ceyan
+毕业生|bì yè shēng|w_biyesheng
+校园|xiào yuán|w_xiaoyuan
+宿舍|sù shè|w_sushe
+食堂|shí táng|w_shitang
+操场|cāo chǎng|w_caochang
+实验室|shí yàn shì|w_shiyanshi
+图书|tú shū|w_tushu
+阅览室|yuè lǎn shì|w_yuelanshi
+社团|shè tuán|w_shetuan
+讲台|jiǎng tái|w_jiangtai
+粉笔|fěn bǐ|w_fenbi
+莫非|mò fēi|w_mofei
+何尝|hé cháng|w_hechang
+哪里|nǎ li|w_nali_2
+倒是|dào shì|w_daoshi_2
+降水|jiàng shuǐ|w_jiangshui
+暴雨|bào yǔ|w_baoyu
+台风|tái fēng|w_taifeng
+洪水|hóng shuǐ|w_hongshui
+干旱|gān hàn|w_ganhan
+地震|dì zhèn|w_dizhen
+灾难|zāi nàn|w_zainan
+灾害|zāi hài|w_zaihai
+火灾|huǒ zāi|w_huozai
+救|jiù|w_jiu_6
+生态|shēng tài|w_shengtai
+物种|wù zhǒng|w_wuzhong
+野生|yě shēng|w_yesheng
+草原|cǎo yuán|w_caoyuan
+湖泊|hú pō|w_hupo
+河流|hé liú|w_heliu
+山脉|shān mài|w_shanmai
+高原|gāo yuán|w_gaoyuan
+平原|píng yuán|w_pingyuan
+岛|dǎo|w_dao_4
+海岸|hǎi àn|w_haian
+雪山|xuě shān|w_xueshan
+气温|qì wēn|w_qiwen
+升高|shēng gāo|w_shenggao
+变暖|biàn nuǎn|w_biannuan
+全球|quán qiú|w_quanqiu
+排放|pái fàng|w_paifang
+治理|zhì lǐ|w_zhili_2
+清洁|qīng jié|w_qingjie_2
+循环|xún huán|w_xunhuan
+灭绝|miè jué|w_miejue
+繁殖|fán zhí|w_fanzhi
+蝴蝶|hú dié|w_hudie
+昆虫|kūn chóng|w_kunchong
+狼|láng|w_lang
+熊|xióng|w_xiong
+猴子|hóu zi|w_houzi
+蛇|shé|w_she
+鹿|lù|w_lu_3
+鲸|jīng|w_jing
+天然|tiān rán|w_tianran
+景观|jǐng guān|w_jingguan
+日出|rì chū|w_richu
+日落|rì luò|w_riluo
+彩虹|cǎi hóng|w_caihong
+闪电|shǎn diàn|w_shandian
+雷|léi|w_lei_2
+寒冷|hán lěng|w_hanleng
+炎热|yán rè|w_yanre
+潮湿|cháo shī|w_chaoshi_2
+凉爽|liáng shuǎng|w_liangshuang
+预报|yù bào|w_yubao
+警告|jǐng gào|w_jinggao
+危害|wēi hài|w_weihai
+威胁|wēi xié|w_weixie
+恶劣|è liè|w_elie
+之所以|zhī suǒ yǐ|w_zhisuoyi
+之|zhī|w_zhi_3
+其|qí|w_qi_4
+朝代|cháo dài|w_chaodai
+皇帝|huáng dì|w_huangdi
+宫殿|gōng diàn|w_gongdian
+遗址|yí zhǐ|w_yizhi_3
+文物|wén wù|w_wenwu
+古迹|gǔ jì|w_guji_2
+遗产|yí chǎn|w_yichan
+礼仪|lǐ yí|w_liyi
+民间|mín jiān|w_minjian
+传说|chuán shuō|w_chuanshuo
+神话|shén huà|w_shenhua
+寓言|yù yán|w_yuyan_2
+诗人|shī rén|w_shiren
+诗歌|shī gē|w_shige
+文学|wén xué|w_wenxue
+戏剧|xì jù|w_xiju
+舞蹈|wǔ dǎo|w_wudao
+绘画|huì huà|w_huihua
+瓷器|cí qì|w_ciqi
+丝绸|sī chóu|w_sichou
+战争|zhàn zhēng|w_zhanzheng
+和平|hé píng|w_heping
+革命|gé mìng|w_geming
+统一|tǒng yī|w_tongyi_2
+国王|guó wáng|w_guowang
+将军|jiāng jūn|w_jiangjun
+士兵|shì bīng|w_shibing
+军队|jūn duì|w_jundui
+胜利|shèng lì|w_shengli
+敌人|dí rén|w_diren
+封建|fēng jiàn|w_fengjian
+起源|qǐ yuán|w_qiyuan
+衰落|shuāi luò|w_shuailuo
+记载|jì zǎi|w_jizai
+文献|wén xiàn|w_wenxian
+考古|kǎo gǔ|w_kaogu
+古老|gǔ lǎo|w_gulao
+悠久|yōu jiǔ|w_youjiu
+灿烂|càn làn|w_canlan
+辉煌|huī huáng|w_huihuang
+王朝|wáng cháo|w_wangchao
+都城|dū chéng|w_ducheng
+百姓|bǎi xìng|w_baixing
+农业|nóng yè|w_nongye
+工业|gōng yè|w_gongye
+手工|shǒu gōng|w_shougong
+商人|shāng rén|w_shangren
+交往|jiāo wǎng|w_jiaowang
+传承|chuán chéng|w_chuancheng
+继承|jì chéng|w_jicheng
+保存|bǎo cún|w_baocun
+修复|xiū fù|w_xiufu
+珍藏|zhēn cáng|w_zhencang
+展示|zhǎn shì|w_zhanshi
+象征|xiàng zhēng|w_xiangzheng
+智慧|zhì huì|w_zhihui
+祖国|zǔ guó|w_zuguo
+尽管如此|jǐn guǎn rú cǐ|w_jinguanruci
+相反|xiāng fǎn|w_xiangfan
+再说|zài shuō|w_zaishuo
+反正|fǎn zhèng|w_fanzheng
+至今|zhì jīn|w_zhijin
+不料|bú liào|w_buliao
+现代化|xiàn dài huà|w_xiandaihua
+全球化|quán qiú huà|w_quanqiuhua
+城市化|chéng shì huà|w_chengshihua
+老龄化|lǎo líng huà|w_laolinghua
+平等|píng děng|w_pingdeng
+自由|zì yóu|w_ziyou
+道德|dào dé|w_daode
+价值观|jià zhí guān|w_jiazhiguan
+观念|guān niàn|w_guannian
+思想|sī xiǎng|w_sixiang
+意识|yì shi|w_yishi
+和谐|hé xié|w_hexie
+稳定|wěn dìng|w_wending
+冲突|chōng tū|w_chongtu
+前景|qián jǐng|w_qianjing
+预测|yù cè|w_yuce
+改革|gǎi gé|w_gaige
+开放|kāi fàng|w_kaifang
+政策|zhèng cè|w_zhengce
+公民|gōng mín|w_gongmin
+慈善|cí shàn|w_cishan
+捐款|juān kuǎn|w_juankuan
+救助|jiù zhù|w_jiuzhu
+差距|chā jù|w_chaju
+养老|yǎng lǎo|w_yanglao
+福利|fú lì|w_fuli
+保障|bǎo zhàng|w_baozhang
+就业|jiù yè|w_jiuye
+人类|rén lèi|w_renlei
+一代|yí dài|w_yidai
+下一代|xià yí dài|w_xiayidai
+数字化|shù zì huà|w_shuzihua
+自动|zì dòng|w_zidong
+虚拟|xū nǐ|w_xuni
+现实|xiàn shí|w_xianshi_2
+可能性|kě néng xìng|w_kenengxing
+必然|bì rán|w_biran
+未知|wèi zhī|w_weizhi_2
+探索|tàn suǒ|w_tansuo
+迎接|yíng jiē|w_yingjie
+面对|miàn duì|w_miandui
+转型|zhuǎn xíng|w_zhuanxing
+持续|chí xù|w_chixu
+长远|cháng yuǎn|w_changyuan
+短期|duǎn qī|w_duanqi
+长期|cháng qī|w_changqi
+后果|hòu guǒ|w_houguo
+代价|dài jià|w_daijia
+承诺|chéng nuò|w_chengnuo
+团结|tuán jié|w_tuanjie
+互助|hù zhù|w_huzhu
+关爱|guān ài|w_guanai
+尊严|zūn yán|w_zunyan
+美满|měi mǎn|w_meiman

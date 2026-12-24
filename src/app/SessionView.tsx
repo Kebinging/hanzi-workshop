@@ -11,6 +11,7 @@ import { RuleCard, RuleSheet, errorInfo } from '../ui/grammarKit';
 import { PeekSheet, WordDetail, CharBreakdown } from '../ui/PeekSheet';
 import { PinyinText, SentenceView, type TokenTap } from '../ui/Hanzi';
 import { Bar, Button, Card, Page, TopBar } from '../ui/kit';
+import { createStopwatch } from '../lib/stopwatch';
 
 interface Props { mode: 'normal' | 'flight'; onExit: () => void }
 
@@ -25,19 +26,31 @@ export function SessionView({ mode, onExit }: Props) {
   const [rule, setRule] = useState<GrammarPattern | null>(null);
   const [, force] = useState(0);
   const peeks = useRef<PeekRecord[]>([]);
-  const shownAt = useRef(0);
+  const [watch] = useState(() => createStopwatch());
+  const busy = useRef(false);   // an answer is being saved: ignore further taps
+  const [error, setError] = useState<unknown>(null);
 
   const load = useCallback((live: LiveSession) => {
-    const next = buildCurrent(live, content);
+    let next: Exercise | null;
+    try { next = buildCurrent(live, content); } catch (e) { setError(e ?? new Error('Unknown error')); return; }
     peeks.current = [];
+    busy.current = false;
     setOutcome(null);
     setEx(next);
-    shownAt.current = performance.now();
+    watch.reset();
     if (!next) {
       void endSession(live);
       setDone(true);
     }
-  }, []);
+  }, [watch]);
+
+  // Time with the app in the background (phone locked, another app) isn't thinking time.
+  useEffect(() => {
+    const onVisibility = () => (document.hidden ? watch.pause() : watch.resume());
+    onVisibility();
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => document.removeEventListener('visibilitychange', onVisibility);
+  }, [watch]);
 
   useEffect(() => {
     let alive = true;
@@ -45,10 +58,11 @@ export function SessionView({ mode, onExit }: Props) {
       if (!alive) return;
       setS(live);
       load(live);
-    });
+    }).catch((e: unknown) => { if (alive) setError(e ?? new Error('Unknown error')); });
     return () => { alive = false; };
   }, [mode, load]);
 
+  if (error) throw error; // shown by the ErrorBoundary
   if (!s) return <Page><p className="py-20 text-center text-ink-3">Preparing session…</p></Page>;
   if (done || !ex) return <Summary s={s} onExit={onExit} />;
 
@@ -60,7 +74,7 @@ export function SessionView({ mode, onExit }: Props) {
     if (t.token.kind === 'name') { setPeek({ name: t.token }); return; }
     if (!t.word) return;
     if (!outcome && ex.kind === 'recognition' && t.word.id === ex.word.id) return; // answer first
-    if (!outcome && !isPresentation) peeks.current.push({ wordId: t.word.id, level: t.level });
+    if (!outcome && !isPresentation) peeks.current.push({ wordId: t.word.id, level: t.level, target: t.token.kind === 'target' });
     else void logFreePeek({ wordId: t.word.id, level: t.level });
     setPeek({ word: t.word });
   };
@@ -72,31 +86,35 @@ export function SessionView({ mode, onExit }: Props) {
     load(s);
   };
 
+  /** Save an answer once, however many times it is tapped. */
+  const saveAnswer = async (choice: number | 'dk', submit: (latencyMs: number) => Promise<Outcome>) => {
+    if (outcome || busy.current) return;
+    busy.current = true;
+    try {
+      const res = await submit(watch.elapsed());
+      setOutcome({ ...res, choice });
+    } catch (e) { setError(e ?? new Error('Unknown error')); }
+  };
+
   const answerRecognition = async (choice: number | 'dk') => {
-    if (outcome || ex.kind !== 'recognition') return;
-    const latency = performance.now() - shownAt.current;
-    const res = await submitRecognition(s, ex, choice, latency, peeks.current);
-    setOutcome({ ...res, choice });
+    if (ex.kind !== 'recognition') return;
+    await saveAnswer(choice, (latency) => submitRecognition(s, ex, choice, latency, peeks.current));
   };
   const answerLookalike = async (choice: number) => {
-    if (outcome || ex.kind !== 'lookalike') return;
-    const latency = performance.now() - shownAt.current;
-    const res = item?.extraKey
-      ? await submitExtra(s, ex, content, {
+    if (ex.kind !== 'lookalike') return;
+    await saveAnswer(choice, (latency) => (item?.extraKey
+      ? submitExtra(s, ex, content, {
           correct: choice === ex.answer, codes: choice === ex.answer ? [] : [lookalikeErrorCode(ex.set)],
           learnerAnswer: ex.options[choice], expected: ex.char,
         })
-      : await submitLookalike(s, ex, choice, latency);
-    setOutcome({ ...res, choice });
+      : submitLookalike(s, ex, choice, latency)));
   };
 
   const answerGrammar = async (a: Omit<GrammarAttempt, 'latencyMs'>) => {
-    if (outcome || ex.kind === 'recognition' || ex.kind === 'lookalike') return;
-    const latency = performance.now() - shownAt.current;
-    const res = item?.extraKey
-      ? await submitExtra(s, ex, content, a)
-      : await submitGrammar(s, ex, { ...a, latencyMs: latency }, peeks.current);
-    setOutcome({ ...res, choice: 0 });
+    if (ex.kind === 'recognition' || ex.kind === 'lookalike') return;
+    await saveAnswer(0, (latency) => (item?.extraKey
+      ? submitExtra(s, ex, content, a)
+      : submitGrammar(s, ex, { ...a, latencyMs: latency }, peeks.current)));
   };
 
   const canTwin = !!outcome && !outcome.correct && !item?.extraKey && !isPresentation &&

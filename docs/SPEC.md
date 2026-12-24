@@ -19,7 +19,7 @@ Speaking, listening, audio/TTS, handwriting/stroke drills, accounts, sync, cloud
 ### 0.3 Syllabus scope (decided 2026-11-15)
 - **Scope now runs HSK 1 → HSK 5.** The learner starts at HSK 3; HSK 1–2 is handled only by the diagnostic + bridge queue (§1.2). HSK 3 is the first full course (§2); HSK 4 and HSK 5 follow as further courses with the same machinery.
 - HSK 3 target figures: **1,000 cumulative words (HSK 1–2 = 500, HSK 3 = 500 new)**, **587 cumulative recognition characters**, **96 Level-3 grammar points**.
-- **No official list file is available**, so word and grammar lists are compiled by Claude from standard HSK material and every item carries `provisional: true`. If an official list turns up later, a reconciliation pass replaces/renames items via `content/renames.json` without breaking user progress.
+- **No official list file is available**, so word and grammar lists are compiled by Claude from standard HSK material and every item carries `provisional: true`. If an official list turns up later, a reconciliation pass replaces/renames items, keeping their permanent ids in `content/src/word-ids.txt`, without breaking user progress.
 - The system is **syllabus-agnostic**: all counts live in `content/syllabus.json`, never hard-coded. `HskLevel` is `1 | 2 | 3 | 4 | 5`.
 - HSK 4 and HSK 5 unit maps are specified in detail before their milestones (M5, M6); they reuse every schema and exercise type unchanged.
 
@@ -973,7 +973,7 @@ db.version(1).stores({
   sessions:  '++id, startedAt',
 });
 ```
-Static content is **not** stored in IndexedDB; it is loaded from the precached JS chunks into memory (≈ 2–4 MB total). User state references content by stable string ids, so content updates never require data migration unless an id is retired (handled by a `content/renames.json` map applied at load).
+Static content is **not** stored in IndexedDB; it is loaded from the precached JS chunks into memory (≈ 2–4 MB total). User state references content by stable string ids, so content updates never require data migration unless an id is retired (its card stays stored but is no longer scheduled). Word ids are frozen in `content/src/word-ids.txt`; the build fails if a listed word disappears without being corrected or retired there.
 
 ### 5.4 Content packaging & sources
 | Bundle | Contents | Source / licence |
@@ -1113,7 +1113,7 @@ Each milestone ends with a working, installable, offline build and passing tests
 ### Milestone 4 — Full curriculum seeding + backup/restore hardening
 **Build**
 - Units 7–12: remaining words, patterns G3-49…G3-96, instance banks, contrast items, 12 passages + 2 review passages.
-- Reconcile word list & grammar inventory against the official syllabus file; `renames.json` for any id changes.
+- Reconcile word list & grammar inventory against the official syllabus file; `word-ids.txt` keeps ids stable when a word is corrected.
 - Full backup/restore: checksum, migrations, merge mode, snapshots, Web Share export, reminder banner.
 - Font subsetting on final character set; performance pass; accessibility pass.
 - Optional: on-device FSRS parameter optimisation once ≥ 1,000 reviews/track.

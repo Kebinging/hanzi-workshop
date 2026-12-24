@@ -46,7 +46,12 @@ export interface LiveSession {
   twinSeq: number;
 }
 
-export interface PeekRecord { wordId: string; level: DisplayLevel }
+export interface PeekRecord {
+  wordId: string;
+  level: DisplayLevel;
+  /** The peeked word is part of the pattern being tested. */
+  target?: boolean;
+}
 
 export function startOfDay(now: number): number {
   const d = new Date(now);
@@ -66,7 +71,8 @@ export async function ensureCards(content: Content, now = Date.now(), d: Worksho
 
 export async function startSession(content: Content, mode: 'normal' | 'flight', now = Date.now(), d: WorkshopDB = db): Promise<LiveSession> {
   const settings = await getSettings(d);
-  let cards = await d.cards.toArray();
+  // Cards for retired content stay stored but are never scheduled.
+  let cards = (await d.cards.toArray()).filter((c) => content.hasCardItem(c));
   let pool = buildExposurePool(cards, now);
 
   const created = missingCards(cards, content, unlockedUnits(cards, content, pool), pool, now, (id) => hasUseItems(content, id));
@@ -273,7 +279,7 @@ export async function submitGrammar(
   const card = s.cards.get(ex.cardId)!;
   const kind = kindOf(ex);
   const rating = rateAttempt(
-    { correct: a.correct, wrongTries: a.wrongTries, latencyMs: a.latencyMs, reps: card.reps },
+    { correct: a.correct, wrongTries: a.wrongTries, peekedTarget: peeks.some((p) => p.target), latencyMs: a.latencyMs, reps: card.reps },
     s.bounds[kind] ?? adaptiveBounds(kind, []),
   );
   if (a.codes.length) {

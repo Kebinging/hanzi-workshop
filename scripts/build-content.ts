@@ -2,7 +2,7 @@
  * Compiles the compact authoring sources in content/src into content/dist/bundle.json.
  * Run: npm run content
  */
-import { readFileSync, writeFileSync, readdirSync, mkdirSync } from 'node:fs';
+import { appendFileSync, readFileSync, writeFileSync, readdirSync, mkdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type {
@@ -84,12 +84,39 @@ const vocab: VocabItem[] = [];
 const ids = new Set<string>();
 const seenHanziPos = new Set<string>();
 
+// Permanent ids (content/src/word-ids.txt): saved progress points at them, so they must not depend on list order.
+const lockedIds = new Map<string, string>();
+const reservedIds = new Set<string>();
+const wordIdsText = readFileSync(src('word-ids.txt'), 'utf8');
+const retiredWords = new Set<string>();
+for (const raw of wordIdsText.split(/\r?\n/)) {
+  const line = raw.trim();
+  if (!line || line.startsWith('#')) continue;
+  const retired = line.startsWith('-');
+  const [hanzi, pinyin, id, extra] = line.slice(retired ? 1 : 0).split('|');
+  if (!id || extra !== undefined) { errors.push(`word-ids.txt: bad line "${line}"`); continue; }
+  if (reservedIds.has(id)) errors.push(`word-ids.txt: id ${id} is listed twice`);
+  reservedIds.add(id);
+  const key = `${hanzi}|${pinyin}`;
+  if (retired) { retiredWords.add(key); continue; }
+  if (lockedIds.has(key)) errors.push(`word-ids.txt: ${key} is listed twice`);
+  lockedIds.set(key, id);
+}
+const newIdLines: string[] = [];
+
 for (const w of rawWords) {
   const key = `${w.hanzi}|${w.pinyin}`;
   if (seenHanziPos.has(key)) errors.push(`duplicate word ${w.hanzi} (${w.pinyin}) in ${w.file}`);
   seenHanziPos.add(key);
-  let id = w.idOverride ?? `w_${slug(w.pinyin)}`;
-  if (!w.idOverride) { let n = 2; const base = id; while (ids.has(id)) id = `${base}_${n++}`; }
+  const locked = lockedIds.get(key);
+  if (locked && w.idOverride && w.idOverride !== locked) errors.push(`${w.hanzi} (${w.pinyin}): @${w.idOverride} differs from its permanent id ${locked}`);
+  if (!locked && retiredWords.has(key)) errors.push(`${w.hanzi} (${w.pinyin}) is retired in word-ids.txt: remove the "-" from its line there to bring it back with its old id`);
+  let id = locked ?? w.idOverride ?? `w_${slug(w.pinyin)}`;
+  if (!locked) {
+    if (!w.idOverride) { let n = 2; const base = id; while (ids.has(id) || reservedIds.has(id)) id = `${base}_${n++}`; }
+    else if (reservedIds.has(id)) errors.push(`${w.hanzi} (${w.pinyin}): id ${id} already belongs to another word in word-ids.txt`);
+    newIdLines.push(`${key}|${id}`);
+  }
   if (ids.has(id)) errors.push(`duplicate id ${id}`);
   ids.add(id);
   const sylls = syllabify(w.pinyin, w.hanzi);
@@ -111,6 +138,11 @@ for (const w of rawWords) {
   if (w.pos === 'vsep') item.separable = { splitAfter: 1 };
   vocab.push(item);
 }
+
+for (const [key, id] of lockedIds) {
+  if (!seenHanziPos.has(key)) errors.push(`word-ids.txt: ${key} (${id}) is no longer in the word lists. If you corrected it, correct its line in word-ids.txt too; if you removed it, put "-" in front of that line.`);
+}
+if (newIdLines.length && process.env.CI) errors.push(`${newIdLines.length} new word(s) have no permanent id: run \`npm run content\` and commit content/src/word-ids.txt`);
 
 // Diagnostic bands: tiers in order, seeded shuffle inside each tier, chunks of 50.
 const tierOrder = ['T1', 'T2', 'T3'];
@@ -443,6 +475,10 @@ const bundle: ContentBundle = {
 if (errors.length) {
   console.error(`✗ ${errors.length} content error(s):\n  ` + errors.join('\n  '));
   process.exit(1);
+}
+if (newIdLines.length) {
+  appendFileSync(src('word-ids.txt'), `${wordIdsText.endsWith('\n') ? '' : '\n'}${newIdLines.join('\n')}\n`);
+  console.log(`  + ${newIdLines.length} new word id(s) added to content/src/word-ids.txt`);
 }
 mkdirSync(join(root, 'content', 'dist'), { recursive: true });
 writeFileSync(join(root, 'content', 'dist', 'bundle.json'), JSON.stringify(bundle));

@@ -44,7 +44,7 @@ export function HomeView({ go }: { go: (r: Route) => void }) {
         </div>
         <p className="mt-1 text-sm text-ink-3">
           {stats.newWaiting + stats.bridgeWaiting > 0
-            ? `${stats.newWaiting} new items and ${stats.bridgeWaiting} foundation gaps waiting (up to ${settings.newWordsPerDay} words + ${settings.newGrammarPerDay} grammar point a day).`
+            ? `${stats.newWaiting} new items and ${stats.bridgeWaiting} foundation gaps waiting (up to ${settings.newWordsPerDay} words + ${settings.newGrammarPerDay} grammar point${settings.newGrammarPerDay === 1 ? '' : 's'} a day).`
             : 'No new items waiting.'}
         </p>
         <div className="mt-4 grid grid-cols-[1fr_auto] gap-2">
@@ -53,6 +53,7 @@ export function HomeView({ go }: { go: (r: Route) => void }) {
         </div>
       </Card>
 
+      <p className="mb-1 text-xs text-ink-3">Up to HSK {stats.level}</p>
       <div className="mb-4 grid grid-cols-3 gap-2">
         <Metric label="words" value={stats.wordsKnown} max={stats.wordsTarget} />
         <Metric label="characters" value={stats.charsRecognised} max={stats.charsTarget} />

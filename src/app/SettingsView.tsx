@@ -67,7 +67,10 @@ export function SettingsView({ onBack, onRecalibrate }: { onBack: () => void; on
           <Card>
             <h2 className="mb-3 font-semibold">Daily pace</h2>
             <Stepper label="New words per day" value={settings.newWordsPerDay} min={4} max={30} onChange={(v) => set({ newWordsPerDay: v })} />
-            <p className="mt-2 text-xs text-ink-3">Includes foundation gaps (max 8/day). New items pause automatically if reviews pile up.</p>
+            <div className="mt-3">
+              <Stepper label="New grammar points per day" value={settings.newGrammarPerDay} min={1} max={2} onChange={(v) => set({ newGrammarPerDay: v })} />
+            </div>
+            <p className="mt-2 text-xs text-ink-3">Words include foundation gaps (max 8/day). New items pause automatically if reviews pile up.</p>
           </Card>
 
           <Card>

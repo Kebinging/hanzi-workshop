@@ -63,6 +63,12 @@ function newProbe(s: DiagState, content: Content): void {
   s.probes++;
 }
 
+/** False when a saved calibration refers to words or grammar areas the content no longer has. */
+export function canResume(s: DiagState, content: Content): boolean {
+  return [...s.batch, ...s.sweepQueue, ...(s.verifying ? [s.verifying] : [])].every((id) => content.vocabById.has(id))
+    && s.grammarQueue.every((q) => content.clusters.some((c) => c.id === q.clusterId));
+}
+
 export function currentItem(s: DiagState, content: Content): DiagItem | null {
   const r = rng(`${s.seed}:item:${s.step}`);
   const foundation = content.foundation;
