@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { content } from '../content';
-import { answer, currentItem, inferOutcomes, nextBand, seedsFromDiagnostic, startDiagnostic, type DiagState } from './engine';
+import { answer, currentItem, inferOutcomes, nextBand, seedsFromDiagnostic, canResume, startDiagnostic, type DiagState } from './engine';
 import type { BandOutcome } from '../state/types';
 
 const NOW = Date.UTC(2026, 10, 15, 10);
@@ -38,6 +38,14 @@ describe('diagnostic walk (spec 1.2.1)', () => {
     expect(nextBand({ outcomes: outcomes({ 9: 'passed' }), probes: 3, band: 9 })).toBe(10);
     expect(nextBand({ outcomes: outcomes({ 1: 'failed' }), probes: 5, band: 1 })).toBeNull();
     expect(nextBand({ outcomes: outcomes({ 5: 'passed' }), probes: 15, band: 5 })).toBeNull();
+  });
+
+  it('a saved run is dropped if its words or grammar areas were removed', () => {
+    const s = startDiagnostic(content, 'resume');
+    expect(canResume(s, content)).toBe(true);
+    expect(canResume({ ...s, batch: ['w_retired'] }, content)).toBe(false);
+    expect(canResume({ ...s, sweepQueue: ['w_retired'] }, content)).toBe(false);
+    expect(canResume({ ...s, grammarQueue: [{ clusterId: 'G12-99', item: 0 }] }, content)).toBe(false);
   });
 
   it('assumes bands below a pass are known, not those under a failure', () => {

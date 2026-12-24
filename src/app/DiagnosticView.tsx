@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { content } from '../content';
-import { answer, currentItem, progress, seedsFromDiagnostic, startDiagnostic, type DiagItem, type DiagState } from '../diagnostic/engine';
+import { answer, canResume, currentItem, progress, seedsFromDiagnostic, startDiagnostic, type DiagItem, type DiagState } from '../diagnostic/engine';
 import { db } from '../db/db';
 import type { DiagnosticResult } from '../state/types';
 import { Button, Card, Page, TopBar } from '../ui/kit';
@@ -10,7 +10,8 @@ const STORAGE_KEY = 'hw-diagnostic-progress';
 function loadSaved(): DiagState | null {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    return raw ? (JSON.parse(raw) as DiagState) : null;
+    const s = raw ? (JSON.parse(raw) as DiagState) : null;
+    return s && canResume(s, content) ? s : null;
   } catch { return null; }
 }
 function save(s: DiagState | null) {

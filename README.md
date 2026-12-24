@@ -71,4 +71,6 @@ npm run build        # compile content, validate, typecheck, build
 npm run check-offline  # scan the build for runtime network references
 ```
 
+Word ids are permanent, because saved progress points at them. They live in `content/src/word-ids.txt`: new words are added there automatically by `npm run content` (commit the file), and its header explains how to correct or remove a word.
+
 Content is authored in compact form under `content/src/` and compiled to `content/dist/bundle.json` by `npm run content`, which also validates schemas, references and the coverage gate for every sentence.

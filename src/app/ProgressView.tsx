@@ -42,7 +42,7 @@ export function ProgressView({ onBack }: { onBack: () => void }) {
             <Row label="Grammar points mastered" value={stats.grammarMastered} max={stats.grammarTarget} />
             <Row label="Passages read" value={data.passagesRead} max={content.bundle.passages.length} />
             <p className="mt-2 text-xs text-ink-3">
-              Counts only what your review history says you'd recall today. Grammar mastery needs building and choosing stable for 21+ days.
+              Totals run up to HSK {stats.level}, the level you’re on. Counts only what your review history says you'd recall today. Grammar mastery needs building and choosing stable for 21+ days.
               {data.clean > 0 && ` ${data.clean} passage${data.clean === 1 ? '' : 's'} read without X-ray.`}
             </p>
           </Card>

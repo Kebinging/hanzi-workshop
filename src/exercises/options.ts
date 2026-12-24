@@ -31,10 +31,16 @@ export function lookalikeWords(word: VocabItem, content: Content): VocabItem[] {
 
 const firstGloss = (w: VocabItem) => w.senses[0].gloss;
 
+/** The separate meanings in a gloss: "happy, glad" -> happy, glad. Notes in brackets and plurals are ignored. */
+export function meaningsOf(gloss: string): string[] {
+  return gloss.toLowerCase().replace(/\(.*?\)/g, '').split(/[,;/]/)
+    .map((x) => x.trim().replace(/^(to be|to|an|a|the) /, '').replace(/([^s])s$/, '$1')).filter(Boolean);
+}
+
 /**
  * Four English meanings for a Hanzi word: the answer + 3 distractors.
  * Distractors come from `candidates` (normally the exposure pool, G3), preferring the same part of
- * speech, plus at most one look-alike-character word.
+ * speech, plus at most one look-alike-character word. None shares a meaning with the answer.
  */
 export function buildMeaningQuestion(
   word: VocabItem, candidates: VocabItem[], content: Content, r: Rng,
@@ -43,9 +49,11 @@ export function buildMeaningQuestion(
   const answerGloss = firstGloss(word);
   const used = new Set([answerGloss]);
   const distractors: MeaningOption[] = [];
+  const answerMeanings = new Set(meaningsOf(answerGloss));
+  const alsoRight = (g: string) => meaningsOf(g).some((m) => answerMeanings.has(m));
 
   const look = shuffle(lookalikeWords(word, content), r)[0];
-  if (look && !used.has(firstGloss(look))) {
+  if (look && !used.has(firstGloss(look)) && !alsoRight(firstGloss(look))) {
     distractors.push({ wordId: look.id, gloss: firstGloss(look), lookalike: true });
     used.add(firstGloss(look));
   }
@@ -55,7 +63,7 @@ export function buildMeaningQuestion(
   for (const w of [...samePos, ...rest]) {
     if (distractors.length >= 3) break;
     const g = firstGloss(w);
-    if (used.has(g)) continue;
+    if (used.has(g) || alsoRight(g)) continue;
     used.add(g);
     distractors.push({ wordId: w.id, gloss: g, lookalike: false });
   }

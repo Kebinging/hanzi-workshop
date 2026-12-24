@@ -45,6 +45,13 @@ export class Content {
 
   get version(): string { return this.bundle.syllabus.version; }
 
+  /** False for a card whose word, character or pattern is no longer in the content (e.g. removed by an update). */
+  hasCardItem(card: { facet: string; itemId: string }): boolean {
+    if (card.facet.startsWith('word.')) return this.vocabById.has(card.itemId);
+    if (card.facet === 'char.form') return this.wordsByChar.has(card.itemId) && !!this.confusableSetOf(card.itemId);
+    return this.grammarById.has(card.itemId) || this.clusters.some((c) => c.id === card.itemId);
+  }
+
   /** HSK 1–2 foundation pool. */
   get foundation(): VocabItem[] { return this.vocab.filter((w) => w.hsk <= 2); }
 
