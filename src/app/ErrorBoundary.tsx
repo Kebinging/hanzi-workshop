@@ -22,9 +22,9 @@ export class ErrorBoundary extends Component<{ children: ReactNode }, { error: u
     return (
       <Page>
         <Card className="mt-10 space-y-4">
-          <h1 className="text-xl font-semibold">Something went wrong</h1>
+          <h1 className="text-2xl font-semibold">Something went wrong</h1>
           <p className="text-ink-2">Answers saved before this are still on this device. Go back to the home screen and try again; if it keeps happening, export a backup.</p>
-          <p className="break-words text-xs text-ink-3">{error instanceof Error ? error.message : String(error)}</p>
+          <p className="break-words text-sm text-ink-3">{error instanceof Error ? error.message : String(error)}</p>
           <Button className="w-full" onClick={() => { location.hash = ''; location.reload(); }}>Back to home</Button>
           <Button variant="secondary" className="w-full" onClick={() => void this.exportBackup()}>Export backup</Button>
           {msg && <p className="text-sm text-ink-2" role="status">{msg}</p>}

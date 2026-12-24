@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db, getSettings } from '../db/db';
 import { ensureCards } from '../srs/controller';
@@ -9,6 +9,7 @@ import { DiagnosticView } from './DiagnosticView';
 import { ProgressView } from './ProgressView';
 import { SettingsView } from './SettingsView';
 import { GrammarView } from './GrammarView';
+import { TabBar, type Tab } from '../ui/kit';
 import { ReaderView, ReadingListView } from './ReadingView';
 
 export type Route = 'home' | 'session' | 'flight' | 'diagnostic' | 'progress' | 'settings' | 'grammar' | 'reading' | `read/${string}`;
@@ -37,9 +38,15 @@ export function App() {
     if (settings.theme === 'system') el.removeAttribute('data-theme');
     else el.setAttribute('data-theme', settings.theme);
     el.style.setProperty('--hanzi-size', `${settings.hanziSizePx}px`);
+    // The phone's status bar matches the page.
+    const paintBar = () => document.querySelector('meta[name="theme-color"]')?.setAttribute('content', getComputedStyle(el).getPropertyValue('--bg').trim());
+    paintBar();
+    const dark = window.matchMedia('(prefers-color-scheme: dark)');
+    dark.addEventListener('change', paintBar);
+    return () => dark.removeEventListener('change', paintBar);
   }, [settings]);
 
-  const go = (r: Route) => { location.hash = r === 'home' ? '' : `/${r}`; setRoute(r); };
+  const go = (r: Route) => { location.hash = r === 'home' ? '' : `/${r}`; setRoute(r); window.scrollTo(0, 0); };
   const home = () => go('home');
 
   // First run: send to calibration (as a route, so the results screen survives the data write).
@@ -52,14 +59,15 @@ export function App() {
   if (needsCalibration && route !== 'diagnostic') return null;
 
   if (route.startsWith('read/')) return <ReaderView key={route} passageId={route.slice(5)} onBack={() => go('reading')} />;
+  const tabs = (current: Tab, view: ReactNode) => <>{view}<TabBar current={current} onGo={go} /></>;
   switch (route) {
     case 'session': return <SessionView key="normal" mode="normal" onExit={home} />;
     case 'flight': return <SessionView key="flight" mode="flight" onExit={home} />;
     case 'diagnostic': return <DiagnosticView onDone={home} />;
-    case 'progress': return <ProgressView onBack={home} />;
+    case 'progress': return tabs('progress', <ProgressView />);
     case 'settings': return <SettingsView onBack={home} onRecalibrate={() => go('diagnostic')} />;
-    case 'grammar': return <GrammarView onBack={home} />;
-    case 'reading': return <ReadingListView onBack={home} onOpen={(id) => go(`read/${id}`)} />;
-    default: return <HomeView go={go} />;
+    case 'grammar': return tabs('grammar', <GrammarView />);
+    case 'reading': return tabs('reading', <ReadingListView onOpen={(id) => go(`read/${id}`)} />);
+    default: return tabs('home', <HomeView go={go} />);
   }
 }

@@ -1,8 +1,8 @@
-import { useEffect } from 'react';
 import type { CharItem, VocabItem } from '../content/types';
 import type { FSRSCardState } from '../state/types';
 import { content } from '../content';
 import { PinyinText } from './Hanzi';
+import { Pill, Sheet } from './kit';
 import { retrievability } from '../srs/fsrs';
 
 const POS_LABEL: Record<string, string> = {
@@ -13,27 +13,27 @@ const POS_LABEL: Record<string, string> = {
 export function CharBreakdown({ char }: { char: CharItem }) {
   const set = char.confusableSet ? content.confusableById.get(char.confusableSet) : undefined;
   return (
-    <div className="flex gap-3 rounded-xl bg-surface-2 p-3">
-      <div className="han text-4xl leading-none">{char.id}</div>
+    <div className="flex gap-4 rounded-2xl bg-surface-2 p-4">
+      <div className="han text-5xl leading-none">{char.id}</div>
       <div className="min-w-0 flex-1 text-sm">
         <div className="text-ink-2">
-          Radical <span className="han text-base text-ink">{char.radical.char}</span>
+          Radical <span className="han text-lg text-ink">{char.radical.char}</span>
           {char.radical.meaning ? <span> · {char.radical.meaning}</span> : null}
         </div>
         {char.components.length > 0 && (
           <div className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-ink-2">
             {char.components.map((c, i) => (
               <span key={i}>
-                <span className="han text-base text-ink">{c.char}</span>
-                {c.meaning ? <span className="text-ink-3"> {c.meaning}</span> : null}
+                <span className="han text-lg text-ink">{c.char}</span>
+                {c.meaning ? <span> {c.meaning}</span> : null}
               </span>
             ))}
           </div>
         )}
         {set && (
-          <div className="mt-2 rounded-lg bg-warn-soft px-2 py-1 text-warn">
-            Look-alike: {set.chars.filter((c) => c !== char.id).map((c) => <span key={c} className="han mx-0.5 text-base">≠{c}</span>)}
-            {char.diffHint ? <div className="text-xs">{char.diffHint}</div> : null}
+          <div className="mt-2 rounded-xl bg-warn-soft px-3 py-2 text-warn">
+            Look-alike: {set.chars.filter((c) => c !== char.id).map((c) => <span key={c} className="han mx-0.5 text-lg">≠{c}</span>)}
+            {char.diffHint ? <div className="text-sm">{char.diffHint}</div> : null}
           </div>
         )}
       </div>
@@ -60,17 +60,17 @@ export function WordDetail({ word, card, now }: { word: VocabItem; card?: FSRSCa
     <div>
       <div className="flex items-start justify-between gap-3">
         <div>
-          <div className="han text-5xl leading-tight">{word.hanzi}</div>
-          <PinyinText pinyin={word.pinyin} className="text-xl" />
+          <div lang="zh-CN" className="han text-6xl leading-tight">{word.hanzi}</div>
+          <PinyinText pinyin={word.pinyin} className="text-2xl font-medium" />
         </div>
-        <div className="flex flex-col items-end gap-1 text-xs text-ink-3">
-          <span className="rounded-full bg-surface-2 px-2 py-0.5">{word.unit ? content.unitLabel(word.unit).replace(/^Unit/, `HSK ${word.hsk} · Unit`) : `HSK ${word.hsk}`}</span>
+        <div className="flex shrink-0 flex-col items-end gap-2">
+          <Pill>{word.unit ? content.unitLabel(word.unit).replace(/^Unit/, `HSK ${word.hsk} · Unit`) : `HSK ${word.hsk}`}</Pill>
           {card && card.state === 2 && <MasteryRing value={r} />}
         </div>
       </div>
-      <p className="mt-2 text-lg">{sense.gloss}</p>
-      <p className="text-sm text-ink-3">{POS_LABEL[sense.pos] ?? sense.pos}{word.separable ? ' — can split: e.g. 见了面' : ''}</p>
-      <div className="mt-3 space-y-2">
+      <p className="mt-3 text-2xl font-semibold">{sense.gloss}</p>
+      <p className="mt-0.5 text-sm text-ink-2">{POS_LABEL[sense.pos] ?? sense.pos}{word.separable ? ' — can split: e.g. 见了面' : ''}</p>
+      <div className="mt-4 space-y-2">
         {[...new Set(word.chars)].map((c) => {
           const ci = content.charById.get(c);
           return ci ? <CharBreakdown key={c} char={ci} /> : null;
@@ -90,24 +90,15 @@ interface PeekSheetProps {
 
 /** Bottom sheet for tap-to-peek (spec 1.3.3). */
 export function PeekSheet({ word, name, card, now, onClose }: PeekSheetProps) {
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [onClose]);
   return (
-    <div className="fixed inset-0 z-50 flex items-end bg-black/40" onClick={onClose} role="dialog" aria-modal="true">
-      <div className="sheet-in max-h-[80vh] w-full overflow-y-auto rounded-t-2xl bg-surface p-5 pb-8 shadow-xl" onClick={(e) => e.stopPropagation()}>
-        <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-line" />
-        {word ? <WordDetail word={word} card={card} now={now} /> : name ? (
-          <div>
-            <div className="han text-4xl">{name.t}</div>
-            {name.pinyin && <div className="text-lg text-ink-2">{name.pinyin}</div>}
-            <p className="mt-2">{name.glossEn ?? 'Name'}</p>
-          </div>
-        ) : null}
-        <button type="button" onClick={onClose} className="mt-5 w-full rounded-xl bg-surface-2 py-3 font-medium">Close</button>
-      </div>
-    </div>
+    <Sheet onClose={onClose} label={word?.hanzi ?? name?.t ?? 'Word details'}>
+      {word ? <WordDetail word={word} card={card} now={now} /> : name ? (
+        <div>
+          <div lang="zh-CN" className="han text-5xl leading-tight">{name.t}</div>
+          {name.pinyin && <div className="text-xl text-ink-2">{name.pinyin}</div>}
+          <p className="mt-2 text-lg">{name.glossEn ?? 'Name'}</p>
+        </div>
+      ) : null}
+    </Sheet>
   );
 }

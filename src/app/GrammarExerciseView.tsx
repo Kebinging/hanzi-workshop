@@ -5,7 +5,7 @@ import type {
 } from '../exercises/grammar';
 import { gradeOrder, type Tile } from '../exercises/grade';
 import type { GrammarAttempt } from '../srs/controller';
-import { Card } from '../ui/kit';
+import { Button, Card, OptionButton, Pill, type OptionState } from '../ui/kit';
 import { SentenceView, type TokenTap } from '../ui/Hanzi';
 import { SLOT_LABEL, SlotSentence, TileChip, errorInfo } from '../ui/grammarKit';
 import type { FSRSCardState } from '../state/types';
@@ -32,16 +32,38 @@ export function GrammarExerciseView(props: GrammarViewProps) {
   }
 }
 
-function Tag({ children }: { children: string }) {
-  return <span className="rounded-full bg-surface-2 px-2 py-0.5 text-xs font-medium text-ink-3">{children}</span>;
+/** The question being asked, with an optional note on what it practises. */
+export function Prompt({ children, note, noteHan = false }: { children: string; note?: string; noteHan?: boolean }) {
+  return (
+    <div>
+      <p className="text-base font-semibold text-ink-2">{children}</p>
+      {note && <p className={`mt-0.5 text-sm text-ink-3 ${noteHan ? 'han' : ''}`}>{note}</p>}
+    </div>
+  );
+}
+
+/** Right or wrong, said in words. */
+export function Verdict({ correct, children }: { correct: boolean; children?: string }) {
+  return <p className={`text-lg font-semibold ${correct ? 'text-good' : 'text-bad'}`}>{children ?? (correct ? 'Correct' : 'Not quite')}</p>;
+}
+
+/** Font size for a tested word: as big as fits, stepping down for longer words. */
+export function heroSize(word: string): string {
+  const n = Math.max(1, [...word].length);
+  return `min(5rem, ${(84 / n).toFixed(1)}vw, ${(30 / n).toFixed(2)}rem)`;
+}
+
+function optionState(answered: boolean, correct: boolean, picked: boolean): OptionState {
+  if (!answered) return 'idle';
+  return correct ? 'correct' : picked ? 'wrong' : 'dim';
 }
 
 function CodeNote({ codes }: { codes: string[] }) {
   const first = codes.map(errorInfo).filter(Boolean)[0];
   if (!first) return null;
   return (
-    <div className="rounded-xl bg-bad-soft p-3 text-sm text-bad">
-      <div className="font-semibold">{first.title}</div>
+    <div className="rounded-2xl bg-bad-soft p-4 text-sm text-bad">
+      <div className="text-base font-semibold">{first.title}</div>
       <div>{first.explanation}</div>
     </div>
   );
@@ -49,7 +71,7 @@ function CodeNote({ codes }: { codes: string[] }) {
 
 function RuleLink({ pattern, onRule }: { pattern: GrammarPattern; onRule: (p: GrammarPattern) => void }) {
   return (
-    <button type="button" onClick={() => onRule(pattern)} className="min-h-11 text-sm font-medium text-accent underline underline-offset-4">
+    <button type="button" onClick={() => onRule(pattern)} className="press min-h-12 text-left text-sm font-semibold text-accent underline underline-offset-4">
       Rule: {pattern.title}
     </button>
   );
@@ -103,26 +125,23 @@ function SlotBuilder({ ex, onDone, onRule, resolved, cards, pool, now, onTap }: 
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center gap-2">
-        <Tag>{ex.kind === 'transform' ? 'Transform' : 'Build the sentence'}</Tag>
-        <span className="text-xs text-ink-3">{ex.pattern.title}</span>
-      </div>
+      <Prompt note={ex.pattern.title}>{ex.kind === 'transform' ? 'Transform the sentence' : 'Build the sentence'}</Prompt>
 
       {ex.kind === 'transform' ? (
         <Card className="space-y-2">
           {ex.item.inputs.map((s) => <SentenceView key={s.id} sentence={s} cards={cards} pool={pool} now={now} onTap={onTap} className="!leading-[2]" />)}
           <div className="flex items-center gap-2 pt-1">
-            <span className="text-xs text-ink-3">Use</span>
-            <span className="han rounded-lg bg-accent-soft px-2 py-1 text-accent">{ex.item.chip}</span>
+            <span className="text-sm text-ink-2">Use</span>
+            <span className="han rounded-xl bg-accent-soft px-3 py-1 text-lg font-semibold text-accent">{ex.item.chip}</span>
           </div>
-          <p className="text-sm text-ink-2">“{ex.sentence.en}”</p>
+          <p className="text-base text-ink">“{ex.sentence.en}”</p>
         </Card>
       ) : (
-        <p className="text-lg">“{ex.sentence.en}”</p>
+        <p className="text-xl font-semibold leading-snug">“{ex.sentence.en}”</p>
       )}
 
       {/* Rail */}
-      <div className="min-h-20 rounded-2xl border border-line bg-surface p-2" aria-label="Your sentence">
+      <div className="card min-h-24 rounded-3xl bg-surface p-3" aria-label="Your sentence">
         <div className="flex flex-wrap items-end gap-1.5">
           {ex.canonical.map((frame, i) => {
             const t = slots[i];
@@ -130,16 +149,16 @@ function SlotBuilder({ ex, onDone, onRule, resolved, cards, pool, now, onTap }: 
               return <TileChip key={t.id} tile={t} showLabel={result !== null} state={marked.includes(t.id) ? 'bad' : undefined} onClick={() => unplace(t)} disabled={locked} />;
             }
             return ex.freeRail
-              ? <div key={`f${i}`} className="min-h-12 min-w-11 rounded-xl border-[1.5px] border-dashed border-line" />
+              ? <div key={`f${i}`} className="min-h-12 min-w-11 rounded-xl border-[1.5px] border-dashed border-control" />
               : (
-                <div key={`f${i}`} className={`slot-frame slot-${frame.slot} flex min-h-12 min-w-14 flex-col items-center justify-end rounded-xl px-2 pb-1`}>
-                  <span className="slot-label text-[10px] font-medium">{SLOT_LABEL[frame.slot]}</span>
+                <div key={`f${i}`} className={`slot-${frame.slot} flex min-h-13 min-w-14 flex-col items-center justify-end rounded-xl border-[1.5px] border-dashed border-control px-2 pb-1.5`}>
+                  <span className="slot-label text-xs font-semibold">{SLOT_LABEL[frame.slot]}</span>
                 </div>
               );
           })}
           {ex.punct && <span className="han pb-3 text-xl">{ex.punct}</span>}
         </div>
-        {!placed.length && <p className="px-2 pt-2 text-xs text-ink-3">Tap tiles in order. Tap a placed tile to take it back.</p>}
+        {!placed.length && <p className="px-1 pt-3 text-sm text-ink-2">Tap tiles in order. Tap a placed tile to take it back.</p>}
       </div>
 
       {/* Bank */}
@@ -152,26 +171,24 @@ function SlotBuilder({ ex, onDone, onRule, resolved, cards, pool, now, onTap }: 
       {tries === 1 && result === null && (
         <div className="space-y-2">
           <CodeNote codes={codes} />
-          <p className="text-sm text-ink-3">Not quite — the marked tiles are involved. Tap a tile to take it back and try once more.</p>
+          <p className="text-sm text-ink-2">Not quite — the marked tiles are involved. Tap a tile to take it back and try once more.</p>
         </div>
       )}
 
       {!locked && (
-        <button type="button" disabled={!full} onClick={check}
-          className="min-h-12 w-full rounded-xl bg-accent px-4 font-medium text-accent-ink disabled:opacity-40">
-          Check
-        </button>
+        <Button className="w-full" disabled={!full} onClick={check}>Check</Button>
       )}
 
       {result && (
-        <Card className={result === 'correct' ? 'border-good' : 'border-bad'}>
+        <Card>
           <span className="sr-only" role="status">{result === 'correct' ? 'Correct' : 'Incorrect'}</span>
-          <p className={`mb-2 font-semibold ${result === 'correct' ? 'text-good' : 'text-bad'}`}>
-            {result === 'correct' ? (tries ? 'Right on the second try.' : 'Correct.') : 'Here’s the natural order:'}
-          </p>
+          <div className="mb-3">
+            <Verdict correct={result === 'correct'}>{result === 'correct' ? (tries ? 'Right on the second try' : 'Correct') : 'Not quite'}</Verdict>
+            {result === 'wrong' && <p className="text-sm text-ink-2">Here’s the natural order:</p>}
+          </div>
           {result === 'wrong' && <div className="mb-3"><CodeNote codes={codes} /></div>}
           <SlotSentence sentence={ex.sentence} />
-          <p className="mt-2 text-sm text-ink-3">{ex.pattern.summary}</p>
+          <p className="mt-3 text-sm text-ink-2">{ex.pattern.summary}</p>
           <RuleLink pattern={ex.pattern} onRule={onRule} />
         </Card>
       )}
@@ -201,22 +218,20 @@ function PairView({ ex, onDone, onRule, cards, pool, now, onTap }: GrammarViewPr
   };
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center gap-2"><Tag>Which fits?</Tag><span className="han text-xs text-ink-3">{ex.item.contrast}</span></div>
+      <Prompt note={ex.item.contrast} noteHan>Which fits?</Prompt>
       <Card>
         <SentenceView sentence={shown} cards={cards} pool={pool} now={now} onTap={onTap} />
-        {choice !== null && <p className="mt-1 text-sm text-ink-3">{ex.item.context.en}</p>}
+        {choice !== null && <p className="mt-2 text-sm text-ink-2">{ex.item.context.en}</p>}
       </Card>
       <div className="grid grid-cols-2 gap-2">
-        {ex.options.map((o, i) => {
-          const state = choice === null ? 'border-line bg-surface' : o.correct ? 'border-good bg-good-soft' : choice === i ? 'border-bad bg-bad-soft' : 'border-line bg-surface opacity-60';
-          return (
-            <button key={i} type="button" disabled={choice !== null} onClick={() => pick(i)}
-              className={`han min-h-14 rounded-xl border-[1.5px] px-3 text-2xl ${state}`}>{o.parts.join(' … ')}</button>
-          );
-        })}
+        {ex.options.map((o, i) => (
+          <OptionButton key={i} tile state={optionState(choice !== null, o.correct, choice === i)} disabled={choice !== null} onClick={() => pick(i)}
+            className="min-h-18"><span className="han text-2xl">{o.parts.join(' … ')}</span></OptionButton>
+        ))}
       </div>
       {choice !== null && (
-        <Card className="space-y-2 text-sm">
+        <Card className="space-y-2 text-base">
+          <Verdict correct={choice === correct} />
           {!ex.options[choice].correct && <p className="text-bad"><span className="han font-semibold">{ex.options[choice].parts.join('…')}</span>: {ex.options[choice].why}</p>}
           <p className="text-good"><span className="han font-semibold">{ex.options[correct].parts.join('…')}</span>: {ex.options[correct].why}</p>
           <RuleLink pattern={ex.pattern} onRule={onRule} />
@@ -243,19 +258,20 @@ function ClozeView({ ex, onDone, onRule, cards, pool, now, onTap }: GrammarViewP
   };
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center gap-2"><Tag>Fill the gap</Tag><span className="text-xs text-ink-3">{ex.pattern.title}</span></div>
+      <Prompt note={ex.pattern.title}>Fill the gap</Prompt>
       <Card>
         <SentenceView sentence={shown} cards={cards} pool={pool} now={now} onTap={onTap} />
-        <p className="mt-1 text-sm text-ink-3">{ex.item.sentence.en}</p>
+        <p className="mt-2 text-sm text-ink-2">{ex.item.sentence.en}</p>
       </Card>
       <div className="grid grid-cols-3 gap-2">
-        {ex.options.map((o, i) => {
-          const state = choice === null ? 'border-line bg-surface' : o.correct ? 'border-good bg-good-soft' : choice === i ? 'border-bad bg-bad-soft' : 'border-line bg-surface opacity-60';
-          return <button key={i} type="button" disabled={choice !== null} onClick={() => pick(i)} className={`han min-h-14 rounded-xl border-[1.5px] text-2xl ${state}`}>{o.t}</button>;
-        })}
+        {ex.options.map((o, i) => (
+          <OptionButton key={i} tile state={optionState(choice !== null, o.correct, choice === i)} disabled={choice !== null} onClick={() => pick(i)}
+            className="min-h-18 !px-2"><span className="han text-2xl">{o.t}</span></OptionButton>
+        ))}
       </div>
       {choice !== null && (
-        <Card className="space-y-2 text-sm">
+        <Card className="space-y-2 text-base">
+          <Verdict correct={choice === correct} />
           {!ex.options[choice].correct && <p className="text-bad"><span className="han font-semibold">{ex.options[choice].t}</span>: {ex.options[choice].why}</p>}
           <p className="text-good"><span className="han font-semibold">{ex.options[correct].t}</span>: {ex.options[correct].why}</p>
           <RuleLink pattern={ex.pattern} onRule={onRule} />
@@ -276,15 +292,24 @@ function JudgementView({ ex, onDone }: GrammarViewProps & { ex: JudgementExercis
   };
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center gap-2"><Tag>Which sentence is correct?</Tag><span className="rounded-full bg-warn-soft px-2 py-0.5 text-xs font-medium text-warn">Foundation</span></div>
-      <p className="text-sm text-ink-3">{ex.cluster.title}</p>
-      <div className="grid gap-2">
-        {ex.options.map((o, i) => {
-          const state = choice === null ? 'border-line bg-surface' : i === ex.answer ? 'border-good bg-good-soft' : choice === i ? 'border-bad bg-bad-soft' : 'border-line bg-surface opacity-60';
-          return <button key={i} type="button" disabled={choice !== null} onClick={() => pick(i)} className={`han min-h-12 rounded-xl border-[1.5px] px-4 py-3 text-left text-xl ${state}`}>{o}</button>;
-        })}
+      <div className="flex items-start justify-between gap-2">
+        <Prompt note={ex.cluster.title}>Which sentence is correct?</Prompt>
+        <Pill tone="warn">Foundation</Pill>
       </div>
-      {choice !== null && <Card className="text-sm text-ink-2">{ex.why} <span className="text-ink-3">— {ex.cluster.summary}</span></Card>}
+      <div className="grid gap-2">
+        {ex.options.map((o, i) => (
+          <OptionButton key={i} state={optionState(choice !== null, i === ex.answer, choice === i)} disabled={choice !== null} onClick={() => pick(i)}>
+            <span className="han text-xl">{o}</span>
+          </OptionButton>
+        ))}
+      </div>
+      {choice !== null && (
+        <Card className="space-y-2">
+          <Verdict correct={choice === ex.answer} />
+          <p className="text-base text-ink">{ex.why}</p>
+          <p className="text-sm text-ink-2">{ex.cluster.summary}</p>
+        </Card>
+      )}
     </div>
   );
 }

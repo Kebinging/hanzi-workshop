@@ -61,10 +61,10 @@ export function SentenceView({ sentence, cards, pool, now, testedWordId, highlig
             key={i}
             type="button"
             onClick={() => onTap?.({ token: t, word, level })}
-            className={`inline align-baseline rounded px-[1px] ${highlight ? 'underline decoration-accent decoration-2 underline-offset-[6px]' : ''} ${t.kind === 'name' ? 'underline decoration-dotted decoration-ink-3 underline-offset-[6px]' : ''} active:bg-surface-2`}
+            className={`inline align-baseline rounded-md px-[1px] ${highlight ? 'underline decoration-accent decoration-2 underline-offset-[6px]' : ''} ${t.kind === 'name' ? 'underline decoration-dotted decoration-ink-3 underline-offset-[6px]' : ''} active:bg-surface-2`}
           >
             <WordRuby hanzi={t.t} pinyin={pinyin} showPinyin={level !== 'L2_BARE'} />
-            {level === 'L0_FULL' && t.glossEn ? <span className="ml-1 text-xs text-ink-3">({t.glossEn})</span> : null}
+            {level === 'L0_FULL' && t.glossEn ? <span className="ml-1 text-xs text-ink-2">({t.glossEn})</span> : null}
           </button>
         );
       })}

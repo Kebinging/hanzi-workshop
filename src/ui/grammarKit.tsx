@@ -2,6 +2,7 @@ import type { AnnotatedSentence, GrammarPattern, SlotCode } from '../content/typ
 import { content } from '../content';
 import { tilesOf, type Tile } from '../exercises/grade';
 import { finalPunct } from '../exercises/grade';
+import { Sheet } from './kit';
 
 export const SLOT_LABEL: Record<SlotCode, string> = {
   TOP: 'Topic', S: 'Subject', T: 'Time', ADV: 'Adverb', MOD: 'Modal', PP: 'Prep / place', BA: '把 / 被',
@@ -35,12 +36,12 @@ export function TileChip({ tile, showLabel = true, state, onClick, disabled }: {
   return (
     <button
       type="button" lang="zh-CN" disabled={disabled} onClick={onClick}
-      className={`han no-select flex min-h-12 min-w-11 flex-col items-center justify-center rounded-xl px-3 py-1.5 text-xl leading-tight
-        ${coloured ? `slot-chip slot-${tile.slot}` : 'border-[1.5px] border-line bg-surface'}
-        ${state === 'bad' ? 'ring-2 ring-bad ring-offset-1 ring-offset-bg' : ''} ${onClick ? 'active:scale-95' : ''} transition`}
+      className={`han no-select flex min-h-13 min-w-12 flex-col items-center justify-center gap-0.5 rounded-2xl px-3 py-1.5 text-2xl leading-tight
+        ${coloured ? `slot-chip slot-${tile.slot}` : 'border-[1.5px] border-control bg-surface'}
+        ${state === 'bad' ? 'ring-2 ring-bad ring-offset-1 ring-offset-bg' : ''} ${onClick ? 'press' : ''}`}
     >
       <span>{tile.text}</span>
-      {coloured && <span className="slot-label font-sans text-[10px] font-medium leading-none">{SLOT_LABEL[tile.slot]}</span>}
+      {coloured && <span className="slot-label whitespace-nowrap font-sans text-xs font-semibold leading-none">{SLOT_LABEL[tile.slot]}</span>}
     </button>
   );
 }
@@ -61,27 +62,28 @@ export function FormulaChips({ formula }: { formula: SlotCode[] }) {
   return (
     <div className="flex flex-wrap gap-1">
       {formula.map((s, i) => (
-        <span key={i} className={`slot-chip slot-${s} slot-label rounded-md px-2 py-0.5 text-xs font-medium`}>{SLOT_LABEL[s]}</span>
+        <span key={i} className={`slot-chip slot-${s} slot-label rounded-lg px-2.5 py-1 text-xs font-semibold`}>{SLOT_LABEL[s]}</span>
       ))}
     </div>
   );
 }
 
-export function RuleCard({ pattern }: { pattern: GrammarPattern }) {
+/** `heading={false}` when the title is already on screen above it. */
+export function RuleCard({ pattern, heading = true }: { pattern: GrammarPattern; heading?: boolean }) {
   return (
-    <div className="space-y-3">
-      <div>
+    <div className="space-y-4">
+      {heading && <div>
         <div className="text-xs text-ink-3">{pattern.id} · {pattern.unit ? content.unitLabel(pattern.unit) : `HSK ${pattern.hsk}`}</div>
-        <h2 className="text-lg font-semibold">{pattern.title}</h2>
-        <div className="han text-ink-3">{pattern.titleZh}</div>
-      </div>
+        <h2 className="text-2xl font-semibold">{pattern.title}</h2>
+        <div className="han text-lg text-ink-2">{pattern.titleZh}</div>
+      </div>}
       <FormulaChips formula={pattern.formula} />
       <Md text={pattern.explanationMd} />
-      <div className="space-y-3 pt-1">
+      <div className="space-y-5 pt-1">
         {pattern.examples.map((e) => (
           <div key={e.id}>
             <SlotSentence sentence={e} />
-            <p className="mt-1 text-sm text-ink-3">{e.en}</p>
+            <p className="mt-1.5 text-base text-ink-2">{e.en}</p>
           </div>
         ))}
       </div>
@@ -96,12 +98,8 @@ export function errorInfo(code: string) {
 /** Bottom sheet with a pattern's rule card. */
 export function RuleSheet({ pattern, onClose }: { pattern: GrammarPattern; onClose: () => void }) {
   return (
-    <div className="fixed inset-0 z-50 flex items-end bg-black/40" onClick={onClose} role="dialog" aria-modal="true">
-      <div className="sheet-in max-h-[85vh] w-full overflow-y-auto rounded-t-2xl bg-surface p-5 pb-8" onClick={(e) => e.stopPropagation()}>
-        <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-line" />
-        <RuleCard pattern={pattern} />
-        <button type="button" onClick={onClose} className="mt-5 min-h-12 w-full rounded-xl bg-surface-2 font-medium">Close</button>
-      </div>
-    </div>
+    <Sheet onClose={onClose} label={`Rule: ${pattern.title}`}>
+      <RuleCard pattern={pattern} />
+    </Sheet>
   );
 }

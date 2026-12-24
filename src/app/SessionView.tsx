@@ -6,11 +6,11 @@ import {
   type Exercise, type GrammarAttempt, type LiveSession, type Outcome, type PeekRecord,
 } from '../srs/controller';
 import { lookalikeErrorCode, type LookalikeExercise, type RecognitionExercise } from '../exercises/build';
-import { GrammarExerciseView } from './GrammarExerciseView';
+import { GrammarExerciseView, Prompt, Verdict, heroSize } from './GrammarExerciseView';
 import { RuleCard, RuleSheet, errorInfo } from '../ui/grammarKit';
 import { PeekSheet, WordDetail, CharBreakdown } from '../ui/PeekSheet';
 import { PinyinText, SentenceView, type TokenTap } from '../ui/Hanzi';
-import { Bar, Button, Card, Page, TopBar } from '../ui/kit';
+import { Bar, Button, Card, OptionButton, Page, Pill, TopBar, type OptionState } from '../ui/kit';
 import { createStopwatch } from '../lib/stopwatch';
 
 interface Props { mode: 'normal' | 'flight'; onExit: () => void }
@@ -132,12 +132,12 @@ export function SessionView({ mode, onExit }: Props) {
       <TopBar
         title={mode === 'flight' ? 'Flight session' : 'Session'}
         onBack={() => { void endSession(s); onExit(); }}
-        right={<span className="pr-3 text-sm tabular-nums text-ink-3">{Math.min(s.index + 1, total)}/{total}</span>}
+        right={<span className="pr-3 text-sm font-semibold tabular-nums text-ink-2">{Math.min(s.index + 1, total)}/{total}</span>}
       />
       <Bar value={s.index} max={total} className="rounded-none" />
       <Page>
         {item?.drill && <DrillBanner code={item.drill.code} index={item.drill.index} total={item.drill.total} />}
-        {item?.twinCode && <p className="mb-3 text-xs font-medium text-ink-3">Twin — same pattern, another sentence. Not scored.</p>}
+        {item?.twinCode && <p className="mb-3 text-sm text-ink-2">Twin — same pattern, another sentence. Not scored.</p>}
         {isPresentation
           ? <Presentation ex={ex} s={s} now={now} onTap={onTap} />
           : ex.kind === 'recognition'
@@ -148,7 +148,7 @@ export function SessionView({ mode, onExit }: Props) {
                   onTap={onTap} onDone={(a) => void answerGrammar(a)} onRule={setRule} resolved={!!outcome} />}
       </Page>
       {(isPresentation || outcome) && (
-        <div role="region" aria-label="Next" className="fixed inset-x-0 bottom-0 border-t border-line bg-bg/95 p-4 backdrop-blur">
+        <div role="region" aria-label="Next" className="chrome chrome-bottom fixed inset-x-0 bottom-0 z-10 px-4 pb-[calc(1rem+env(safe-area-inset-bottom))] pt-4">
           <div className="mx-auto max-w-xl">
             {canTwin ? (
               <div className="grid grid-cols-2 gap-2">
@@ -173,29 +173,29 @@ export function SessionView({ mode, onExit }: Props) {
 function DrillBanner({ code, index, total }: { code: string; index: number; total: number }) {
   const info = errorInfo(code);
   return (
-    <div className="mb-4 rounded-xl bg-warn-soft p-3 text-warn">
-      <div className="text-xs font-semibold uppercase tracking-wide">Focus drill · {index + 1}/{total}</div>
-      <div className="font-semibold">{info?.title ?? code}</div>
+    <div className="mb-4 rounded-2xl bg-warn-soft p-4 text-warn">
+      <div className="text-xs font-semibold">Focus drill · {index + 1}/{total}</div>
+      <div className="text-lg font-semibold">{info?.title ?? code}</div>
       {index === 0 && info && <div className="text-sm">{info.explanation} You’ve tripped on this a few times lately, so here are five targeted items.</div>}
     </div>
   );
 }
 
-function Tag({ children, tone = 'neutral' }: { children: string; tone?: 'neutral' | 'new' | 'bridge' }) {
-  const cls = tone === 'new' ? 'bg-accent-soft text-accent' : tone === 'bridge' ? 'bg-warn-soft text-warn' : 'bg-surface-2 text-ink-3';
-  return <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${cls}`}>{children}</span>;
+function optionState(answered: boolean, correct: boolean, picked: boolean): OptionState {
+  if (!answered) return 'idle';
+  return correct ? 'correct' : picked ? 'wrong' : 'dim';
 }
 
 function Presentation({ ex, s, now, onTap }: { ex: Exercise; s: LiveSession; now: number; onTap: (t: TokenTap) => void }) {
   if (ex.kind === 'lookalike') {
     return (
       <div className="space-y-3">
-        <Tag tone="new">New · look-alike characters</Tag>
+        <Pill tone="accent">New · look-alike characters</Pill>
         <p className="text-ink-2">These characters are easy to mix up. Notice the difference:</p>
         {ex.set.chars.map((c) => {
           const ci = content.charById.get(c);
           return ci ? <CharBreakdown key={c} char={ci} /> : (
-            <div key={c} className="rounded-xl bg-surface-2 p-3"><span className="han text-4xl">{c}</span> <span className="text-sm text-ink-2">{ex.set.hints[c]}</span></div>
+            <div key={c} className="rounded-2xl bg-surface-2 p-4"><span className="han text-5xl">{c}</span> <span className="text-sm text-ink-2">{ex.set.hints[c]}</span></div>
           );
         })}
       </div>
@@ -205,20 +205,20 @@ function Presentation({ ex, s, now, onTap }: { ex: Exercise; s: LiveSession; now
     if (ex.kind === 'judgement') return null;
     return (
       <div className="space-y-3">
-        <Tag tone="new">New grammar point</Tag>
-        <RuleCard pattern={ex.pattern} />
+        <Pill tone="accent">New grammar point</Pill>
+        <Card><RuleCard pattern={ex.pattern} /></Card>
       </div>
     );
   }
   const card = s.cards.get(ex.cardId);
   return (
     <div className="space-y-4">
-      <Tag tone={card?.origin === 'bridge' ? 'bridge' : 'new'}>{card?.origin === 'bridge' ? 'Foundation gap' : 'New word'}</Tag>
-      <WordDetail word={ex.word} card={card} now={now} />
+      <Pill tone={card?.origin === 'bridge' ? 'warn' : 'accent'}>{card?.origin === 'bridge' ? 'Foundation gap' : 'New word'}</Pill>
+      <Card><WordDetail word={ex.word} card={card} now={now} /></Card>
       {ex.context && (
         <Card>
           <SentenceView sentence={ex.context} cards={s.cards} pool={s.pool} now={now} highlightWordId={ex.word.id} onTap={onTap} />
-          <p className="mt-1 text-sm text-ink-3">{ex.context.en}</p>
+          <p className="mt-2 text-sm text-ink-2">{ex.context.en}</p>
         </Card>
       )}
     </div>
@@ -232,40 +232,39 @@ function Recognition({ ex, s, now, outcome, onAnswer, onTap }: {
   const card = s.cards.get(ex.cardId);
   return (
     <div className="space-y-5">
-      <div className="flex items-center gap-2">
-        <Tag>What does it mean?</Tag>
-        {card?.origin === 'bridge' && <Tag tone="bridge">Foundation</Tag>}
+      <div className="flex items-center justify-between gap-2">
+        <Prompt>What does it mean?</Prompt>
+        {card?.origin === 'bridge' && <Pill tone="warn">Foundation</Pill>}
       </div>
-      <div className="py-2 text-center">
-        <div lang="zh-CN" className="han text-6xl leading-tight no-select">{ex.word.hanzi}</div>
-        {outcome && <PinyinText pinyin={ex.word.pinyin} className="mt-1 block text-xl" />}
+      <div className="py-6 text-center">
+        <div lang="zh-CN" className="han whitespace-nowrap font-medium leading-tight text-ink no-select" style={{ fontSize: heroSize(ex.word.hanzi) }}>{ex.word.hanzi}</div>
+        {outcome && <PinyinText pinyin={ex.word.pinyin} className="mt-2 block text-2xl" />}
       </div>
       {ex.context && (
         <Card>
           <SentenceView sentence={ex.context} cards={s.cards} pool={s.pool} now={now} testedWordId={outcome ? undefined : ex.word.id}
             highlightWordId={ex.word.id} onTap={onTap} />
-          {outcome && <p className="mt-1 text-sm text-ink-3">{ex.context.en}</p>}
+          {outcome && <p className="mt-2 text-sm text-ink-2">{ex.context.en}</p>}
         </Card>
       )}
       <div className="grid gap-2">
         {ex.question.options.map((o, i) => {
           const isAnswer = i === ex.question.answer;
           const picked = outcome?.choice === i;
-          const state = !outcome ? 'bg-surface border-line' : isAnswer ? 'bg-good-soft border-good text-good' : picked ? 'bg-bad-soft border-bad text-bad' : 'bg-surface border-line opacity-60';
           return (
-            <button key={i} type="button" disabled={!!outcome} onClick={() => onAnswer(i)}
-              className={`min-h-12 rounded-xl border px-4 py-3 text-left text-base ${state}`}>
+            <OptionButton key={i} state={optionState(!!outcome, isAnswer, picked)} disabled={!!outcome} onClick={() => onAnswer(i)}>
               {o.gloss}
               {outcome && picked && o.lookalike && !isAnswer && (
-                <span className="mt-1 block text-xs">That's <span className="han">{content.vocabById.get(o.wordId)?.hanzi}</span> — a look-alike character.</span>
+                <span className="mt-1 block text-sm text-bad">That's <span className="han">{content.vocabById.get(o.wordId)?.hanzi}</span> — a look-alike character.</span>
               )}
-            </button>
+            </OptionButton>
           );
         })}
         {!outcome && <Button variant="ghost" onClick={() => onAnswer('dk')}>I don't know</Button>}
       </div>
       {outcome && (
-        <Card className={outcome.correct ? 'border-good' : 'border-bad'}>
+        <Card className="space-y-3">
+          <Verdict correct={outcome.correct}>{outcome.correct ? 'Correct' : outcome.choice === 'dk' ? 'Here’s what it means' : 'Not quite'}</Verdict>
           <WordDetail word={ex.word} card={s.cards.get(ex.cardId)} now={now} />
         </Card>
       )}
@@ -278,30 +277,30 @@ function Lookalike({ ex, outcome, onAnswer }: {
 }) {
   return (
     <div className="space-y-5">
-      <Tag>Which character completes the word?</Tag>
-      <div className="py-2 text-center">
-        <div className="han text-6xl tracking-widest no-select">
+      <Prompt>Which character completes the word?</Prompt>
+      <div className="py-6 text-center">
+        <div className="han whitespace-nowrap font-medium leading-tight tracking-wider text-ink no-select" style={{ fontSize: heroSize(ex.word.hanzi) }}>
           {ex.word.chars.map((c, i) => (i === ex.blankIndex
             ? <span key={i} className={outcome ? (outcome.correct ? 'text-good' : 'text-bad') : 'text-ink-3'}>{outcome ? c : '□'}</span>
             : <span key={i}>{c}</span>))}
         </div>
-        <PinyinText pinyin={ex.word.pinyin} className="mt-1 block text-xl" />
-        <p className="mt-1 text-ink-2">{ex.word.senses[0].gloss}</p>
+        <PinyinText pinyin={ex.word.pinyin} className="mt-2 block text-2xl" />
+        <p className="mt-1 text-base text-ink-2">{ex.word.senses[0].gloss}</p>
       </div>
       <div className="grid grid-cols-3 gap-3">
         {ex.options.map((c, i) => {
           const isAnswer = i === ex.answer;
           const picked = outcome?.choice === i;
-          const state = !outcome ? 'bg-surface border-line' : isAnswer ? 'bg-good-soft border-good' : picked ? 'bg-bad-soft border-bad' : 'bg-surface border-line opacity-60';
           return (
-            <button key={c} type="button" disabled={!!outcome} onClick={() => onAnswer(i)}
-              className={`han flex aspect-square items-center justify-center rounded-2xl border text-5xl ${state}`}>{c}</button>
+            <OptionButton key={c} tile state={optionState(!!outcome, isAnswer, picked)} disabled={!!outcome} onClick={() => onAnswer(i)}
+              className="aspect-square !p-0"><span className="han text-5xl leading-none">{c}</span></OptionButton>
           );
         })}
       </div>
       {outcome && (
-        <Card>
-          <ul className="space-y-1 text-sm text-ink-2">
+        <Card className="space-y-2">
+          <Verdict correct={outcome.correct} />
+          <ul className="space-y-1 text-base text-ink-2">
             {ex.set.chars.map((c) => <li key={c}>{ex.set.hints[c]}</li>)}
           </ul>
         </Card>
@@ -319,28 +318,28 @@ function Summary({ s, onExit }: { s: LiveSession; onExit: () => void }) {
       <Page>
         {reviewed === 0 ? (
           <Card>
-            <p className="text-lg">Nothing is due right now.</p>
-            {s.plan.withheldReason && <p className="mt-2 text-sm text-ink-2">{s.plan.withheldReason}</p>}
-            <p className="mt-2 text-sm text-ink-3">Your next reviews will appear when they're due — just before you'd forget them.</p>
+            <p className="text-xl font-semibold">Nothing is due right now.</p>
+            {s.plan.withheldReason && <p className="mt-2 text-base text-ink-2">{s.plan.withheldReason}</p>}
+            <p className="mt-2 text-base text-ink-2">Your next reviews will appear when they're due — just before you'd forget them.</p>
           </Card>
         ) : (
           <div className="space-y-4">
             <div className="grid grid-cols-3 gap-2 text-center">
-              <Card><div className="text-2xl font-semibold tabular-nums">{reviewed}</div><div className="text-xs text-ink-3">answers</div></Card>
-              <Card><div className="text-2xl font-semibold tabular-nums">{reviewed ? Math.round((correct / reviewed) * 100) : 0}%</div><div className="text-xs text-ink-3">recalled</div></Card>
-              <Card><div className="text-2xl font-semibold tabular-nums">{introduced}</div><div className="text-xs text-ink-3">new items</div></Card>
+              <Card className="!px-2"><div className="text-3xl font-semibold tabular-nums">{reviewed}</div><div className="text-sm text-ink-2">answers</div></Card>
+              <Card className="!px-2"><div className="text-3xl font-semibold tabular-nums">{reviewed ? Math.round((correct / reviewed) * 100) : 0}%</div><div className="text-sm text-ink-2">recalled</div></Card>
+              <Card className="!px-2"><div className="text-3xl font-semibold tabular-nums">{introduced}</div><div className="text-sm text-ink-2">new items</div></Card>
             </div>
-            {s.plan.withheldReason && <Card className="bg-warn-soft text-warn">{s.plan.withheldReason}</Card>}
+            {s.plan.withheldReason && <div className="rounded-3xl bg-warn-soft p-5 text-warn">{s.plan.withheldReason}</div>}
             {s.strengthened.length > 0 && (
               <Card>
-                <h2 className="mb-1 text-sm font-semibold text-good">Got stronger</h2>
-                <p className="han text-xl leading-relaxed">{uniq(s.strengthened).join('　')}</p>
+                <h2 className="mb-2 text-base font-semibold text-good">Got stronger</h2>
+                <p className="han text-2xl leading-relaxed">{uniq(s.strengthened).join('　')}</p>
               </Card>
             )}
             {again > 0 && (
               <Card>
-                <h2 className="mb-1 text-sm font-semibold text-bad">Needs work — scheduled again soon</h2>
-                <p className="han text-xl leading-relaxed">{uniq(s.weakened).join('　')}</p>
+                <h2 className="mb-2 text-base font-semibold text-bad">Needs work — scheduled again soon</h2>
+                <p className="han text-2xl leading-relaxed">{uniq(s.weakened).join('　')}</p>
               </Card>
             )}
           </div>

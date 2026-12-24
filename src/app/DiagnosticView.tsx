@@ -3,7 +3,8 @@ import { content } from '../content';
 import { answer, canResume, currentItem, progress, seedsFromDiagnostic, startDiagnostic, type DiagItem, type DiagState } from '../diagnostic/engine';
 import { db } from '../db/db';
 import type { DiagnosticResult } from '../state/types';
-import { Button, Card, Page, TopBar } from '../ui/kit';
+import { Button, Card, OptionButton, Page, TopBar } from '../ui/kit';
+import { Prompt, heroSize } from './GrammarExerciseView';
 
 const STORAGE_KEY = 'hw-diagnostic-progress';
 
@@ -61,19 +62,19 @@ export function DiagnosticView({ onDone }: { onDone: () => void }) {
         <Page>
           <div className="space-y-4">
             <Card>
-              <div className="text-3xl font-semibold tabular-nums">{result.knownWords}<span className="text-lg text-ink-3"> / 500</span></div>
-              <p className="text-ink-2">HSK 1–2 words you already know. They'll come back for review just before you'd forget them.</p>
+              <div className="text-5xl font-semibold tabular-nums tracking-tight">{result.knownWords}<span className="text-2xl text-ink-3"> / 500</span></div>
+              <p className="mt-1 text-ink-2">HSK 1–2 words you already know. They'll come back for review just before you'd forget them.</p>
             </Card>
             <Card>
-              <div className="text-3xl font-semibold tabular-nums">{result.bridgeWords}</div>
-              <p className="text-ink-2">foundation gaps. They'll be slipped into your HSK 3 sessions — at most 8 a day, the ones Unit 1 needs first.</p>
+              <div className="text-5xl font-semibold tabular-nums tracking-tight">{result.bridgeWords}</div>
+              <p className="mt-1 text-ink-2">foundation gaps. They'll be slipped into your HSK 3 sessions — at most 8 a day, the ones Unit 1 needs first.</p>
             </Card>
             <Card>
-              <h2 className="font-semibold">Grammar</h2>
+              <h2 className="mb-1 text-lg font-semibold">Grammar</h2>
               {weak.length ? (
                 <>
                   <p className="text-ink-2">To shore up — one of these is slipped into your sessions each day:</p>
-                  <ul className="mt-1 list-disc pl-5 text-sm text-ink-2">{weak.map((w) => <li key={w}>{w}</li>)}</ul>
+                  <ul className="mt-2 list-disc space-y-1 pl-5 text-ink">{weak.map((w) => <li key={w}>{w}</li>)}</ul>
                 </>
               ) : <p className="text-ink-2">All 12 foundation grammar areas look solid.</p>}
             </Card>
@@ -91,13 +92,13 @@ export function DiagnosticView({ onDone }: { onDone: () => void }) {
         <TopBar title="Calibration" />
         <Page>
           <div className="space-y-4">
-            <h2 className="han text-3xl">先看看你的基础</h2>
+            <h2 className="han pt-2 text-3xl font-semibold">先看看你的基础</h2>
             <p className="text-ink-2">A quick check of the 500 HSK 1–2 words and core grammar, so the app skips what you already know and quietly fills the gaps.</p>
-            <ul className="list-disc space-y-1 pl-5 text-ink-2">
+            <Card><ul className="list-disc space-y-2 pl-5 text-ink-2">
               <li>About 10 minutes. You can leave and resume.</li>
               <li>No pinyin — read the characters.</li>
               <li>Use <b>I don't know</b> rather than guessing; guesses make the calibration worse.</li>
-            </ul>
+            </ul></Card>
             <Button className="w-full" onClick={() => { const st = startDiagnostic(content, `diag-${Date.now()}`); setS(st); save(st); }}>Begin</Button>
           </div>
         </Page>
@@ -120,16 +121,16 @@ export function DiagnosticView({ onDone }: { onDone: () => void }) {
 
   return (
     <div className="min-h-dvh">
-      <TopBar title={p.label} right={<span className="pr-3 text-sm text-ink-3">step {s.step + 1}</span>} />
+      <TopBar title={p.label} right={<span className="pr-3 text-sm font-semibold tabular-nums text-ink-2">step {s.step + 1}</span>} />
       <Page>
         <PhaseDots phase={s.phase} />
         {item.kind === 'lex' && (
           <div className="space-y-5">
-            <div className="py-4 text-center han text-6xl no-select">{content.vocabById.get(item.wordId)?.hanzi}</div>
+            <Prompt>What does it mean?</Prompt>
+            <Hero hanzi={content.vocabById.get(item.wordId)?.hanzi ?? ''} />
             <div className="grid gap-2">
               {item.question.options.map((o, i) => (
-                <button key={`${s.step}-${i}`} type="button" onClick={() => respond(item, { kind: 'lex', choice: i })}
-                  className="min-h-12 rounded-xl border border-line bg-surface px-4 py-3 text-left active:bg-surface-2">{o.gloss}</button>
+                <OptionButton key={`${s.step}-${i}`} onClick={() => respond(item, { kind: 'lex', choice: i })}>{o.gloss}</OptionButton>
               ))}
               <Button variant="ghost" onClick={() => respond(item, { kind: 'lex', choice: 'dk' })}>I don't know</Button>
             </div>
@@ -137,8 +138,8 @@ export function DiagnosticView({ onDone }: { onDone: () => void }) {
         )}
         {item.kind === 'sweep' && (
           <div className="space-y-6">
-            <p className="text-center text-sm text-ink-3">Do you know what this means? Be honest — some answers get checked.</p>
-            <div className="py-4 text-center han text-6xl no-select">{content.vocabById.get(item.wordId)?.hanzi}</div>
+            <Prompt note="Be honest — some answers get checked.">Do you know what this means?</Prompt>
+            <Hero hanzi={content.vocabById.get(item.wordId)?.hanzi ?? ''} />
             <div className="grid grid-cols-2 gap-3">
               <Button variant="secondary" onClick={() => respond(item, { kind: 'sweep', know: false })}>Don't know</Button>
               <Button onClick={() => respond(item, { kind: 'sweep', know: true })}>Know it</Button>
@@ -147,11 +148,10 @@ export function DiagnosticView({ onDone }: { onDone: () => void }) {
         )}
         {item.kind === 'gram' && (
           <div className="space-y-4">
-            <p className="text-sm text-ink-3">Which sentence is correct?</p>
+            <Prompt>Which sentence is correct?</Prompt>
             <div className="grid gap-2">
               {item.options.map((o, i) => (
-                <button key={`${s.step}-${i}`} type="button" onClick={() => respond(item, { kind: 'gram', choice: i })}
-                  className="han min-h-12 rounded-xl border border-line bg-surface px-4 py-3 text-left text-xl active:bg-surface-2">{o}</button>
+                <OptionButton key={`${s.step}-${i}`} onClick={() => respond(item, { kind: 'gram', choice: i })}><span className="han text-xl">{o}</span></OptionButton>
               ))}
             </div>
           </div>
@@ -161,11 +161,15 @@ export function DiagnosticView({ onDone }: { onDone: () => void }) {
   );
 }
 
+function Hero({ hanzi }: { hanzi: string }) {
+  return <div lang="zh-CN" className="han whitespace-nowrap py-8 text-center font-medium leading-tight text-ink no-select" style={{ fontSize: heroSize(hanzi) }}>{hanzi}</div>;
+}
+
 function PhaseDots({ phase }: { phase: DiagState['phase'] }) {
   const phases: DiagState['phase'][] = ['walk', 'sweep', 'grammar'];
   const idx = phases.indexOf(phase);
   return (
-    <div className="mb-4 flex gap-1.5" aria-hidden>
+    <div className="mb-5 flex gap-1.5" aria-hidden>
       {phases.map((ph, i) => <div key={ph} className={`h-1.5 flex-1 rounded-full ${i <= idx ? 'bg-accent' : 'bg-surface-2'}`} />)}
     </div>
   );
@@ -175,16 +179,16 @@ function BandChart({ outcomes }: { outcomes: Record<number, string> }) {
   const colour = (o: string) => (o === 'passed' || o === 'assumed' ? 'bg-good' : o === 'failed' ? 'bg-bad' : 'bg-line');
   return (
     <Card>
-      <h2 className="mb-2 font-semibold">Vocabulary bands (easy → hard)</h2>
+      <h2 className="mb-3 text-lg font-semibold">Vocabulary bands (easy → hard)</h2>
       <div className="flex gap-1">
         {Array.from({ length: 10 }, (_, i) => i + 1).map((b) => (
           <div key={b} className="flex flex-1 flex-col items-center gap-1">
             <div className={`h-8 w-full rounded ${colour(outcomes[b])}`} title={outcomes[b]} />
-            <span className="text-[10px] text-ink-3">{b}</span>
+            <span className="text-xs text-ink-2">{b}</span>
           </div>
         ))}
       </div>
-      <p className="mt-2 text-xs text-ink-3">Green: known · Red: gaps found · Grey: not reached (treated as gaps)</p>
+      <p className="mt-3 text-sm text-ink-2">Green: known · Red: gaps found · Grey: not reached (treated as gaps)</p>
     </Card>
   );
 }

@@ -3,7 +3,7 @@ import { db, getSettings } from '../db/db';
 import { content } from '../content';
 import { computeStats } from './stats';
 import { DAY } from '../srs/fsrs';
-import { Bar, Button, Card, Page } from '../ui/kit';
+import { Bar, Card, Page } from '../ui/kit';
 import type { Route } from './App';
 
 export function HomeView({ go }: { go: (r: Route) => void }) {
@@ -19,73 +19,74 @@ export function HomeView({ go }: { go: (r: Route) => void }) {
   const unit = stats.unitProgress[stats.unitProgress.length - 1];
   const unitInfo = content.bundle.syllabus.units.find((u) => u.unit === unit?.unit);
 
+  const waiting = stats.newWaiting + stats.bridgeWaiting;
+
   return (
     <Page>
-      <div className="mb-5 flex items-end justify-between">
-        <div>
-          <h1 className="han text-3xl font-semibold">汉字工坊</h1>
-          <p className="text-sm text-ink-3">Reading & grammar</p>
-        </div>
-        <button type="button" onClick={() => go('settings')} className="flex h-11 w-11 items-center justify-center rounded-full active:bg-surface-2" aria-label="Settings">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z" /></svg>
+      <div className="mb-4 flex items-center justify-between gap-3 pt-[env(safe-area-inset-top)]">
+        <h1 className="px-1 text-3xl font-bold">Today</h1>
+        <button type="button" onClick={() => go('settings')} className="press flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-surface text-ink" aria-label="Settings">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z" /></svg>
         </button>
       </div>
 
+      <section aria-label="Today's session" className="relative mb-4 overflow-hidden rounded-[28px] bg-hero p-6 text-white">
+        <span aria-hidden className="han pointer-events-none absolute -right-6 -top-8 select-none text-[11rem] font-bold leading-none text-white/10">学</span>
+        <div className="relative">
+          <p className="text-7xl font-bold leading-none tracking-tighter tabular-nums">{stats.dueNow}</p>
+          <p className="mt-1 text-lg font-semibold">{stats.dueNow === 1 ? 'review' : 'reviews'} due</p>
+          <p className="mt-1 text-sm text-white/90">
+            {waiting > 0 ? `New today: up to ${settings.newWordsPerDay} words, ${settings.newGrammarPerDay} grammar` : 'No new items waiting'}
+          </p>
+          <button type="button" onClick={() => go('session')} className="press mt-6 min-h-14 w-full rounded-2xl bg-white text-lg font-bold text-[#9c1d26]">Start session</button>
+          <button type="button" onClick={() => go('flight')} className="press mt-1 min-h-12 w-full rounded-2xl text-base font-semibold text-white">Long session</button>
+        </div>
+      </section>
+
       {backupStale && (
-        <button type="button" onClick={() => go('settings')} className="mb-4 w-full rounded-xl bg-warn-soft px-4 py-3 text-left text-sm text-warn">
-          {settings.lastBackupAt ? `Last backup ${Math.floor((Date.now() - settings.lastBackupAt) / DAY)} days ago.` : 'No backup yet.'} Tap to export one.
+        <button type="button" onClick={() => go('settings')} className="press mb-4 flex min-h-12 w-full items-center justify-between gap-3 rounded-2xl bg-warn-soft px-5 py-3 text-left text-sm font-semibold text-warn">
+          <span>{settings.lastBackupAt ? `Last backup ${Math.floor((Date.now() - settings.lastBackupAt) / DAY)} days ago` : 'No backup yet'}</span>
+          <span className="shrink-0">Back up</span>
         </button>
       )}
 
       <Card className="mb-4">
-        <div className="flex items-baseline justify-between">
-          <span className="text-ink-2">Due now</span>
-          <span className="text-3xl font-semibold tabular-nums">{stats.dueNow}</span>
-        </div>
-        <p className="mt-1 text-sm text-ink-3">
-          {stats.newWaiting + stats.bridgeWaiting > 0
-            ? `${stats.newWaiting} new items and ${stats.bridgeWaiting} foundation gaps waiting (up to ${settings.newWordsPerDay} words + ${settings.newGrammarPerDay} grammar point${settings.newGrammarPerDay === 1 ? '' : 's'} a day).`
-            : 'No new items waiting.'}
-        </p>
-        <div className="mt-4 grid grid-cols-[1fr_auto] gap-2">
-          <Button onClick={() => go('session')}>Start session</Button>
-          <Button variant="secondary" onClick={() => go('flight')} aria-label="Long offline session">✈ Flight</Button>
+        <div className="mb-4 flex items-baseline justify-between"><h2 className="text-lg font-semibold">Your progress</h2><span className="text-sm text-ink-2">Up to HSK {stats.level}</span></div>
+        <div className="grid grid-cols-3 gap-2">
+          <Ring label="Words" value={stats.wordsKnown} max={stats.wordsTarget} color="var(--accent)" />
+          <Ring label="Characters" value={stats.charsRecognised} max={stats.charsTarget} color="var(--tone4)" />
+          <Ring label="Grammar" value={stats.grammarMastered} max={stats.grammarTarget} color="var(--good)" />
         </div>
       </Card>
 
-      <p className="mb-1 text-xs text-ink-3">Up to HSK {stats.level}</p>
-      <div className="mb-4 grid grid-cols-3 gap-2">
-        <Metric label="words" value={stats.wordsKnown} max={stats.wordsTarget} />
-        <Metric label="characters" value={stats.charsRecognised} max={stats.charsTarget} />
-        <Metric label="grammar" value={stats.grammarMastered} max={stats.grammarTarget} />
-      </div>
-
       {unit && unitInfo && (
-        <Card className="mb-4">
-          <div className="flex items-baseline justify-between">
-            <span className="font-semibold">{content.unitLabel(unit.unit)} · <span className="han">{unitInfo.titleZh}</span></span>
-            <span className="text-sm tabular-nums text-ink-3">{unit.known}/{unit.total} words</span>
+        <Card>
+          <div className="flex items-baseline justify-between gap-3">
+            <h2 className="text-lg font-semibold">{content.unitLabel(unit.unit)}</h2>
+            <span className="shrink-0 text-sm tabular-nums text-ink-2">{unit.known} / {unit.total} words</span>
           </div>
-          <p className="text-sm text-ink-3">{unitInfo.theme}</p>
-          <Bar value={unit.known} max={unit.total} className="mt-2" />
+          <p className="text-sm text-ink-2">{unitInfo.theme}</p>
+          <Bar value={unit.known} max={unit.total} className="mt-3" />
         </Card>
       )}
-
-      <div className="grid grid-cols-3 gap-2">
-        <Button variant="secondary" onClick={() => go('reading')}>Reading</Button>
-        <Button variant="secondary" onClick={() => go('grammar')}>Grammar</Button>
-        <Button variant="secondary" onClick={() => go('progress')}>Progress</Button>
-      </div>
     </Page>
   );
 }
 
-function Metric({ label, value, max }: { label: string; value: number; max: number }) {
+function Ring({ label, value, max, color }: { label: string; value: number; max: number; color: string }) {
+  const c = 2 * Math.PI * 34;
+  const part = max ? Math.min(1, value / max) : 0;
   return (
-    <Card className="!p-3">
-      <div className="text-xl font-semibold tabular-nums">{value}<span className="text-xs font-normal text-ink-3">/{max}</span></div>
-      <div className="text-xs text-ink-3">{label}</div>
-      <Bar value={value} max={max} className="mt-2" />
-    </Card>
+    <div className="flex flex-col items-center text-center">
+      <div className="relative h-20 w-20">
+        <svg viewBox="0 0 80 80" className="h-full w-full" aria-hidden>
+          <circle cx="40" cy="40" r="34" fill="none" stroke="var(--surface-2)" strokeWidth="8" />
+          {part > 0 && <circle cx="40" cy="40" r="34" fill="none" stroke={color} strokeWidth="8" strokeLinecap="round" strokeDasharray={`${c * part} ${c}`} transform="rotate(-90 40 40)" />}
+        </svg>
+        <span className="absolute inset-0 flex items-center justify-center text-lg font-bold tabular-nums">{value}</span>
+      </div>
+      <span className="mt-2 text-sm font-semibold">{label}</span>
+      <span className="text-xs tabular-nums text-ink-2">of {max}</span>
+    </div>
   );
 }

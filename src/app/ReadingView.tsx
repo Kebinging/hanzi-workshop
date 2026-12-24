@@ -8,7 +8,7 @@ import { gradeQuestion, passageStatus, queueBlockingWords, readingPool, xrayLayo
 import { displayLevelFor } from '../ui/displayLevel';
 import { WordRuby } from '../ui/Hanzi';
 import { PeekSheet } from '../ui/PeekSheet';
-import { Button, Card, Page, TopBar } from '../ui/kit';
+import { Button, Card, OptionButton, Page, Pill, SectionTitle, TopBar, type OptionState } from '../ui/kit';
 import { logFreePeek } from '../srs/controller';
 import { rng, shuffle } from '../lib/rng';
 
@@ -24,42 +24,50 @@ function useReadingData() {
   }, []);
 }
 
+function LockIcon({ size = 14 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="shrink-0" role="img" aria-label="Locked">
+      <rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 018 0v3" />
+    </svg>
+  );
+}
+
 // ---------------- List ----------------
 
-export function ReadingListView({ onBack, onOpen }: { onBack: () => void; onOpen: (id: string) => void }) {
+export function ReadingListView({ onOpen }: { onOpen: (id: string) => void }) {
   const data = useReadingData();
   if (!data) return null;
   const units = [...new Set(content.bundle.passages.map((p) => p.unit))].sort((a, b) => a - b);
   return (
     <div className="min-h-dvh">
-      <TopBar title="Reading" onBack={onBack} />
+      <TopBar title="Reading" />
       <Page>
-        <p className="mb-4 text-sm text-ink-3">A passage opens once you know at least 95% of its words.</p>
-        <div className="space-y-5">
+        <p className="mb-5 px-1 text-sm text-ink-2">A passage opens once you know at least 95% of its words.</p>
+        <div className="space-y-7">
           {units.map((u) => (
             <section key={u}>
-              <h2 className="mb-2 text-sm font-semibold text-ink-3">{content.unitLabel(u)}</h2>
-              <div className="space-y-2">
+              <SectionTitle>{content.unitLabel(u)}</SectionTitle>
+              <div className="space-y-3">
                 {content.bundle.passages.filter((p) => p.unit === u).map((p) => {
                   const st = passageStatus(p, data.pool);
                   const done = data.records.filter((r) => r.passageId === p.id);
                   const best = done.reduce((m, r) => Math.max(m, r.correct / r.total), 0);
                   const clean = done.some((r) => !r.usedXray);
                   return (
-                    <button key={p.id} type="button" onClick={() => onOpen(p.id)} className="w-full text-left">
-                      <Card className={st.locked ? 'opacity-75' : ''}>
-                        <div className="flex items-start justify-between gap-2">
+                    <button key={p.id} type="button" onClick={() => onOpen(p.id)} className="press block w-full rounded-3xl text-left">
+                      <Card>
+                        <div className="flex items-start justify-between gap-3">
                           <div className="min-w-0">
-                            <div className="text-xs text-ink-3">{p.review ? 'Review' : GENRE[p.genre]} · {p.charCount} characters</div>
-                            <div className="han text-lg font-semibold">{p.title}</div>
-                            <div className="text-sm text-ink-3">{p.titleEn}</div>
+                            <div lang="zh-CN" className={`han text-2xl font-semibold ${st.locked ? 'text-ink-2' : ''}`}>{p.title}</div>
+                            <div className="mt-0.5 text-base text-ink-2">{p.titleEn}</div>
+                            <div className="mt-1 text-xs text-ink-3">{p.review ? 'Review' : GENRE[p.genre]} · {p.charCount} characters</div>
                           </div>
-                          <div className="shrink-0 text-right text-xs">
+                          <div className="shrink-0 pt-1">
                             {st.locked
-                              ? <span className="rounded-full bg-surface-2 px-2 py-0.5 text-ink-3">🔒 {st.needed} word{st.needed === 1 ? '' : 's'} to go</span>
+                              ? <Pill><LockIcon />{st.needed} word{st.needed === 1 ? '' : 's'} to go</Pill>
                               : done.length
-                                ? <span className="rounded-full bg-good-soft px-2 py-0.5 text-good">{Math.round(best * 100)}%{clean ? ' · read clean' : ''}</span>
-                                : <span className="rounded-full bg-accent-soft px-2 py-0.5 text-accent">Ready</span>}
+                                ? <Pill tone="good">{Math.round(best * 100)}%{clean ? ' · read clean' : ''}</Pill>
+                                : <Pill tone="accent">Ready</Pill>}
                           </div>
                         </div>
                       </Card>
@@ -132,15 +140,15 @@ export function ReaderView({ passageId, onBack }: { passageId: string; onBack: (
         <TopBar title={passage.title} onBack={onBack} />
         <Page>
           <Card className="space-y-3">
-            <p className="text-lg">🔒 Learn {status.needed} more word{status.needed === 1 ? '' : 's'} to unlock this passage.</p>
-            <p className="text-sm text-ink-3">You know {Math.round(status.ratio * 100)}% of its words; it opens at 95%.</p>
+            <p className="flex items-start gap-2 text-lg font-semibold"><span className="pt-0.5"><LockIcon size={20} /></span><span>Learn {status.needed} more word{status.needed === 1 ? '' : 's'} to unlock this passage.</span></p>
+            <p className="text-sm text-ink-2">You know {Math.round(status.ratio * 100)}% of its words; it opens at 95%.</p>
             <div className="flex flex-wrap gap-2">
               {ids.map((id) => {
                 const w = content.vocabById.get(id)!;
-                return <span key={id} className="rounded-lg bg-surface-2 px-2 py-1"><span className="han text-lg">{w.hanzi}</span> <span className="text-xs text-ink-3">{w.senses[0].gloss}</span></span>;
+                return <span key={id} className="rounded-xl bg-surface-2 px-3 py-1.5"><span className="han text-xl">{w.hanzi}</span> <span className="text-sm text-ink-2">{w.senses[0].gloss}</span></span>;
               })}
             </div>
-            <Button disabled={queued} onClick={async () => {
+            <Button className="w-full" disabled={queued} onClick={async () => {
               await db.cards.bulkPut(queueBlockingWords(ids, cardMap, Date.now()));
               setQueued(true);
             }}>{queued ? 'Queued — they’ll come up in your next session' : 'Queue these words'}</Button>
@@ -189,18 +197,19 @@ export function ReaderView({ passageId, onBack }: { passageId: string; onBack: (
     <div className="min-h-dvh">
       <TopBar title={passage.title} onBack={onBack} right={
         <button type="button" onClick={() => setXray(!xray)} aria-pressed={xray}
-          className={`mr-2 min-h-10 rounded-full px-3 text-sm font-medium ${xray ? 'bg-accent text-accent-ink' : 'bg-surface-2 text-ink-2'}`}>X-ray</button>
+          className={`press mr-2 min-h-11 shrink-0 rounded-full px-4 text-sm font-semibold ${xray ? 'bg-accent text-accent-ink' : 'bg-surface-2 text-ink'}`}>X-ray</button>
       } />
       <Page>
-        <div className="mb-1 text-xs text-ink-3">{passage.review ? 'Review passage' : GENRE[passage.genre]} · {passage.titleEn}</div>
+        <div className="mb-3 px-1 text-sm text-ink-2">{passage.review ? 'Review passage' : GENRE[passage.genre]} · {passage.titleEn}</div>
         {xray && (
-          <div className="mb-3 flex flex-wrap gap-x-3 gap-y-1 text-xs text-ink-3">
+          <div className="mb-3 flex flex-wrap gap-x-4 gap-y-2 rounded-2xl bg-surface-2 px-4 py-3 text-sm text-ink-2">
             <span className="xr-clause-odd px-1">clause</span><span className="xr-sub">subordinate</span>
             <span className="xr-ul-time">time</span><span className="xr-ul-place">place/compare</span><span className="xr-ul-complement">complement</span><span className="xr-ul-ba">把 / 被</span>
             <span className="xr-topic">topic ▸</span><span>⌜modifier⌝ <b>head</b></span><span className="xr-pair-1">paired words</span>
           </div>
         )}
-        <article lang="zh-CN" className="hz space-y-3 leading-[2.3]">
+        <Card>
+        <article lang="zh-CN" className="hz space-y-4 leading-[2.4]">
           {passage.paragraphs.map((para, pi) => {
             const lay = xrayLayout(para.tokens, para.chunks);
             return (
@@ -236,6 +245,7 @@ export function ReaderView({ passageId, onBack }: { passageId: string; onBack: (
             );
           })}
         </article>
+        </Card>
 
         <div className="mt-6">
           {qi === -1 && (
@@ -243,27 +253,28 @@ export function ReaderView({ passageId, onBack }: { passageId: string; onBack: (
           )}
           {q && (
             <Card className="space-y-3">
-              <div className="text-xs text-ink-3">Question {qi + 1} of {passage.questions.length}{q.type === 'sequence' ? ' · tap in order' : ''}</div>
+              <div className="text-sm font-semibold text-ink-2">Question {qi + 1} of {passage.questions.length}{q.type === 'sequence' ? ' · tap in order' : ''}</div>
               <div className="hz"><TokenLine tokens={q.stem} cards={cardMap} pool={data.pool} now={now} onTap={onTap} /></div>
               <div className="grid gap-2">
                 {order.map((i) => {
                   const o = q.options[i];
                   const pos = picked.indexOf(i);
                   const isRight = q.type === 'sequence' ? false : q.answer[0] === i;
-                  const state = checked === null
-                    ? (pos >= 0 ? 'border-accent bg-accent-soft' : 'border-line bg-surface')
-                    : q.type !== 'sequence' && isRight ? 'border-good bg-good-soft'
-                      : pos >= 0 && !checked ? 'border-bad bg-bad-soft' : 'border-line bg-surface';
+                  const state: OptionState = checked === null
+                    ? (pos >= 0 ? 'picked' : 'idle')
+                    : q.type !== 'sequence' && isRight ? 'correct'
+                      : q.type === 'sequence' ? 'picked' : pos >= 0 ? 'wrong' : 'dim';
                   return (
-                    <button key={i} type="button" disabled={checked !== null}
+                    <OptionButton key={i} state={state} disabled={checked !== null} aria-pressed={pos >= 0}
                       onClick={() => {
                         if (q.type === 'sequence') setPicked(pos >= 0 ? picked.filter((x) => x !== i) : [...picked, i]);
                         else setPicked([i]);
-                      }}
-                      className={`flex min-h-12 items-center gap-2 rounded-xl border-[1.5px] px-3 py-2 text-left ${state}`}>
-                      {q.type === 'sequence' && <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-surface-2 text-xs">{pos >= 0 ? pos + 1 : ''}</span>}
-                      <span className="han text-lg"><TokenLine tokens={o} cards={cardMap} pool={data.pool} now={now} onTap={() => undefined} inert /></span>
-                    </button>
+                      }}>
+                      <span className="flex items-center gap-3">
+                        {q.type === 'sequence' && <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-surface-2 text-sm font-semibold tabular-nums">{pos >= 0 ? pos + 1 : ''}</span>}
+                        <span className="han text-xl leading-relaxed"><TokenLine tokens={o} cards={cardMap} pool={data.pool} now={now} onTap={() => undefined} inert /></span>
+                      </span>
+                    </OptionButton>
                   );
                 })}
               </div>
@@ -271,11 +282,11 @@ export function ReaderView({ passageId, onBack }: { passageId: string; onBack: (
                 <Button className="w-full" disabled={picked.length !== (q.type === 'sequence' ? q.options.length : 1)} onClick={() => void check()}>Check</Button>
               ) : (
                 <>
-                  <p className={`text-sm ${checked ? 'text-good' : 'text-bad'}`}>
+                  <p className={`text-base ${checked ? 'text-good' : 'text-bad'}`}>
                     <b>{checked ? 'Right.' : 'Not quite.'}</b> {q.why}
                     {q.type === 'sequence' && !checked && <> Order: {q.answer.map((i) => q.options[i].map((t) => t.t).join('')).join(' → ')}</>}
                   </p>
-                  <p className="text-xs text-ink-3">The highlighted words in the passage are the evidence.</p>
+                  <p className="text-sm text-ink-2">The highlighted words in the passage are the evidence.</p>
                   <Button className="w-full" onClick={() => void nextQ()}>{qi + 1 < passage.questions.length ? 'Next question' : 'Finish'}</Button>
                 </>
               )}
@@ -284,7 +295,7 @@ export function ReaderView({ passageId, onBack }: { passageId: string; onBack: (
           {finished && (
             <Card className="space-y-2 text-center">
               <div className="text-3xl font-semibold tabular-nums">{score} / {passage.questions.length}</div>
-              <p className="text-sm text-ink-3">{usedXray.current ? 'You used X-ray this time — try reading it clean next time.' : 'Read clean — no X-ray needed.'}</p>
+              <p className="text-base text-ink-2">{usedXray.current ? 'You used X-ray this time — try reading it clean next time.' : 'Read clean — no X-ray needed.'}</p>
               <Button className="w-full" onClick={onBack}>Back to reading</Button>
             </Card>
           )}

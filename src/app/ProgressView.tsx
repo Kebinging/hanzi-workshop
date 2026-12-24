@@ -3,11 +3,11 @@ import { db } from '../db/db';
 import { content } from '../content';
 import { computeStats } from './stats';
 import { DAY } from '../srs/fsrs';
-import { Bar, Card, Page, TopBar } from '../ui/kit';
+import { Bar, Card, Page, Pill, TopBar } from '../ui/kit';
 import { errorInfo } from '../ui/grammarKit';
 import { TRIGGER_ITEMS, TRIGGER_SCORE, triggeredCodes, weaknessAt, weaknessSeries } from '../errors/weakness';
 
-export function ProgressView({ onBack }: { onBack: () => void }) {
+export function ProgressView() {
   const data = useLiveQuery(async () => {
     const now = Date.now();
     const [cards, reviews, errors, drills, reading, diag] = await Promise.all([
@@ -33,7 +33,7 @@ export function ProgressView({ onBack }: { onBack: () => void }) {
 
   return (
     <div className="min-h-dvh">
-      <TopBar title="Progress" onBack={onBack} />
+      <TopBar title="Progress" />
       <Page>
         <div className="space-y-4">
           <Card>
@@ -41,30 +41,30 @@ export function ProgressView({ onBack }: { onBack: () => void }) {
             <Row label="Characters recognised" value={stats.charsRecognised} max={stats.charsTarget} />
             <Row label="Grammar points mastered" value={stats.grammarMastered} max={stats.grammarTarget} />
             <Row label="Passages read" value={data.passagesRead} max={content.bundle.passages.length} />
-            <p className="mt-2 text-xs text-ink-3">
+            <p className="mt-4 text-sm text-ink-2">
               Totals run up to HSK {stats.level}, the level you’re on. Counts only what your review history says you'd recall today. Grammar mastery needs building and choosing stable for 21+ days.
               {data.clean > 0 && ` ${data.clean} passage${data.clean === 1 ? '' : 's'} read without X-ray.`}
             </p>
           </Card>
 
           <Card>
-            <h2 className="mb-1 font-semibold">Weakness map</h2>
-            <p className="mb-3 text-xs text-ink-3">Recent mistakes by type, fading over about 10 days. A focus drill starts when a type reaches {TRIGGER_SCORE} across {TRIGGER_ITEMS}+ different sentences.</p>
-            {scores.length === 0 ? <p className="text-sm text-ink-3">Nothing stands out right now.</p> : (
-              <ul className="space-y-3">
+            <h2 className="mb-1 text-lg font-semibold">Weakness map</h2>
+            <p className="mb-4 text-sm text-ink-2">Recent mistakes by type, fading over about 10 days. A focus drill starts when a type reaches {TRIGGER_SCORE} across {TRIGGER_ITEMS}+ different sentences.</p>
+            {scores.length === 0 ? <p className="text-base text-ink-2">Nothing stands out right now.</p> : (
+              <ul className="space-y-5">
                 {scores.map((w) => {
                   const due = w.due;
                   return (
                     <li key={w.code}>
-                      <div className="flex items-center justify-between gap-2 text-sm">
-                        <span className="min-w-0 truncate">{errorInfo(w.code)?.title ?? w.code}</span>
+                      <div className="flex items-center justify-between gap-3 text-base">
+                        <span className="min-w-0">{errorInfo(w.code)?.title ?? w.code}</span>
                         <span className="flex shrink-0 items-center gap-2">
-                          {due && <span className="rounded-full bg-warn-soft px-2 py-0.5 text-[11px] text-warn">drill next session</span>}
                           <Sparkline values={w.series} />
-                          <span className="w-8 text-right tabular-nums text-ink-3">{w.score.toFixed(1)}</span>
+                          <span className="w-8 text-right text-sm font-semibold tabular-nums text-ink-2">{w.score.toFixed(1)}</span>
                         </span>
                       </div>
-                      <Bar value={Math.min(w.score, 5)} max={5} className="mt-1" />
+                      <Bar value={Math.min(w.score, 5)} max={5} className="mt-2" />
+                      {due && <div className="mt-2"><Pill tone="warn">Drill next session</Pill></div>}
                     </li>
                   );
                 })}
@@ -73,18 +73,18 @@ export function ProgressView({ onBack }: { onBack: () => void }) {
           </Card>
 
           <Card>
-            <h2 className="mb-2 font-semibold">True retention (30 days)</h2>
+            <h2 className="mb-3 text-lg font-semibold">True retention (30 days)</h2>
             <div className="grid grid-cols-2 gap-2 text-center">
-              <div><div className="text-2xl font-semibold">{pct(stats.retention30d.lexical)}</div><div className="text-xs text-ink-3">words · target 90%</div></div>
-              <div><div className="text-2xl font-semibold">{pct(stats.retention30d.syntactic)}</div><div className="text-xs text-ink-3">grammar · target 88%</div></div>
+              <div><div className="text-3xl font-bold tabular-nums">{pct(stats.retention30d.lexical)}</div><div className="mt-1 text-sm text-ink-2">words · target 90%</div></div>
+              <div><div className="text-3xl font-bold tabular-nums">{pct(stats.retention30d.syntactic)}</div><div className="mt-1 text-sm text-ink-2">grammar · target 88%</div></div>
             </div>
-            <p className="mt-2 text-xs text-ink-3">{data.reviews30} answers in the last 30 days. Shown once there are 10+ mature reviews.</p>
+            <p className="mt-4 text-sm text-ink-3">{data.reviews30} answers in the last 30 days. Shown once there are 10+ mature reviews.</p>
           </Card>
 
           {diag && (
             <Card>
-              <h2 className="font-semibold">Calibration</h2>
-              <p className="text-sm text-ink-2">{new Date(diag.ts).toLocaleDateString()}: {diag.knownWords} known, {diag.bridgeWords} foundation gaps.</p>
+              <h2 className="mb-1 text-lg font-semibold">Calibration</h2>
+              <p className="text-base text-ink-2">{new Date(diag.ts).toLocaleDateString()}: {diag.knownWords} known, {diag.bridgeWords} foundation gaps.</p>
             </Card>
           )}
         </div>
@@ -95,9 +95,9 @@ export function ProgressView({ onBack }: { onBack: () => void }) {
 
 function Row({ label, value, max }: { label: string; value: number; max: number }) {
   return (
-    <div className="mb-3">
-      <div className="flex justify-between text-sm"><span>{label}</span><span className="tabular-nums text-ink-3">{value} / {max}</span></div>
-      <Bar value={value} max={max} className="mt-1" />
+    <div className="mb-4">
+      <div className="flex items-baseline justify-between gap-3 text-base"><span>{label}</span><span className="shrink-0 tabular-nums text-ink-2"><b className="font-semibold text-ink">{value}</b> / {max}</span></div>
+      <Bar value={value} max={max} className="mt-1.5" />
     </div>
   );
 }
@@ -110,7 +110,7 @@ function Sparkline({ values }: { values: number[] }) {
   const pts = values.map((v, i) => `${(i / Math.max(1, values.length - 1)) * w},${h - (v / max) * (h - 2) - 1}`).join(' ');
   return (
     <svg width={w} height={h} viewBox={`0 0 ${w} ${h}`} aria-label="30-day trend" className="text-ink-3">
-      <polyline points={pts} fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" strokeLinecap="round" />
+      <polyline points={pts} fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
     </svg>
   );
 }
