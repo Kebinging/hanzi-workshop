@@ -6,6 +6,7 @@ import type {
 import { gradeOrder, type Tile } from '../exercises/grade';
 import type { GrammarAttempt } from '../srs/controller';
 import { Button, Card, OptionButton, Pill, type OptionState } from '../ui/kit';
+import { play } from '../ui/effects';
 import { SentenceView, type TokenTap } from '../ui/Hanzi';
 import { SLOT_LABEL, SlotSentence, TileChip, errorInfo } from '../ui/grammarKit';
 import type { FSRSCardState } from '../state/types';
@@ -93,6 +94,7 @@ function SlotBuilder({ ex, onDone, onRule, resolved, cards, pool, now, onTap }: 
 
   const place = (t: Tile) => {
     if (locked || full) return;
+    play('tap');
     const i = slots.indexOf(null);
     setSlots(slots.map((x, k) => (k === i ? t : x)));
     setMarked([]);
@@ -112,6 +114,7 @@ function SlotBuilder({ ex, onDone, onRule, resolved, cards, pool, now, onTap }: 
       setResult('correct');
       onDone({ correct: true, wrongTries: tries, codes: allCodes, learnerAnswer: answer, expected });
     } else if (tries === 0) {
+      play('wrong');
       setTries(1);
       setCodes(g.codes);
       setMarked(g.marked);

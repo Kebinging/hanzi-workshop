@@ -9,6 +9,7 @@ import { DiagnosticView } from './DiagnosticView';
 import { ProgressView } from './ProgressView';
 import { SettingsView } from './SettingsView';
 import { GrammarView } from './GrammarView';
+import { setEffectPrefs, stopSpeaking } from '../ui/effects';
 import { TabBar, type Tab } from '../ui/kit';
 import { ReaderView, ReadingListView } from './ReadingView';
 
@@ -34,6 +35,7 @@ export function App() {
 
   useEffect(() => {
     if (!settings) return;
+    setEffectPrefs(settings);
     const el = document.documentElement;
     if (settings.theme === 'system') el.removeAttribute('data-theme');
     else el.setAttribute('data-theme', settings.theme);
@@ -45,6 +47,8 @@ export function App() {
     dark.addEventListener('change', paintBar);
     return () => dark.removeEventListener('change', paintBar);
   }, [settings]);
+
+  useEffect(() => stopSpeaking, [route]);
 
   const go = (r: Route) => { location.hash = r === 'home' ? '' : `/${r}`; setRoute(r); window.scrollTo(0, 0); };
   const home = () => go('home');

@@ -2,7 +2,7 @@ import type { CharItem, VocabItem } from '../content/types';
 import type { FSRSCardState } from '../state/types';
 import { content } from '../content';
 import { PinyinText } from './Hanzi';
-import { Pill, Sheet } from './kit';
+import { Pill, Sheet, SpeakButton } from './kit';
 import { retrievability } from '../srs/fsrs';
 
 const POS_LABEL: Record<string, string> = {
@@ -64,6 +64,7 @@ export function WordDetail({ word, card, now }: { word: VocabItem; card?: FSRSCa
           <PinyinText pinyin={word.pinyin} className="text-2xl font-medium" />
         </div>
         <div className="flex shrink-0 flex-col items-end gap-2">
+          <SpeakButton text={word.hanzi} />
           <Pill>{word.unit ? content.unitLabel(word.unit).replace(/^Unit/, `HSK ${word.hsk} · Unit`) : `HSK ${word.hsk}`}</Pill>
           {card && card.state === 2 && <MasteryRing value={r} />}
         </div>

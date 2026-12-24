@@ -14,7 +14,9 @@
 - Offline-only operation, local persistence, JSON backup/restore.
 
 ### 0.2 Explicitly out of scope
-Speaking, listening, audio/TTS, handwriting/stroke drills, accounts, sync, cloud, social features, streaks-as-currency, coins, hearts, leaderboards, notifications that guilt-trip. The only "progress" shown is measured mastery (see §1.6).
+Speaking, listening exercises, handwriting/stroke drills, accounts, sync, cloud, social features, streaks-as-currency, coins, hearts, leaderboards, notifications that guilt-trip. The only "progress" shown is measured mastery (see §1.6).
+
+*Sound effects and spoken answers were out of scope until 2026-12-25; see the decisions log. Speech uses only voices installed on the device, and nothing is spoken before an answer.*
 
 ### 0.3 Syllabus scope (decided 2026-11-15)
 - **Scope now runs HSK 1 → HSK 5.** The learner starts at HSK 3; HSK 1–2 is handled only by the diagnostic + bridge queue (§1.2). HSK 3 is the first full course (§2); HSK 4 and HSK 5 follow as further courses with the same machinery.
@@ -1143,6 +1145,7 @@ Unit map in §2.5: units 25–36, 720 new words, 72 patterns (G5-01 … G5-72), 
 | 2026-11-15 | Android only. System CJK font. |
 | 2026-11-15 | Public GitHub repo + GitHub Pages for install. |
 | 2026-11-15 | English explanations. Default budgets (12 words + 1 grammar point/day) kept. |
+| 2026-12-25 | Sound effects, vibration and spoken answers added (device voice only, plays after answering, both can be turned off). No points or streaks. |
 | 2026-11-15 | M1 approved. |
 | 2026-11-15 | M1 shipped; M2 approved. |
 | 2026-11-15 | M2: Slot Builder is tap-only (no drag); one retry after a hinted wrong check. |

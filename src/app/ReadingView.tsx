@@ -8,6 +8,7 @@ import { gradeQuestion, passageStatus, queueBlockingWords, readingPool, xrayLayo
 import { displayLevelFor } from '../ui/displayLevel';
 import { WordRuby } from '../ui/Hanzi';
 import { PeekSheet } from '../ui/PeekSheet';
+import { play } from '../ui/effects';
 import { Button, Card, OptionButton, Page, Pill, SectionTitle, TopBar, type OptionState } from '../ui/kit';
 import { logFreePeek } from '../srs/controller';
 import { rng, shuffle } from '../lib/rng';
@@ -174,6 +175,7 @@ export function ReaderView({ passageId, onBack }: { passageId: string; onBack: (
     if (!q) return;
     const ok = gradeQuestion(q, picked);
     setChecked(ok);
+    play(ok ? 'correct' : 'wrong');
     setResults([...results, ok]);
     if (!ok) {
       await db.errors.add({
@@ -188,6 +190,7 @@ export function ReaderView({ passageId, onBack }: { passageId: string; onBack: (
     if (qi + 1 < passage.questions.length) { setQi(qi + 1); return; }
     await db.reading.add({ passageId: passage.id, ts: Date.now(), correct: results.filter(Boolean).length, total: results.length, usedXray: usedXray.current });
     setQi(passage.questions.length);
+    play('finish');
   };
 
   const finished = qi >= passage.questions.length;

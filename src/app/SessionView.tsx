@@ -11,6 +11,8 @@ import { RuleCard, RuleSheet, errorInfo } from '../ui/grammarKit';
 import { PeekSheet, WordDetail, CharBreakdown } from '../ui/PeekSheet';
 import { PinyinText, SentenceView, type TokenTap } from '../ui/Hanzi';
 import { Bar, Button, Card, OptionButton, Page, Pill, TopBar, type OptionState } from '../ui/kit';
+import { autoSay, play, stopSpeaking } from '../ui/effects';
+import { Confetti, CountUp } from '../ui/Celebrate';
 import { createStopwatch } from '../lib/stopwatch';
 
 interface Props { mode: 'normal' | 'flight'; onExit: () => void }
@@ -80,6 +82,7 @@ export function SessionView({ mode, onExit }: Props) {
   };
 
   const next = () => {
+    stopSpeaking();
     if (isPresentation) presented(s);
     else advance(s);
     force((n) => n + 1);
@@ -93,6 +96,8 @@ export function SessionView({ mode, onExit }: Props) {
     try {
       const res = await submit(watch.elapsed());
       setOutcome({ ...res, choice });
+      if (choice !== 'dk') play(res.correct ? 'correct' : 'wrong');
+      autoSay(spokenAnswer(ex));
     } catch (e) { setError(e ?? new Error('Unknown error')); }
   };
 
@@ -168,6 +173,19 @@ export function SessionView({ mode, onExit }: Props) {
       )}
     </div>
   );
+}
+
+/** The Chinese to hear once an answer is in: never before, or it would give the reading away. */
+function spokenAnswer(ex: Exercise | null): string {
+  switch (ex?.kind) {
+    case 'recognition':
+    case 'lookalike': return ex.word.hanzi;
+    case 'slot':
+    case 'transform': return ex.sentence.tokens.map((t) => t.t).join('');
+    case 'cloze': return ex.item.sentence.tokens.map((t) => t.t).join('');
+    case 'judgement': return ex.options[ex.answer];
+    default: return '';
+  }
 }
 
 function DrillBanner({ code, index, total }: { code: string; index: number; total: number }) {
@@ -311,6 +329,7 @@ function Lookalike({ ex, outcome, onAnswer }: {
 
 function Summary({ s, onExit }: { s: LiveSession; onExit: () => void }) {
   const { reviewed, correct, introduced, again } = s.stats;
+  useEffect(() => { if (reviewed > 0) play('finish'); }, [reviewed]);
   const uniq = (xs: string[]) => [...new Set(xs)].map((x) => content.vocabById.get(x)?.hanzi ?? x);
   return (
     <div className="flex min-h-dvh flex-col">
@@ -324,10 +343,11 @@ function Summary({ s, onExit }: { s: LiveSession; onExit: () => void }) {
           </Card>
         ) : (
           <div className="space-y-4">
+            <Confetti />
             <div className="grid grid-cols-3 gap-2 text-center">
-              <Card className="!px-2"><div className="text-3xl font-semibold tabular-nums">{reviewed}</div><div className="text-sm text-ink-2">answers</div></Card>
-              <Card className="!px-2"><div className="text-3xl font-semibold tabular-nums">{reviewed ? Math.round((correct / reviewed) * 100) : 0}%</div><div className="text-sm text-ink-2">recalled</div></Card>
-              <Card className="!px-2"><div className="text-3xl font-semibold tabular-nums">{introduced}</div><div className="text-sm text-ink-2">new items</div></Card>
+              <Card className="!px-2"><div className="text-3xl font-semibold tabular-nums"><CountUp value={reviewed} /></div><div className="text-sm text-ink-2">answers</div></Card>
+              <Card className="!px-2"><div className="text-3xl font-semibold tabular-nums"><CountUp value={Math.round((correct / reviewed) * 100)} suffix="%" /></div><div className="text-sm text-ink-2">recalled</div></Card>
+              <Card className="!px-2"><div className="text-3xl font-semibold tabular-nums"><CountUp value={introduced} /></div><div className="text-sm text-ink-2">new items</div></Card>
             </div>
             {s.plan.withheldReason && <div className="rounded-3xl bg-warn-soft p-5 text-warn">{s.plan.withheldReason}</div>}
             {s.strengthened.length > 0 && (

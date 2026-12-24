@@ -1,3 +1,4 @@
+import { say, useCanSpeak } from './effects';
 import { useCallback, useEffect, useRef, type ButtonHTMLAttributes, type PointerEvent, type ReactNode } from 'react';
 
 type Variant = 'primary' | 'secondary' | 'ghost' | 'danger';
@@ -49,12 +50,12 @@ export function OptionButton({ state = 'idle', tile = false, className = '', chi
   const mark = state === 'correct' ? 'M5 12.5l4.5 4.5L19 7.5' : state === 'wrong' ? 'M7 7l10 10M17 7L7 17' : null;
   return (
     <button type="button" {...rest}
-      className={`press relative flex min-h-14 items-center gap-3 rounded-2xl border-[1.5px] px-4 py-3 text-base text-ink ${tile ? 'justify-center text-center' : 'text-left'} ${OPTION[state]} ${className}`}>
+      className={`press relative flex min-h-14 items-center gap-3 rounded-2xl border-[1.5px] px-4 py-3 text-base text-ink ${tile ? 'justify-center text-center' : 'text-left'} ${OPTION[state]} ${state === 'correct' ? 'pop' : state === 'wrong' ? 'shake' : ''} ${className}`}>
       <span className={tile ? '' : 'min-w-0 flex-1'}>{children}</span>
       {mark && (
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"
           className={`shrink-0 ${state === 'correct' ? 'text-good' : 'text-bad'} ${tile ? 'absolute right-2 top-2' : ''}`}
-          role="img" aria-label={state === 'correct' ? 'Correct answer' : 'Your answer, wrong'}><path d={mark} /></svg>
+          role="img" aria-label={state === 'correct' ? 'Correct answer' : 'Your answer, wrong'}><path className="draw" pathLength={1} d={mark} /></svg>
       )}
     </button>
   );
@@ -86,6 +87,28 @@ export function TopBar({ title, onBack, right }: { title: string; onBack?: () =>
 
 export function Page({ children }: { children: ReactNode }) {
   return <main className="mx-auto w-full max-w-xl px-4 pb-[calc(7rem+env(safe-area-inset-bottom))] pt-4">{children}</main>;
+}
+
+/** Says Chinese text aloud. Hidden when the device has no offline Mandarin voice. */
+export function SpeakButton({ text, className = '' }: { text: string; className?: string }) {
+  if (!useCanSpeak()) return null;
+  return (
+    <button type="button" onClick={(e) => { e.stopPropagation(); say(text); }} aria-label={`Hear ${text}`}
+      className={`press inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-accent-soft text-accent ${className}`}>
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15.500 9a4 4 0 010 6M18 6.500a8 8 0 010 11" /></svg>
+    </button>
+  );
+}
+
+export function Switch({ label, note, on, onChange }: { label: string; note?: string; on: boolean; onChange: (v: boolean) => void }) {
+  return (
+    <button type="button" role="switch" aria-checked={on} onClick={() => onChange(!on)} className="flex min-h-12 w-full items-center justify-between gap-4 text-left">
+      <span className="min-w-0"><span className="block">{label}</span>{note && <span className="mt-0.5 block text-sm text-ink-2">{note}</span>}</span>
+      <span className={`flex h-8 w-13 shrink-0 items-center rounded-full p-1 transition-colors ${on ? 'bg-good' : 'bg-control'}`}>
+        <span className={`h-6 w-6 rounded-full bg-white shadow transition-transform motion-reduce:transition-none ${on ? 'translate-x-5' : ''}`} />
+      </span>
+    </button>
+  );
 }
 
 export type Tab = 'home' | 'reading' | 'grammar' | 'progress';

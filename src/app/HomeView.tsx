@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db, getSettings } from '../db/db';
 import { content } from '../content';
@@ -81,7 +82,7 @@ function Ring({ label, value, max, color }: { label: string; value: number; max:
       <div className="relative h-20 w-20">
         <svg viewBox="0 0 80 80" className="h-full w-full" aria-hidden>
           <circle cx="40" cy="40" r="34" fill="none" stroke="var(--surface-2)" strokeWidth="8" />
-          {part > 0 && <circle cx="40" cy="40" r="34" fill="none" stroke={color} strokeWidth="8" strokeLinecap="round" strokeDasharray={`${c * part} ${c}`} transform="rotate(-90 40 40)" />}
+          {part > 0 && <circle cx="40" cy="40" r="34" fill="none" stroke={color} strokeWidth="8" strokeLinecap="round" strokeDasharray={`${c * part} ${c}`} className="ring-in" style={{ '--c': c * part } as CSSProperties} transform="rotate(-90 40 40)" />}
         </svg>
         <span className="absolute inset-0 flex items-center justify-center text-lg font-bold tabular-nums">{value}</span>
       </div>

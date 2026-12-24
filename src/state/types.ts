@@ -95,6 +95,8 @@ export interface Settings {
   backupReminderDays: number;
   contentVersion: string;
   theme: 'system' | 'light' | 'dark';
+  effects: boolean;      // sounds and vibration
+  speech: boolean;       // say answers aloud with the device's own voice
 }
 
 export interface SessionRecord {
@@ -145,4 +147,6 @@ export const DEFAULT_SETTINGS: Settings = {
   backupReminderDays: 7,
   contentVersion: '',
   theme: 'system',
+  effects: true,
+  speech: true,
 };

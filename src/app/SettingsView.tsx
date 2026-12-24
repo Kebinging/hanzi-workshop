@@ -5,12 +5,14 @@ import {
   createBackup, deliverBackup, listSnapshots, mergeBackup, restoreBackup, restoreSnapshot, validateBackup,
   type BackupFile, type BackupSummary,
 } from '../db/backup';
+import { play, useCanSpeak } from '../ui/effects';
 import { content } from '../content';
-import { Button, Card, Page, SectionTitle, TopBar } from '../ui/kit';
+import { Button, Card, Page, SectionTitle, SpeakButton, Switch, TopBar } from '../ui/kit';
 import type { Settings } from '../state/types';
 
 export function SettingsView({ onBack, onRecalibrate }: { onBack: () => void; onRecalibrate: () => void }) {
   const settings = useLiveQuery(() => getSettings(), []);
+  const canSpeak = useCanSpeak();
   const snapshots = useLiveQuery(() => listSnapshots(), []);
   const [persisted, setPersisted] = useState<boolean | null>(null);
   const [msg, setMsg] = useState<string | null>(null);
@@ -89,6 +91,21 @@ export function SettingsView({ onBack, onRecalibrate }: { onBack: () => void; on
               </div>
             </div>
             <p className="han mt-4 text-ink" style={{ fontSize: settings.hanziSizePx }}>我刚才在图书馆看书。</p>
+            </Card>
+          </section>
+
+          <section>
+            <SectionTitle>Sound</SectionTitle>
+            <Card>
+              <Switch label="Sounds and vibration" on={settings.effects} onChange={(v) => { set({ effects: v }); if (v) setTimeout(() => play('correct'), 150); }} />
+              <div className="mt-3 border-t border-line pt-3">
+                {canSpeak ? (
+                  <>
+                    <Switch label="Say answers aloud" note="In Chinese, after you answer." on={settings.speech} onChange={(v) => set({ speech: v })} />
+                    <div className="mt-3 flex items-center gap-3"><SpeakButton text="你好，我们开始学习吧。" /><span className="text-sm text-ink-2">Hear the voice</span></div>
+                  </>
+                ) : <p className="text-sm text-ink-2">To hear Chinese, install a Chinese voice in your phone’s text-to-speech settings, then reopen the app.</p>}
+              </div>
             </Card>
           </section>
 
