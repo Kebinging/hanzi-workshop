@@ -22,7 +22,7 @@ export const passagesU07to12: PassageSrc[] = [
     paragraphs: [
       '{time 今天 早上 } 我 起 {comp 得 太 晚 } 了 ， 七 点 半 才 起床 。 {mod 八 点 的 } 地铁 ， 我 肯定 赶 {comp 不 上 } 了 。',
       '{mod 车站 的 } 人 太 多 了 ， 第一 辆 地铁 我 上 {comp 不 去 } 。 我 等 了 {comp 十 分钟 } ， 才 坐 上 车 。',
-      '到 了 公司 ， 我 发现 {mod 我 的 } 钱包 找 {comp 不 到 } 了 ！ 我 想 了 {comp 半天 } ， 也 想 {comp 不 出来 } 放 在 哪儿 了 。',
+      '到 了 公司 ， 我 发现 {mod 我 的 } 钱包 找 {comp 不 到 } 了 ！ 我 想 了 {comp 半天 } ， 也 想 {comp 不 起来 } 放 在 哪儿 了 。',
       '{time 下午 } 同事 给 我 打 电话 ： {mod 我 的 } 钱包 {place 在 他 的 车 上 } 。 我 说 ： “ 太 好 了 ！ 我 今天 晚上 可以 好好@hao=hǎo_hǎo 睡觉 了 。 ”',
     ],
     questions: [
@@ -32,8 +32,8 @@ export const passagesU07to12: PassageSrc[] = [
         why: '车站的人太多了，第一辆地铁我上不去.', evidence: ['车站的人太多了'] },
       { type: 'referent', stem: '“ 我 的 钱包 在 他 的 车 上 ” 的 “ 他 ” 是 谁 ？', options: ['同事', '妈妈', '“ 我 ”'], answer: 0,
         why: 'The colleague phoned to say so.', evidence: ['下午同事给我打电话'] },
-      { type: 'function', stem: '“ 想 不 出来 ” 是 什么 意思 ？', options: ['想 了 ， 可是 忘 了', '不 想 去', '不 想 起床'], answer: 0,
-        why: '想不出来 = can’t work it out.', evidence: ['也想不出来放在哪儿了'] },
+      { type: 'function', stem: '“ 想 不 起来 ” 是 什么 意思 ？', options: ['想 了 ， 可是 忘 了', '不 想 去', '不 想 起床'], answer: 0,
+        why: '想不起来 = can’t remember (you knew it, but can’t recall it).', evidence: ['也想不起来放在哪儿了'] },
     ],
   },
   {
@@ -297,7 +297,7 @@ export const passagesU07to12: PassageSrc[] = [
         why: '老虎总是说自己跑得最快.', evidence: ['老虎总是说自己跑得最快'] },
       { type: 'sequence', stem: '这 几 件 事情 ， 哪 个 最 早 ， 哪 个 最 晚 ？', options: ['老虎 睡觉', '比赛 开始', '兔子 跑 到'], answer: [1, 0, 2],
         why: 'The race starts, the tiger stops to sleep, the rabbit arrives first.', evidence: ['比赛开始了', '躺在树下', '终于第一个跑到了'] },
-      { type: 'inference', stem: '老虎 为什么 输 了 ？', options: ['他 在 树 下 睡觉 了', '他 跑 得 太 慢', '他 没 参加 比赛'], answer: 0,
+      { type: 'inference', stem: '老虎 为什么 输 了 ？', options: ['他 在 树 下 睡 ~着=zháo=asleep 了', '他 跑 得 太 慢', '他 没 参加 比赛'], answer: 0,
         why: 'He stopped and fell asleep under a tree.', evidence: ['躺在树下'] },
       { type: 'function', stem: '“ 终于 ” 说 的 是 什么 ？', options: ['跑 了 很 久 ， 最后 到 了', '突然 到 了', '马上 到 了'], answer: 0,
         why: '终于 = at last, after effort.', evidence: ['终于第一个跑到了'] },

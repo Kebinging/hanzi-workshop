@@ -178,7 +178,7 @@ Compare:
       ['*尽管*/CONJ1 有/V 很/O 多 矛盾 ， 他们/S *还是*/ADV 结婚/V 了/SF 。', 'Despite all their conflicts, they got married.'],
       ['*尽管*/CONJ1 她/S 拒绝/V 了/ASP 我/O ， *可是*/CONJ2 我/S 不/ADV 失望/V 。', "Although she turned me down, I'm not disappointed."],
       ['*尽管*/CONJ1 他/S 很/ADV 马虎/V ， *可是*/CONJ2 大家/S 都/ADV 喜欢/V 他/O 。', "Although he's careless, everyone likes him."],
-      ['*尽管*/CONJ1 是/V 陌生/O 人 ， 她/S *还是*/ADV 帮/V 了/ASP 我/O 。', 'Although I was a stranger, she still helped me.'],
+      ['*尽管*/CONJ1 是/V 陌生/O 人 ， 她/S *还是*/ADV 帮/V 了/ASP 我/O 。', 'Although she was a stranger, she still helped me.'],
       ['*尽管*/CONJ1 他/S 很/ADV 幽默/V ， *但是*/CONJ2 有时候/T 也/ADV 很/ADV 骄傲/V 。', "Although he's funny, he can be arrogant at times."],
       ['*尽管*/CONJ1 我/S 很/ADV 羡慕/V 他/O ， *可是*/CONJ2 我/S 不/ADV 想/MOD 跟/PP 他 一样/V 。', "Although I envy him, I don't want to be like him."],
       ['*尽管*/CONJ1 外面/S 很/ADV 冷/V ， 孩子/S *还是*/ADV 想/MOD 出去/V 玩/V 。', 'Although it is cold out, the child still wants to go and play.'],

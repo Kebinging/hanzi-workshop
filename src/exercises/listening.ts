@@ -131,7 +131,7 @@ const step = (n: number) => [37, 41, 43].find((p) => n % p !== 0) ?? 1;
 // ---------------- Single words ----------------
 
 /** Characters with several common readings: alone, the phone's voice may pick the other one. */
-const POLYPHONES = new Set('得地长还了着行重乐觉教便差种倒数空干为只中当发分间相兴应弹背转假好少都大会和看几难切处调传量朝将薄血角结省卷藏曲散涨冲吐似称模落露壳挑扎圈系降尽更正要过没的喂哪那啊吧呢担强划待炸折钉铺磨晕宁咽');
+export const POLYPHONES = new Set('得地长还了着行重乐觉教便差种倒数空干为只中当发分间相兴应弹背转假好少都大会和看几难切处调传量朝将薄血角结省卷藏曲散涨冲吐似称模落露壳挑扎圈系降尽更正要过没的喂哪那啊吧呢担强划待炸折钉铺磨晕宁咽');
 const POLYPHONE_WORDS = new Set(['大意', '地道', '人家', '精神', '本事']);
 const VAGUE_POS = new Set(['part', 'mw', 'prep', 'aux', 'intj', 'conj']);
 

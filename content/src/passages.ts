@@ -171,8 +171,8 @@ export const passages: PassageSrc[] = [
     questions: [
       { type: 'gist', stem: '“ 我 ” 写 的 是 什么 ？', options: ['“ 我 ” 怎么 学 汉语', '“ 我 ” 怎么 爬山', '“ 我 ” 的 中国 朋友'], answer: 0,
         why: 'Every paragraph is about learning Chinese; climbing is only a comparison.', evidence: ['我学汉语已经两年了'] },
-      { type: 'sequence', stem: '老师 的 办法 ， 哪 个 最 早 ， 哪 个 最 晚 ？', options: ['复习 以前 的 生词', '学习 新 的 生词', '每 个 生词 读 三 遍'], answer: [0, 1, 2],
-        why: '先复习…然后再学习新的…每个生词都要读三遍.', evidence: ['先复习以前学的生词', '然后再学习新的'] },
+      { type: 'sequence', stem: '老师 的 办法 ， 哪 个 最 早 ， 哪 个 最 晚 ？', options: ['复习 以前 的 生词', '学习 新 的 生词'], answer: [0, 1],
+        why: '先复习以前学的生词，然后再学习新的.', evidence: ['先复习以前学的生词', '然后再学习新的'] },
       { type: 'inference', stem: '谁 的 成绩 更 好 ？', options: ['“ 我 ”', DAVID, '一样'], answer: 0,
         why: '我的成绩比大卫高十分.', evidence: ['我的成绩比我的同学大卫高十分'] },
       { type: 'function', stem: '为什么 说 “ 学 汉语 跟 爬山 一样 ” ？', options: ['刚 开始 很 累 ， 后来 越来越 有意思', '都 要 早上 起床', '都 要 去 中国'], answer: 0,
@@ -186,7 +186,7 @@ export const passages: PassageSrc[] = [
     id: 'U04-A', unit: 4, title: '学校的表演', titleEn: 'The school show', genre: 'diary',
     patternIds: ['G3-25', 'G3-26', 'G3-27', 'G3-28', 'G3-30', 'G3-31'],
     paragraphs: [
-      `{time 昨天 晚上 } 我们 学校 有 一 个 表演 。 {mod 我 的 好 } 朋友 ${LILI} 唱 了 一 个 中文 歌 ， 她 唱 {comp 得 好听 极 了 } 。`,
+      `{time 昨天 晚上 } 我们 学校 有 一 个 表演 。 {mod 我 的 好 } 朋友 ${LILI} 唱 了 中文 歌 ， 她 唱 {comp 得 好听 极 了 } 。`,
       `${DAVID} 跳舞 跳 {comp 得 不 太 好 } ， 可是 他 跳 {comp 得 很 认真 } ， 大家 都 笑 了 。`,
       '我 呢 ？ {sub 我 表演 的 时候 } 紧张 {comp 得 不得了 } ， 说 汉语 说 {comp 得 很 快 } 。 老师 说 ： “ 你 慢慢@man=màn_màn 地 说 ！ ”',
       '{sub 表演 结束 以后 } ， 大家 都 高高兴兴@gaoxing=gāo_gāo_xìng_xìng 地 回 家 了 。 多么 愉快 的 晚上 啊 ！',
@@ -239,7 +239,7 @@ export const passages: PassageSrc[] = [
       '我 找 了 {comp 半天 } ， 书包 里 、 桌子 上 ， 都 没 找 {comp 到 } 。',
       '我 打 电话 给 妈妈 。 妈妈 说 ： “ 你 {time 昨天 晚上 } 是 不 是 放 {comp 在 门口 } 了 ？ ”',
       '我 走 {comp 到 门口 } 一 看 ， 钥匙 就 {place 在 那儿 } ！',
-      '我 记 {comp 住 } 了 ： 以后 钥匙 一定 要 放 {comp 在 书包 里 } 。 {sub 因为 找 钥匙 } ， 我 晚 出 门 {comp %二十 分钟 } ， 可是 我 那 天 上班 又 迟到 了 。',
+      '我 记 {comp 住 } 了 ： 以后 钥匙 一定 要 放 {comp 在 书包 里 } 。 {sub 因为 找 钥匙 } ， 我 晚 出 门 {comp %二十 分钟 } ， 所以 我 今天 上班 又 迟到 了 。',
     ],
     questions: [
       { type: 'truth', stem: '钥匙 在 哪儿 ？', options: ['在 门口', '在 书包 里', '在 桌子 上'], answer: 0,

@@ -16,6 +16,7 @@ export function SettingsView({ onBack, onRecalibrate }: { onBack: () => void; on
   const snapshots = useLiveQuery(() => listSnapshots(), []);
   const [persisted, setPersisted] = useState<boolean | null>(null);
   const [msg, setMsg] = useState<string | null>(null);
+  const [undoing, setUndoing] = useState<number | null>(null);
   const [pending, setPending] = useState<{ file: BackupFile; summary: BackupSummary } | null>(null);
   const fileInput = useRef<HTMLInputElement>(null);
 
@@ -46,8 +47,10 @@ export function SettingsView({ onBack, onRecalibrate }: { onBack: () => void; on
 
   const doImport = async (mode: 'merge' | 'replace') => {
     if (!pending) return;
-    if (mode === 'merge') await mergeBackup(pending.file);
-    else await restoreBackup(pending.file);
+    try {
+      if (mode === 'merge') await mergeBackup(pending.file);
+      else await restoreBackup(pending.file);
+    } catch { setMsg('The import didn’t work, so nothing was changed. Your phone may be low on storage.'); return; }
     setPending(null);
     setMsg(mode === 'merge'
       ? 'Backup merged — for each item the most recent progress was kept. You can undo this below.'
@@ -55,8 +58,12 @@ export function SettingsView({ onBack, onRecalibrate }: { onBack: () => void; on
   };
 
   const undo = async (id: number) => {
-    await restoreSnapshot(id);
-    setMsg('Restored the data from before that import.');
+    if (undoing !== id) { setUndoing(id); return; } // ask first: it replaces everything
+    setUndoing(null);
+    try {
+      await restoreSnapshot(id);
+      setMsg('Restored the data from before that import.');
+    } catch { setMsg('That didn’t work, so nothing was changed.'); }
   };
 
   return (
@@ -137,7 +144,7 @@ export function SettingsView({ onBack, onRecalibrate }: { onBack: () => void; on
                   {snapshots.map((s) => (
                     <li key={s.id} className="flex items-center justify-between gap-2 text-sm">
                       <span className="text-ink-2">Before import on {new Date(s.ts).toLocaleString()} · {s.cards} cards</span>
-                      <Button variant="secondary" className="shrink-0 !min-h-12 !px-4 !py-2 !text-sm" onClick={() => void undo(s.id)}>Restore</Button>
+                      <Button variant="secondary" className="shrink-0 !min-h-12 !px-4 !py-2 !text-sm" onClick={() => void undo(s.id)}>{undoing === s.id ? 'Tap to confirm' : 'Restore'}</Button>
                     </li>
                   ))}
                 </ul>

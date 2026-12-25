@@ -55,7 +55,7 @@ export function SentenceView({ sentence, cards, pool, now, testedWordId, highlig
         const word = t.ref ? content.vocabById.get(t.ref) : undefined;
         const card = word ? cards.get(`word.recog:${word.id}`) : undefined;
         const level = displayLevelFor(t, word, card, pool, now, testedWordId);
-        const pinyin = word?.pinyin ?? t.pinyin;
+        const pinyin = t.pinyin ?? word?.pinyin;
         const highlight = highlightWordId && word?.id === highlightWordId;
         const marked = !!markWordId && word?.id === markWordId;
         if (t.kind === 'punct') return <span key={i}>{t.t}</span>;

@@ -185,7 +185,12 @@ export function Sheet({ onClose, label, children }: { onClose: () => void; label
     panel.current?.focus({ preventScroll: true });
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') close(); };
     window.addEventListener('keydown', onKey);
+    // The phone's back button closes the sheet, not the page behind it (Chrome 126+).
+    const Watcher = (window as { CloseWatcher?: new () => { onclose: (() => void) | null; destroy(): void } }).CloseWatcher;
+    const watcher = Watcher && new Watcher();
+    if (watcher) watcher.onclose = () => close();
     return () => {
+      watcher?.destroy();
       cancelAnimationFrame(frame.current);
       window.removeEventListener('keydown', onKey);
       before?.focus?.({ preventScroll: true });

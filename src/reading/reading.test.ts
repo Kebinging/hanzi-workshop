@@ -72,8 +72,8 @@ describe('short reads', () => {
 
   it('are kept apart from the 84 passages', () => {
     expect(passages).toHaveLength(84);
-    expect(shortReads).toHaveLength(30);
-    expect(new Set([...passages, ...shortReads].map((p) => p.id)).size).toBe(114);
+    expect(shortReads).toHaveLength(50);
+    expect(new Set([...passages, ...shortReads].map((p) => p.id)).size).toBe(134);
   });
 
   it('every piece is ready once its unit is learned', () => {
@@ -117,6 +117,7 @@ describe('short reads', () => {
 describe('backup schema v2', () => {
   it('imports a v1 backup that has no reading/drill tables', async () => {
     const d = new WorkshopDB('test-v1-import');
+    await d.cards.put(newCard('word.recog', 'w_ai', 'curriculum', NOW));
     await d.reading.add({ passageId: 'U01-A', ts: NOW, correct: 3, total: 4, usedXray: false });
     const file = await createBackup('v', d, NOW);
     const { reading: _r, drills: _d, ...v1Tables } = file.tables;

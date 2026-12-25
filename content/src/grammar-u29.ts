@@ -24,7 +24,7 @@ export const patternsU29: PatternSource[] = [
     errorCodes: ['ORDER.PLACE_AFTER_VERB', 'LEX.COLLOCATION'],
     examples: [
       ['这/S 个 学校 *以*/PP 学生 *为*/V 中心/O 。', 'This school puts students at the centre.'],
-      ['他/S *以*/PP 这 位 科学家 *为*/V 目标/O 。', 'He takes this scientist as his goal.'],
+      ['他/S *以*/PP 当 科学家 *为*/V 目标/O 。', 'His goal is to become a scientist.'],
       ['我们/S *以*/PP 这 个 实验 *为*/V 例子/O 。', "Let's take this experiment as an example."],
     ],
     instances: [
@@ -41,7 +41,7 @@ export const patternsU29: PatternSource[] = [
       ['这/S 篇 文章 *以*/PP 太空 *为*/V 题目/O 。', 'This article is about outer space.'],
       ['他们/S *以*/PP 化学 *为*/V 基础/O 研究/V 新/O 材料 。', 'They research new materials using chemistry as a basis.'],
       ['这/S 个 学校 *以*/PP 科学 *为*/V 特色/O 。', 'Science is the distinctive feature of this school.'],
-      ['我/S *以*/PP 他 *为*/V 目标/O ， 努力/ADV 学习/V 。', 'I take him as my model and study hard.'],
+      ['我/S *以*/PP 当 老师 *为*/V 目标/O ， 努力/ADV 学习/V 。', 'With the goal of becoming a teacher, I study hard.'],
       ['这/S 个 模型 *以*/PP 真实 的 数据 *为*/V 基础/O 。', 'This model is based on real data.'],
     ],
   },
@@ -214,7 +214,7 @@ Unlike 在 / 比, the 于-phrase comes **after** the verb or adjective.`,
       ['这/S 个 机构 *由*/PP 很 多 学者 *组成*/V 。', 'This institution is made up of many scholars.'],
       ['这/S 个 句子 *由*/PP 五 个 词 *组成*/V 。', 'This sentence has five words.'],
       ['这/S 个 设备 *由*/PP 电子 部分 和 金属 部分 *组成*/V 。', 'This device has electronic and metal parts.'],
-      ['比赛/S 的 队 *由*/PP 学生 和 老师 *组成*/V 。', 'The team is made up of students and teachers.'],
+      ['这/S 个 队 *由*/PP 学生 和 老师 *组成*/V 。', 'This team is made up of students and teachers.'],
     ],
     cloze: {
       blank: ['组成'],

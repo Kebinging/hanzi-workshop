@@ -213,7 +213,7 @@ All three go **before the adjective or verb**, like 很:
       ['她/S *差点儿*/ADV 没/ADV 找/V 到/C 医院/O 。', 'She very nearly didn’t find the hospital.'],
       ['飞机/S *差点儿*/ADV 晚点/V 。', 'The plane was nearly delayed.'],
       ['我/S *差点儿*/ADV 买/V 错/C 药/O 。', 'I nearly bought the wrong medicine.'],
-      ['他/S 太/ADV 困/V 了/SF ， *差点儿*/ADV 在/PP 车 上 睡觉/V 。', 'He was so sleepy he nearly fell asleep in the car.'],
+      ['他/S 太/ADV 困/V 了/SF ， *差点儿*/ADV 在/PP 车 上 睡/V ~着=zháo=asleep/C 了/SF 。', 'He was so sleepy he nearly fell asleep in the car.'],
     ],
     cloze: {
       blank: ['差点儿'],
@@ -246,7 +246,7 @@ All three go **before the adjective or verb**, like 很:
     instances: [
       ['今天/S *简直*/ADV 热/V 死/C 了 。', "It's unbearably hot today."],
       ['这/S 种 药 *简直*/ADV 太/ADV 苦/V 了/SF 。', 'This medicine is horribly bitter.'],
-      ['他/S 的 病 好/V 得/C 这么 快 ， *简直*/ADV 让/V 人/O 不 相信 。', 'He got better so fast it is hard to believe.'],
+      ['他/S 的 病 好/V 得/C 这么 快 ， *简直*/ADV 让/V 人/O 很 难 相信 。', 'He got better so fast it is hard to believe.'],
       ['我/S *简直*/ADV 不/ADV 知道/V 怎么/ADV 办/V 了/SF 。', "I really don't know what to do."],
       ['这儿/S 的 空气 *简直*/ADV 太/ADV 好/V 了/SF ！', 'The air here is simply wonderful!'],
       ['她/S 的 皮肤 *简直*/ADV 像/V 孩子/O 一样 。', "Her skin is just like a child's."],

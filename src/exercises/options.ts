@@ -1,6 +1,7 @@
 import type { Content } from '../content';
 import type { VocabItem } from '../content/types';
 import { type Rng, shuffle } from '../lib/rng';
+import { areSynonyms } from './synonyms';
 
 export interface MeaningOption {
   wordId: string;
@@ -50,10 +51,10 @@ export function buildMeaningQuestion(
   const used = new Set([answerGloss]);
   const distractors: MeaningOption[] = [];
   const answerMeanings = new Set(meaningsOf(answerGloss));
-  const alsoRight = (g: string) => meaningsOf(g).some((m) => answerMeanings.has(m));
+  const alsoRight = (w: VocabItem) => areSynonyms(word.id, w.id) || meaningsOf(firstGloss(w)).some((m) => answerMeanings.has(m));
 
   const look = shuffle(lookalikeWords(word, content), r)[0];
-  if (look && !used.has(firstGloss(look)) && !alsoRight(firstGloss(look))) {
+  if (look && !used.has(firstGloss(look)) && !alsoRight(look)) {
     distractors.push({ wordId: look.id, gloss: firstGloss(look), lookalike: true });
     used.add(firstGloss(look));
   }
@@ -63,7 +64,7 @@ export function buildMeaningQuestion(
   for (const w of [...samePos, ...rest]) {
     if (distractors.length >= 3) break;
     const g = firstGloss(w);
-    if (used.has(g) || alsoRight(g)) continue;
+    if (used.has(g) || alsoRight(w)) continue;
     used.add(g);
     distractors.push({ wordId: w.id, gloss: g, lookalike: false });
   }

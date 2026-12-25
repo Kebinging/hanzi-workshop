@@ -19,7 +19,7 @@ export const topupByUnit: Record<number, [string, string][]> = {
     ['老师 说 完 ， 接着 学生 读 课文 。', 'After the teacher has spoken, the students read the text.'],
     ['每 天 上班 我 都 经过 这 家 银行 。', 'I pass this bank on my way to work every day.'],
     ['经过 三 年 的 努力 ， 他 毕业 了 。', 'After three years of hard work, he graduated.'],
-    ['秋 是 我 最 喜欢 的 季节 。', 'Autumn is my favourite season.'],
+    ['秋 天 是 我 最 喜欢 的 季节 。', 'Autumn is my favourite season.'],
     ['这 段 路 我 好久 没 走 了 。', "I haven't walked this stretch of road for ages."],
     ['我 不 能 同时 做 两 件 事情 。', "I can't do two things at the same time."],
     ['我们 同时 开始 吧 。', "Let's start at the same time."],

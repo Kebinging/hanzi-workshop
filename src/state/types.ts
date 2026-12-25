@@ -26,7 +26,7 @@ export interface FSRSCardState {
   recentInstanceIds: string[];
   suspended?: boolean;
   priority?: number;     // bridge priority (higher = sooner)
-  introducedAt?: number; // first real review
+  introducedAt?: number; // first review of a new item
 }
 
 export interface ReviewLog {

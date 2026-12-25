@@ -33,15 +33,16 @@ export function SessionView({ mode, onExit }: Props) {
   const [ex, setEx] = useState<Exercise | null>(null);
   const [outcome, setOutcome] = useState<(Outcome & { choice: number | 'dk' }) | null>(null);
   const [help, setHelp] = useState<TrickyHelp | null>(null);
-  const [resting, setResting] = useState(false);   // saved on leaving the card, so it can be undone until then
+  const [resting, setResting] = useState(false);
+  const undoRest = useRef<(() => Promise<void>) | null>(null);
   const [done, setDone] = useState(false);
   const [peek, setPeek] = useState<Peek>(null);
   const [rule, setRule] = useState<GrammarPattern | null>(null);
   const [, force] = useState(0);
   const peeks = useRef<PeekRecord[]>([]);
   const [watch] = useState(() => createStopwatch());
-  const lastClaim = useRef(0);
-  const leaving = useRef(false);
+  const changedAt = useRef(0);  // when the buttons on screen last changed
+  const switching = useRef(false);
   const busy = useRef(false);   // an answer is being saved: ignore further taps
   const [error, setError] = useState<unknown>(null);
 
@@ -53,6 +54,8 @@ export function SessionView({ mode, onExit }: Props) {
     setOutcome(null);
     setHelp(null);
     setResting(false);
+    undoRest.current = null;
+    changedAt.current = Date.now();
     setEx(next);
     watch.reset();
     if (!next) {
@@ -96,18 +99,25 @@ export function SessionView({ mode, onExit }: Props) {
     setPeek({ word: t.word });
   };
 
-  const saveRest = async () => {
-    if (resting && (ex.kind === 'recognition' || ex.kind === 'recall')) await restWord(s, ex.word.id);
+  /** The second half of a double tap would land on whatever button has just appeared there. */
+  const tooSoon = () => Date.now() - changedAt.current < 400;
+
+  const setRest = async (on: boolean) => {
+    if (switching.current || (ex.kind !== 'recognition' && ex.kind !== 'recall')) return;
+    switching.current = true;
+    try {
+      if (on) undoRest.current = await restWord(s, ex.word.id);
+      else await undoRest.current?.();
+      setResting(on);
+      force((n) => n + 1); // the queue got shorter or longer
+    } catch (e) { setError(e ?? new Error('Unknown error')); }
+    switching.current = false;
   };
 
-  const next = async () => {
+  const next = () => {
     if (isPresentation && busy.current) return; // "I know this" is being saved
-    if (leaving.current) return;
+    if (switching.current || tooSoon()) return;
     stopSpeaking();
-    if (resting) {
-      leaving.current = true;
-      try { await saveRest(); } catch (e) { setError(e ?? new Error('Unknown error')); return; } finally { leaving.current = false; }
-    }
     if (isPresentation) presented(s);
     else advance(s);
     force((n) => n + 1);
@@ -116,9 +126,7 @@ export function SessionView({ mode, onExit }: Props) {
 
   /** Skip a new word the learner already knows; it is checked again in a few days. */
   const knowIt = async () => {
-    // The second half of a double tap would land on the next word.
-    if (busy.current || Date.now() - lastClaim.current < 600) return;
-    lastClaim.current = Date.now();
+    if (busy.current || tooSoon()) return;
     busy.current = true;
     play('tap');
     stopSpeaking();
@@ -131,11 +139,12 @@ export function SessionView({ mode, onExit }: Props) {
 
   /** Save an answer once, however many times it is tapped. */
   const saveAnswer = async (choice: number | 'dk', submit: (latencyMs: number) => Promise<Outcome>) => {
-    if (outcome || busy.current) return;
+    if (outcome || busy.current || tooSoon()) return;
     busy.current = true;
     try {
       const res = await submit(watch.elapsed());
       if (!res.correct && (ex.kind === 'recognition' || ex.kind === 'recall')) setHelp(await trickyHelp(s, ex.word.id, content));
+      changedAt.current = Date.now();
       setOutcome({ ...res, choice });
       if (choice !== 'dk') play(res.correct ? 'correct' : 'wrong');
       autoSay(spokenAnswer(ex));
@@ -170,14 +179,15 @@ export function SessionView({ mode, onExit }: Props) {
   const canTwin = !!outcome && !outcome.correct && !item?.extraKey && !isPresentation &&
     (ex.kind === 'slot' || ex.kind === 'transform' || ex.kind === 'pair' || ex.kind === 'cloze');
   const tryTwin = () => {
+    if (tooSoon()) return;
     if (ex.kind === 'slot' || ex.kind === 'transform' || ex.kind === 'pair' || ex.kind === 'cloze') {
       addTwin(s, ex, outcome?.codes[0] ?? 'ORDER.GENERAL', content);
     }
-    void next();
+    next();
   };
 
   const tricky = help && (ex.kind === 'recognition' || ex.kind === 'recall') && (
-    <TrickyCard help={help} word={ex.word} s={s} now={now} showExample={!ex.context} resting={resting} onRest={setResting} onTap={onTap} />
+    <TrickyCard help={help} word={ex.word} s={s} now={now} showExample={!ex.context} resting={resting} onRest={(on) => void setRest(on)} onTap={onTap} />
   );
 
   const total = s.queue.length;
@@ -185,7 +195,7 @@ export function SessionView({ mode, onExit }: Props) {
     <div className="flex min-h-dvh flex-col">
       <TopBar
         title={TITLE[mode]}
-        onBack={() => { void saveRest(); void endSession(s); onExit(); }}
+        onBack={() => { void endSession(s); onExit(); }}
         right={<span className="pr-3 text-sm font-semibold tabular-nums text-ink-2">{Math.min(s.index + 1, total)}/{total}</span>}
       />
       <Bar value={s.index} max={total} className="rounded-none" />
@@ -209,15 +219,15 @@ export function SessionView({ mode, onExit }: Props) {
             {isPresentation && ex.kind === 'recognition' ? (
               <div className="grid grid-cols-2 gap-2">
                 <Button variant="secondary" onClick={() => void knowIt()}>I know this</Button>
-                <Button onClick={() => void next()}>Got it</Button>
+                <Button onClick={next}>Got it</Button>
               </div>
             ) : canTwin ? (
               <div className="grid grid-cols-2 gap-2">
                 <Button variant="secondary" onClick={tryTwin}>Try a twin</Button>
-                <Button onClick={() => void next()}>Continue</Button>
+                <Button onClick={next}>Continue</Button>
               </div>
             ) : (
-              <Button className="w-full" onClick={() => void next()}>{isPresentation ? 'Got it' : 'Continue'}</Button>
+              <Button className="w-full" onClick={next}>{isPresentation ? 'Got it' : 'Continue'}</Button>
             )}
           </div>
         </div>

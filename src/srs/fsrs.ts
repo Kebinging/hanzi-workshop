@@ -86,7 +86,7 @@ export function review(
     due: n.due.getTime(), stability: n.stability, difficulty: n.difficulty,
     scheduled_days: n.scheduled_days, learning_steps: n.learning_steps,
     reps: n.reps, lapses: n.lapses, state: n.state as FSRSCardState['state'],
-    last_review: now, recentInstanceIds: recent, introducedAt: c.introducedAt ?? now,
+    last_review: now, recentInstanceIds: recent, introducedAt: c.introducedAt ?? (c.state === 0 ? now : undefined), // words already known don't use the new-word budget
   };
   const log: ReviewLog = {
     cardId: c.id, ts: now, rating, stateBefore: c.state, stabilityBefore: c.stability,

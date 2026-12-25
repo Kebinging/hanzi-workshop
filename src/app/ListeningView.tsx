@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { content } from '../content';
 import { db } from '../db/db';
 import { buildListeningRound, type ListeningItem } from '../exercises/listening';
+import { buildToneRound, type ToneItem } from '../exercises/tones';
 import { rng } from '../lib/rng';
 import { readingPool } from '../reading/reading';
 import { autoSay, play, say, stopSpeaking, useCanSpeak } from '../ui/effects';
@@ -32,7 +33,7 @@ function useVoice(): boolean | undefined {
   return found || (waited ? false : undefined);
 }
 
-/** Hear it, pick the meaning. Practice only: it reads the cards but saves nothing. */
+/** Hear it, pick the meaning or the tones. Practice only: it reads the cards but saves nothing. */
 export function ListeningView({ onExit }: { onExit: () => void }) {
   const voice = useVoice();
   const [pool, setPool] = useState<ReadonlySet<string> | null>(null);
@@ -78,17 +79,38 @@ function NoVoice() {
   );
 }
 
-const newRound = (pool: ReadonlySet<string>) => buildListeningRound(content, pool, rng(`listening:${Date.now()}`));
+type Mode = 'meaning' | 'tones';
+type Item = ListeningItem | ToneItem;
+
+const newRound = (pool: ReadonlySet<string>, mode: Mode): Item[] => {
+  const r = rng(`listening:${Date.now()}`);
+  return mode === 'tones' ? buildToneRound(content, pool, r) : buildListeningRound(content, pool, r);
+};
+
+function ModePicker({ mode, onPick }: { mode: Mode; onPick: (m: Mode) => void }) {
+  return (
+    <div className="grid grid-cols-2 gap-1 rounded-2xl bg-surface-2 p-1" role="group" aria-label="Listen for">
+      {(['meaning', 'tones'] as const).map((m) => (
+        <button key={m} type="button" onClick={() => { if (m !== mode) onPick(m); }} aria-pressed={m === mode}
+          className={`press min-h-11 rounded-xl px-3 text-base capitalize ${m === mode ? 'bg-accent font-semibold text-accent-ink' : 'text-ink-2'}`}>{m}</button>
+      ))}
+    </div>
+  );
+}
 
 function Round({ pool, onExit }: { pool: ReadonlySet<string>; onExit: () => void }) {
-  const [items, setItems] = useState(() => newRound(pool));
+  const [mode, setMode] = useState<Mode>('meaning');
+  const [items, setItems] = useState(() => newRound(pool, mode));
   const [index, setIndex] = useState(0);
   const [right, setRight] = useState(0);
+  const start = (m: Mode) => { setMode(m); setItems(newRound(pool, m)); setIndex(0); setRight(0); };
+  const picker = <ModePicker mode={mode} onPick={start} />;
 
   if (items.length < MIN_ROUND) {
     return (
       <Shell onExit={onExit}>
-        <Card><p className="text-lg">Learn a few more words first, then come back to listen.</p></Card>
+        {picker}
+        <Card className="mt-5"><p className="text-lg">Learn a few more words first, then come back to listen.</p></Card>
       </Shell>
     );
   }
@@ -96,12 +118,13 @@ function Round({ pool, onExit }: { pool: ReadonlySet<string>; onExit: () => void
   if (!item) {
     return (
       <Shell onExit={onExit}>
+        {picker}
         <div className="py-12 text-center">
           <p className="text-4xl font-semibold tabular-nums">{right} of {items.length}</p>
           <p className="mt-3 text-base text-ink-2">Just practice: your reviews don’t change.</p>
         </div>
         <div className="grid gap-2">
-          <Button onClick={() => { setItems(newRound(pool)); setIndex(0); setRight(0); }}>Another round</Button>
+          <Button onClick={() => start(mode)}>Another round</Button>
           <Button variant="secondary" onClick={onExit}>Done</Button>
         </div>
       </Shell>
@@ -112,13 +135,16 @@ function Round({ pool, onExit }: { pool: ReadonlySet<string>; onExit: () => void
       <TopBar title="Listening" onBack={onExit}
         right={<span className="pr-3 text-sm font-semibold tabular-nums text-ink-2">{index + 1}/{items.length}</span>} />
       <Bar value={index} max={items.length} className="rounded-none" />
-      <Question key={item.id} item={item} onAnswer={(ok) => { if (ok) setRight((n) => n + 1); }}
+      <Question key={`${item.kind}:${item.id}`} item={item} picker={index === 0 && picker} onAnswer={(ok) => { if (ok) setRight((n) => n + 1); }}
         onNext={() => { setIndex((n) => n + 1); window.scrollTo(0, 0); }} />
     </div>
   );
 }
 
-function Question({ item, onAnswer, onNext }: { item: ListeningItem; onAnswer: (correct: boolean) => void; onNext: () => void }) {
+function Question({ item, picker, onAnswer, onNext }: {
+  item: Item; picker: ReactNode; onAnswer: (correct: boolean) => void; onNext: () => void;
+}) {
+  const tones = item.kind === 'tones';
   const [choice, setChoice] = useState<number | null>(null);
   const changedAt = useRef(0);
   const result = useRef<HTMLDivElement>(null);
@@ -162,7 +188,9 @@ function Question({ item, onAnswer, onNext }: { item: ListeningItem; onAnswer: (
     <>
       <Page>
         <div className="space-y-5">
-          <Prompt>What did you hear?</Prompt>
+          {/* Hidden, not removed, once answered: the options must not jump. */}
+          {picker && <div className={answered ? 'invisible' : ''}>{picker}</div>}
+          <Prompt>{tones ? 'Which tones did you hear?' : 'What did you hear?'}</Prompt>
           {/* No Chinese in the page before the answer, labels included. */}
           <div className="flex flex-col items-center gap-2 py-2">
             <button type="button" onClick={() => say(item.text)} aria-label="Play again"
@@ -171,9 +199,9 @@ function Question({ item, onAnswer, onNext }: { item: ListeningItem; onAnswer: (
             </button>
             <Button variant="ghost" onClick={() => say(item.text, 0, SLOW)}>Slower</Button>
           </div>
-          <div className="grid gap-2">
+          <div className={`grid gap-2 ${tones ? 'grid-cols-2' : ''}`}>
             {item.options.map((o, i) => (
-              <OptionButton key={o} disabled={answered} onClick={() => answer(i)}
+              <OptionButton key={o} tile={tones} className={tones ? 'min-h-16 text-xl' : ''} lang={tones ? 'zh-Latn' : undefined} disabled={answered} onClick={() => answer(i)}
                 state={!answered ? 'idle' : i === item.answer ? 'correct' : i === choice ? 'wrong' : 'dim'}>{o}</OptionButton>
             ))}
           </div>
@@ -183,7 +211,7 @@ function Question({ item, onAnswer, onNext }: { item: ListeningItem; onAnswer: (
               <p lang="zh-CN" className="han hz mt-1 leading-[2.4]">
                 {item.tokens.map((t, i) => <WordRuby key={i} hanzi={t.t} pinyin={t.pinyin} showPinyin />)}
               </p>
-              <p className="mt-2 text-base text-ink-2">{item.options[item.answer]}</p>
+              <p className="mt-2 text-base text-ink-2">{tones ? item.meaning : item.options[item.answer]}</p>
             </Card></div>
           )}
         </div>

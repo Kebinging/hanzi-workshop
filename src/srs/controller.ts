@@ -20,6 +20,8 @@ export type Exercise = RecognitionExercise | RecallExercise | LookalikeExercise 
 
 /** Allowance for reading the sentence a word is tested in. */
 export const SENTENCE_MS = 3000;
+/** Enough of one item for one session; it is due again next time. */
+export const MAX_SHOWN = 6;
 export const QUICK_MS = 5 * 60_000;
 /** The most one item can add to a quick session's clock, so time away from the app doesn't end it. */
 const MAX_ITEM_MS = 60_000;
@@ -132,7 +134,9 @@ export async function startSession(content: Content, mode: SessionMode, now = Da
   }
   const bounds: LiveSession['bounds'] = {};
   for (const kind of ['recognition', 'recall', 'lookalike', 'slot_builder', 'transform', 'minimal_pair', 'cloze'] as const) {
-    const recent = week.filter((r) => r.exerciseKind === kind).slice(-50).map((r) => r.latencyMs);
+    // Timed as they are rated: without the allowance for reading a sentence. A peek has no answer time.
+    const recent = week.filter((r) => r.exerciseKind === kind && r.instanceId !== 'peek').slice(-50)
+      .map((r) => (kind === 'recognition' && !r.instanceId.startsWith('iso:') ? Math.max(0, r.latencyMs - SENTENCE_MS) : r.latencyMs));
     bounds[kind] = adaptiveBounds(kind, recent);
   }
   // Remedial micro-drills (spec 4.4): up to 2 triggered error codes, 5 items each, at the start (not in quick sessions).
@@ -258,7 +262,8 @@ async function applyRating(
   if (rating === 1) s.stats.again++;
   else s.stats.correct++;
   const offset = requeueOffset(next.due - now);
-  if (offset !== null) {
+  const shown = s.queue.filter((q, i) => i <= s.index && q.cardId === next.id && !q.extraKey).length;
+  if (offset !== null && shown < MAX_SHOWN) {
     s.queue.splice(Math.min(s.queue.length, s.index + 1 + offset), 0, { cardId: next.id, mode: 'review', exercise: s.queue[s.index].exercise });
   }
   return next;

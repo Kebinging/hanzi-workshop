@@ -63,8 +63,9 @@ export function queueBlockingWords(ids: string[], cards: Map<string, FSRSCardSta
   return ids.map((id) => {
     const c = cards.get(`word.recog:${id}`);
     if (!c) return newCard('word.recog', id, 'curriculum', now, QUEUE_PRIORITY);
-    if (c.state === 0) return { ...c, priority: QUEUE_PRIORITY };
-    return { ...c, due: Math.min(c.due, now) };
+    const { suspended: _paused, ...card } = c; // asking for it ends a pause
+    if (c.state === 0) return { ...card, priority: QUEUE_PRIORITY };
+    return { ...card, due: Math.min(c.due, now) };
   });
 }
 

@@ -53,17 +53,17 @@ export async function trickyHelp(
   return { missedDays, mixUp, example };
 }
 
-/** Put a word off for REST_DAYS. Its progress is kept, and it leaves the rest of this session. */
-export async function restWord(s: LiveSession, wordId: string, now = Date.now(), d: WorkshopDB = db): Promise<void> {
+/** Put a word off for REST_DAYS. Its progress is kept, and it leaves the rest of this session. Returns the way to undo it. */
+export async function restWord(s: LiveSession, wordId: string, now = Date.now(), d: WorkshopDB = db): Promise<() => Promise<void>> {
   const cardId = `word.recog:${wordId}`;
-  const card = await d.transaction('rw', d.cards, async () => {
-    const stored = await d.cards.get(cardId);
-    if (!stored) return undefined;
-    const next = { ...stored, due: Math.max(stored.due, now + REST_DAYS * DAY) };
-    await d.cards.put(next);
-    return next;
-  });
-  if (!card) return;
-  s.cards.set(cardId, card);
+  const before = await d.cards.get(cardId);
+  if (!before) return async () => {};
+  const setDue = async (due: number) => {
+    await d.cards.update(cardId, { due });
+    s.cards.set(cardId, { ...before, due });
+  };
+  const queue = s.queue;
+  await setDue(Math.max(before.due, now + REST_DAYS * DAY));
   s.queue = s.queue.filter((q, i) => i <= s.index || q.cardId !== cardId || !!q.extraKey);
+  return async () => { await setDue(before.due); s.queue = queue; };
 }

@@ -48,7 +48,7 @@ export const extrasU01to04: Record<string, SentenceSrc[]> = {
     ['你/S *刚才*/T 说/V 什么/O ？', 'What did you say just now?'],
     ['我/S *刚*/ADV 打扫/V 完/C 房间/O 。', "I've just finished cleaning the room."],
     ['他/S *刚才*/T 还/ADV 在/V 这儿/O 。', 'He was here a moment ago.'],
-    ['我/S *刚*/ADV 打算/MOD 给/PP 你 打/V 电话/O 。', 'I was just about to ring you.'],
+    ['我/S *刚*/ADV 要/MOD 给/PP 你 打/V 电话/O 。', 'I was just about to ring you.'],
   ],
   'G3-08': [
     ['我/S 今天/T 六 点 *就*/ADV 起床/V 了/SF 。', 'I got up at six today — early.'],

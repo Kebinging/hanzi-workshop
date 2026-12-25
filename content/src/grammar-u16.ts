@@ -260,7 +260,7 @@ export const patternsU16: PatternSource[] = [
       ['*首先*/CONJ1 要/MOD 选/V 好/C 课程/O ， *其次*/CONJ2 要/MOD 按时/ADV 上课/V 。', 'First choose your courses well, then go to class on time.'],
       ['*首先*/CONJ1 你/S 要/MOD 读/V 懂/C 题目/O ， *其次*/CONJ2 再/ADV 写/V 答案/O 。', 'First make sure you understand the question, then write the answer.'],
       ['*首先*/CONJ1 我/S 要/MOD 说明/V 一下/C 考试/O 的 规定 ， *其次*/CONJ2 介绍/V 一下/C 时间/O 。', "First I'll explain the exam rules, then the timing."],
-      ['*首先*/CONJ1 他/S 解释/V 了/ASP 语法/O ， *其次*/CONJ2 给/V 我们/O 几 个 例子 。', 'First he explained the grammar, then gave us some examples.'],
+      ['*首先*/CONJ1 他/S 解释/V 了/ASP 语法/O ， *其次*/CONJ2 给/V 了/ASP 我们/O 几 个 例子 。', 'First he explained the grammar, then gave us some examples.'],
       ['*首先*/CONJ1 要/MOD 有/V 目标/O ， *其次*/CONJ2 要/MOD 有/V 计划/O ， *最后*/CONJ2 要/MOD 坚持/V 。', 'First you need a goal, then a plan, and finally persistence.'],
       ['*首先*/CONJ1 我们/S 复习/V 一下/C 上 次 的 内容/O ， *其次*/CONJ2 学习/V 新/O 的 课文 。', "First we'll go over last time's material, then learn the new text."],
       ['*首先*/CONJ1 你/S 要/MOD 相信/V 自己/O ， *其次*/CONJ2 要/MOD 多/ADV 跟/PP 别人 沟通/V 。', 'First believe in yourself, then talk to others more.'],

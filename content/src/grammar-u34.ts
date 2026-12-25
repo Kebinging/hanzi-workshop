@@ -73,7 +73,7 @@ export const patternsU34: PatternSource[] = [
     instances: [
       ['我/S *何尝*/ADV 不/ADV 想/MOD 保护/V 环境/O 呢/SF ？', "Of course I want to protect the environment."],
       ['他/S *何尝*/ADV 见/V 过/ASP 雪山/O ？', 'When has he ever seen snowy mountains?'],
-      ['谁/S *何尝*/ADV 不/ADV 喜欢/V 凉爽/O 的 天气 ？', "Who doesn't like cool weather?"],
+      ['我/S *何尝*/ADV 不/ADV 喜欢/V 凉爽/O 的 天气 ？', 'Of course I like cool weather.'],
       ['我/S *何尝*/ADV 不/ADV 想/MOD 去/V 看/V 日出/O 呢/SF ？', "Of course I want to see the sunrise."],
       ['她/S *何尝*/ADV 怕/V 过/ASP 困难/O ？', 'When has she ever been afraid of difficulties?'],
       ['我/S *何尝*/ADV 不/ADV 担心/V 气温/O 升高 ？', "Of course I worry about rising temperatures."],
@@ -85,7 +85,7 @@ export const patternsU34: PatternSource[] = [
       ['我/S *何尝*/ADV 不/ADV 怕/V 台风/O ？', "Do you think I'm not afraid of typhoons?"],
       ['她/S *何尝*/ADV 去/V 过/ASP 高原/O ？', 'When has she ever been to the plateau?'],
       ['我/S *何尝*/ADV 不/ADV 想/MOD 住/V 在/C 岛/O 上 ？', "Of course I'd like to live on an island."],
-      ['谁/S *何尝*/ADV 愿意/MOD 看/V 到/C 灾难/O ？', 'Who would ever want to see a disaster?'],
+      ['我们/S *何尝*/ADV 愿意/MOD 看/V 到/C 灾难/O ？', 'When have we ever wanted to see a disaster?'],
     ],
     cloze: {
       blank: ['何尝'],
@@ -205,7 +205,7 @@ export const patternsU34: PatternSource[] = [
       ['我/S 本来/ADV 想/MOD 去/V 岛/O 上 玩 ， *谁*/CONJ2 *知道* 船/S 不/ADV 开/V 了/SF 。', 'I meant to go to the island, but the boat was cancelled.'],
       ['我们/S 刚/ADV 到/V 山/O 上 ， *谁*/CONJ2 *知道* 就/ADV 打/V 雷/O 了 。', "We'd only just reached the mountain when it started thundering."],
       ['大家/S 觉得/V 这/O 种 鸟 灭绝 了 ， *谁*/CONJ2 *知道* 又/ADV 发现/V 了/ASP 几/O 只 。', 'Everyone thought the bird was extinct, then a few more were found.'],
-      ['*谁*/S *知道*/V 以后/T 会/MOD 不/ADV 会/MOD 干旱/V 呢/SF ？', 'Who knows whether there will be a drought next year?'],
+      ['*谁*/S *知道*/V 以后/T 会/MOD 不/ADV 会/MOD 干旱/V 呢/SF ？', 'Who knows whether there will be a drought in the future?'],
       ['我/S 觉得/V 冬天/O 很 寒冷 ， *谁*/CONJ2 *知道* 一点儿/ADV 也/ADV 不/ADV 冷/V 。', "I thought winter would be bitter — it wasn't cold at all."],
       ['他/S 想/MOD 拍/V 彩虹/O ， *谁*/CONJ2 *知道* 彩虹/S 很/ADV 快/ADV 就/ADV 没/V 了/SF 。', 'He wanted a photo of the rainbow, but it was gone in a flash.'],
       ['我们/S 在/PP 海岸 散步/V ， *谁*/CONJ2 *知道* 突然/ADV 来/V 了/ASP 台风/O 。', 'We were walking on the coast when suddenly a typhoon hit.'],

@@ -82,7 +82,7 @@ export const patternsU31: PatternSource[] = [
       ['*趁*/PP 路 上 人 少 ， 我/S 步行/V 去/V 了/ASP 公司/O 。', 'While the streets were quiet, I walked to the office.'],
       ['她/S *趁*/PP 孩子 睡觉 的 时候 做/V 家务/O 。', 'She does the housework while the child is asleep.'],
       ['*趁*/PP 房东 在 家 ， 我们/S 去/V 交/V 房租/O 吧/SF 。', "Let's pay the rent while the landlord is in."],
-      ['我/S *趁*/PP 下班 以后 去/V 了/ASP 超市/O 。', 'I went to the supermarket after work.'],
+      ['我/S *趁*/PP 超市 打折 买/V 了/ASP 很/O 多 东西 。', 'I bought lots of things while the supermarket had a sale on.'],
       ['*趁*/PP 还 有 时间 ， 我们/S 再/ADV 检查/V 一下/C 路线/O 。', "While there's still time, let's check the route again."],
     ],
     cloze: {
@@ -227,7 +227,7 @@ export const patternsU31: PatternSource[] = [
   },
   {
     id: 'G5-42', unit: 31, title: '按 (according to, by)', titleZh: '按',
-    summary: '按 + rule / unit: do something according to it (按时间, 按规定, 按公里收钱).',
+    summary: '按 + rule / unit: do something according to it (按计划, 按规定, 按公里收钱).',
     explanationMd: `
 **Form:** (Subject) + **按** + standard / unit + verb.
 
@@ -241,12 +241,12 @@ export const patternsU31: PatternSource[] = [
     contrasts: ['G4-41'],
     errorCodes: ['ORDER.PLACE_AFTER_VERB', 'LEX.NEAR_SYNONYM'],
     examples: [
-      ['请/MOD *按*/PP 时间 到/V 站台/O 。', 'Please arrive at the platform on time.'],
+      ['请/MOD *按*/PP 规定 的 时间 到/V 站台/O 。', 'Please arrive at the platform at the set time.'],
       ['房租/S *按*/PP 月 交/V 。', 'Rent is paid monthly.'],
       ['我们/S *按*/PP 导航 的 路线 走/V 吧/SF 。', "Let's follow the satnav route."],
     ],
     instances: [
-      ['公交/S *按*/PP 时间 出发/V 。', 'The bus leaves on schedule.'],
+      ['公交/S *按*/PP 规定 的 时间 出发/V 。', 'The bus leaves at the set time.'],
       ['你/S 要/MOD *按*/PP 规定 停/V 车/O 。', 'You must park according to the rules.'],
       ['出租车/S *按*/PP 公里 收/V 钱/O 。', 'Taxis charge by the kilometre.'],
       ['请/MOD 大家/S *按*/PP 号码 排队/V 。', 'Everyone, please queue by number.'],
@@ -258,7 +258,7 @@ export const patternsU31: PatternSource[] = [
       ['请/MOD *按*/PP 地图 上 的 路线 走/V 。', 'Please follow the route on the map.'],
       ['学生/S *按*/PP 成绩 分/V 班/O 。', 'Students are put into classes by their results.'],
       ['水/S 和 电 都 *按*/PP 用 的 多少 交/V 钱/O 。', 'Water and electricity are paid for by how much you use.'],
-      ['我们/S *按*/PP 人 买/V 票/O 。', 'We buy tickets per person.'],
+      ['这儿/S *按*/PP 人 收/V 钱/O 。', 'They charge per person here.'],
       ['请/MOD *按*/PP 要求 写/V 。', 'Please write as instructed.'],
       ['车辆/S 要/MOD *按*/PP 车道 开/V 。', 'Vehicles must keep to their lanes.'],
     ],

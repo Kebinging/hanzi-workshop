@@ -28,7 +28,8 @@ function save(s: DiagState | null) {
 async function applySeeds({ cards, result }: DiagnosticSeeds): Promise<DiagnosticResult> {
   await db.transaction('rw', db.cards, db.diagnostic, async () => {
     const existing = new Map((await db.cards.toArray()).map((c) => [c.id, c]));
-    await db.cards.bulkPut(cards.filter((c) => (existing.get(c.id)?.reps ?? 0) < 3));
+    await db.cards.bulkPut(cards.filter((c) => (existing.get(c.id)?.reps ?? 0) < 3)
+      .map((c) => (existing.get(c.id)?.suspended ? { ...c, suspended: true } : c))); // paused words stay paused
     await db.diagnostic.put(result);
   });
   return result;
@@ -41,8 +42,10 @@ export function DiagnosticView({ onDone }: { onDone: () => void }) {
   const [paused, setPaused] = useState(false); // back on the first screen, answers kept
   const item = useMemo(() => (s ? currentItem(s, content) : null), [s]);
 
+  const answeredAt = useRef(0);
   const respond = (it: DiagItem, res: Parameters<typeof answer>[3]) => {
-    if (!s) return;
+    if (!s || Date.now() - answeredAt.current < 300) return; // the second half of a double tap
+    answeredAt.current = Date.now();
     const next = answer(s, content, it, res);
     setS(next);
     save(next);

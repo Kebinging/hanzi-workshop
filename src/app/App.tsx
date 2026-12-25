@@ -55,12 +55,29 @@ export function App() {
 
   useEffect(() => stopSpeaking, [route]);
 
-  const go = (r: Route) => { location.hash = r === 'home' ? '' : `/${r}`; setRoute(r); window.scrollTo(0, 0); };
+  /**
+   * Going home unwinds the history instead of adding to it, so the phone's back button never reopens a finished
+   * session or calibration. `d` counts the steps from home; without it (opened on another page) home replaces the page.
+   */
+  const go = (r: Route) => {
+    const d = (history.state as { d?: number } | null)?.d ?? 0;
+    const page = location.pathname + location.search;
+    if (r === 'home') {
+      if (d > 0) history.go(-d);
+      else history.replaceState(null, '', page);
+    } else if (r === 'reading' && route.startsWith('read/') && d > 1) history.back();
+    else history.pushState({ d: route === 'home' || d > 0 ? d + 1 : 0 }, '', `${page}#/${r}`);
+    setRoute(r);
+    window.scrollTo(0, 0);
+  };
   const home = () => go('home');
 
   // First run: send to calibration (as a route, so the results screen survives the data write).
   useEffect(() => {
-    if (needsCalibration && route !== 'diagnostic') go('diagnostic');
+    if (needsCalibration && route !== 'diagnostic') {
+      history.replaceState(null, '', `${location.pathname}${location.search}#/diagnostic`);
+      setRoute('diagnostic');
+    }
     if (needsCalibration === false) void ensureCards(content);
   }, [needsCalibration, route]);
 

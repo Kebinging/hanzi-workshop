@@ -191,7 +191,7 @@ Both are result complements (G3-33): 了 follows the complement, and the object 
       ['他们/S 不/ADV 是/V 游客/O ， *而*/CONJ2 是/V 当地/O 人 。', "They aren't tourists, they're locals."],
       ['天/S 黑 不/ADV 是/V 因为/O 晚 了 ， *而*/CONJ2 是/V 因为/O 云 太 多 。', "It's dark not because it's late but because it's so cloudy."],
       ['这/S 个 问题 不/ADV 是/V 一/O 个 人 的 ， *而*/CONJ2 是/V 大家/O 的 。', "This isn't one person's problem — it's everyone's."],
-      ['保护/S 环境 不/ADV 是/V 政府/O 一 个 人 的 事情 ， *而*/CONJ2 是/V 每/O 个 人 的 责任 。', "Protecting the environment isn't only the government's job; it's everyone's responsibility."],
+      ['保护/S 环境 不/ADV 是/V 一/O 个 人 的 事情 ， *而*/CONJ2 是/V 每/O 个 人 的 责任 。', "Protecting the environment isn't one person's job; it's everyone's responsibility."],
       ['他/S 不/ADV 是/V 生气/O ， *而*/CONJ2 是/V 太/O 累 了 。', "He's not angry, he's just exhausted."],
       ['那/S 不/ADV 是/V 星星/O ， *而*/CONJ2 是/V 飞机/O 。', "That's not a star, it's a plane."],
       ['我/S 学 汉语 不/ADV 是/V 为了/O 工作 ， *而*/CONJ2 是/V 因为/O 喜欢 。', "I study Chinese not for work but because I enjoy it."],

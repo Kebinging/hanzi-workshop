@@ -27,7 +27,7 @@ export const patternsU25: PatternSource[] = [
     ],
     instances: [
       ['经理/S 说 新 员工 很 勤奋 ， 他/S *果然*/ADV 每/T 天 都 第一 个 到/V 。', 'The manager said the new employee was hard-working, and sure enough he is first in every day.'],
-      ['我/S 担心 会 堵车 ， 路/S 上 *果然*/ADV 堵车/V 了/ASP 很/C 久 。', 'I was worried about traffic, and sure enough we were stuck for ages.'],
+      ['我/S 担心 会 堵车 ， 路/S 上 *果然*/ADV 堵车/V 了/SF 。', 'I was worried about traffic, and sure enough there was a jam.'],
       ['他/S 准备 得 很 好 ， 谈判/S *果然*/ADV 很/ADV 顺利/V 。', 'He prepared well, and the negotiation went smoothly as expected.'],
       ['这/S 个 项目 *果然*/ADV 成功/V 了/SF 。', 'The project succeeded, just as expected.'],
       ['我/S 早 就 想 到 了 ， 客户/S *果然*/ADV 不/ADV 满意/V 。', 'I saw it coming — sure enough, the client is unhappy.'],
@@ -82,7 +82,7 @@ export const patternsU25: PatternSource[] = [
       ['*万一*/CONJ1 项目/S 没有/V 成果/O ， 谁/S 承担/V 责任/O ？', 'If the project produces nothing, who takes responsibility?'],
       ['我们/S 要/MOD 有/V 措施/O ， *万一*/CONJ1 出/V 了/ASP 事故/O 呢/SF 。', 'We need measures in place in case there is an accident.'],
       ['*万一*/CONJ1 他/S 不/ADV 来/V ， 我们/S 怎么/ADV 办/V ？', "What do we do if he doesn't come?"],
-      ['*万一*/CONJ1 资格/S 不/ADV 合格/V ， 就/ADV 不/ADV 能/MOD 参加/V 培训/O 。', "If your qualifications aren't up to standard, you can't join the training."],
+      ['*万一*/CONJ1 资格/S 不/ADV 够/V ， 就/ADV 不/ADV 能/MOD 参加/V 培训/O 。', "If your qualifications aren't up to standard, you can't join the training."],
       ['*万一*/CONJ1 领导/S 不/ADV 批准/V ， 这/S 个 计划 就/ADV 不/ADV 能/MOD 进行/V 。', "If the boss doesn't approve, this plan can't go ahead."],
       ['*万一*/CONJ1 迷路/V 了/SF ， 就/ADV 问/V 当地/O 人 。', 'If you get lost, ask a local.'],
       ['*万一*/CONJ1 你/S 生病/V 了/SF ， 工作/S 怎么/ADV 办/V ？', 'If you fall ill, what happens to the work?'],

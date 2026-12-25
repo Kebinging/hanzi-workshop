@@ -68,6 +68,7 @@ export async function validateBackup(raw: unknown): Promise<{ ok: true; file: Ba
   if ((await sha256(JSON.stringify(f.tables))) !== f.checksum) {
     return { ok: false, error: 'Checksum mismatch — the file is damaged or was edited.' };
   }
+  if (!f.tables.cards.length) return { ok: false, error: 'There is no progress in this backup.' };
   // Migrate v1 backups: add the tables that didn't exist yet.
   for (const t of V2_TABLES) {
     const tables = f.tables as unknown as Record<string, unknown[]>;
@@ -89,7 +90,8 @@ export async function validateBackup(raw: unknown): Promise<{ ok: true; file: Ba
 export async function restoreBackup(file: BackupFile, d: WorkshopDB = db, now = Date.now()): Promise<void> {
   const current = await createBackup(file.contentVersion, d, now);
   await d.transaction('rw', [...TABLES.map((t) => d.table(t)), d.snapshots], async () => {
-    await d.snapshots.add({ ts: now, reason: 'before-import', payload: JSON.stringify(current) });
+    // Nothing to go back to in an empty app, and restoring it would wipe the progress.
+    if (current.tables.cards.length) await d.snapshots.add({ ts: now, reason: 'before-import', payload: JSON.stringify(current) });
     const old = await d.snapshots.orderBy('ts').toArray();
     for (const s of old.slice(0, Math.max(0, old.length - 3))) await d.snapshots.delete(s.id!);
     for (const t of TABLES) {
@@ -153,7 +155,7 @@ export async function listSnapshots(d: WorkshopDB = db): Promise<{ id: number; t
   return rows.map((s) => {
     const f = JSON.parse(s.payload) as BackupFile;
     return { id: s.id!, ts: s.ts, cards: f.tables.cards.length, reviews: f.tables.reviews.length };
-  });
+  }).filter((s) => s.cards > 0);
 }
 
 /** Put the data back to how it was before an import. The current state is itself snapshotted, so this can be undone too. */

@@ -57,7 +57,7 @@ export const examplesU17to20: Record<number, [string, string][]> = {
   18: [
     ['这儿 的 景色 很 漂亮 。', 'The scenery here is lovely.'],
     ['山 上 的 景色 好 极 了 。', 'The view from the mountain is wonderful.'],
-    ['秋 的 景色 最 好看 。', 'The scenery is at its best in autumn.'],
+    ['秋 天 的 景色 最 好看 。', 'The scenery is at its best in autumn.'],
     ['我 家 离 学校 的 距离 不 远 。', "My home isn't far from school."],
     ['车 上 的 乘客 很 多 。', 'There are lots of passengers on board.'],
     ['司机 让 乘客 下 车 。', 'The driver asked the passengers to get off.'],

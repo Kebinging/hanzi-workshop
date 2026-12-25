@@ -1,4 +1,5 @@
 import type { PassageSrc } from './authoring';
+import { shortReads2 } from './short-reads-2';
 
 // Short reads: 3–6 sentences, offered only when every word is known.
 // Unit 0 = HSK 1–2 words only; otherwise HSK 1–2 plus words of units up to `unit`. No ~ glosses.
@@ -345,9 +346,9 @@ export const shortReads: PassageSrc[] = [
   {
     id: 'S27', unit: 9, title: '小偷留的话', titleEn: 'A note from the thief', genre: 'story', patternIds: [],
     paragraphs: [
-      '我 的 自行车 又 旧 又 破 ， 可是 上 个 星期 也 被 偷 了 。 两 天 以后 ， 我 发现 它 就 停 在 楼下 ， 车 上 还 有 一 张 纸 。 纸 上 写 着 ： “ 你 的 车 太 破 了 ， 骑 得 我 腿 疼 ， 还@huan2 给 你 吧 。 ” 我 看 完 以后 ， 又 生气 又 想 笑 。',
+      '我 的 自行车 又 旧 又 破 ， 可是 上 个 星期 被 偷 了 。 两 天 以后 ， 我 发现 它 就 停 在 楼下 ， 车 上 还 有 一 张 纸 。 纸 上 写 着 ： “ 你 的 车 太 破 了 ， 骑 得 我 腿 疼 ， 还@huan2 给 你 吧 。 ” 我 看 完 以后 ， 又 生气 又 想 笑 。',
     ],
-    en: 'My bike is old and falling apart, but last week even that got stolen. Two days later I found it parked downstairs, with a piece of paper on it. The note said, “Your bike is in terrible shape. Riding it made my legs hurt. You can have it back.” When I had read it, I was angry and wanted to laugh at the same time.',
+    en: 'My bike is old and falling apart, but last week it got stolen. Two days later I found it parked downstairs, with a piece of paper on it. The note said, “Your bike is in terrible shape. Riding it made my legs hurt. You can have it back.” When I had read it, I was angry and wanted to laugh at the same time.',
     questions: [
       { type: 'inference', stem: '小偷 为什么 不 要 这 辆 自行车 了 ？', options: ['他 被 警察 抓 了', '车 太 破 了 ， 不 好 骑', '他 又 偷 了 一 辆 新 的'], answer: 1,
         why: 'The note says the bike is so bad his legs hurt.', evidence: ['你的车太破了，骑得我腿疼'] },
@@ -394,4 +395,5 @@ export const shortReads: PassageSrc[] = [
         why: '每年春节才回一次 = only once a year.', evidence: ['每年春节才回一次老家'] },
     ],
   },
+  ...shortReads2,
 ];

@@ -33,7 +33,7 @@ The part after 得 *describes or judges* the action: 他跑得很快 (he runs fa
       ['他/S 写/V *得*/C 很/C 认真 。', 'He writes very carefully.'],
       ['妹妹/S 跳/V *得*/C 很/C 高 。', 'My younger sister jumps high.'],
       ['昨天/T 我/S 睡/V *得*/C 很/C 好 。', 'I slept well last night.'],
-      ['她/S 长@zhang3/V *得*/C 很/C 漂亮 。', "She's grown up very pretty."],
+      ['她/S 长@zhang3/V *得*/C 很/C 漂亮 。', "She's very pretty."],
       ['他/S 考/V *得*/C 不错/C 。', 'He did well in the exam.'],
       ['你们/S 表演/V *得*/C 太/C 好 了 。', 'You performed brilliantly.'],
       ['老师/S 讲/V *得*/C 很/C 清楚 。', 'The teacher explains very clearly.'],

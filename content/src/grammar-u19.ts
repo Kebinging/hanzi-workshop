@@ -196,7 +196,7 @@ Both come before the verb (or at the start of the sentence with a comma). They o
       ['我们/S *根据*/PP 大家 的 意见 改/V 了/ASP 计划/O 。', 'We changed the plan based on everyone’s views.'],
       ['*按照*/PP 中国 的 习惯 ， 春节/T 要/MOD 吃/V 饺子/O 。', 'By Chinese custom, you eat dumplings at Spring Festival.'],
       ['*根据*/PP 这 些 数字 ， 我们/S 可以/MOD 看/V 出来/C 很/O 多 问题 。', 'From these figures we can spot many problems.'],
-      ['请/MOD *按照*/PP 时间 到/V 这儿/O 。', 'Please arrive here on time.'],
+      ['请/MOD *按照*/PP 规定 的 时间 到/V 这儿/O 。', 'Please arrive here at the set time.'],
       ['*根据*/PP 规定 ， 学生/S 不/ADV 能/MOD 在/PP 教室 里 吃/V 东西/O 。', "Under the rules, students can't eat in the classroom."],
       ['他/S *按照*/PP 地图 找/V 到/C 了/ASP 酒店/O 。', 'He found the hotel by following the map.'],
       ['*根据*/PP 调查 ， 居民/S 对/PP 公园 很/ADV 满意/V 。', 'According to the survey, residents are happy with the park.'],
