@@ -26,9 +26,14 @@ export function HomeView({ go }: { go: (r: Route) => void }) {
     <Page>
       <div className="mb-4 flex items-center justify-between gap-3 pt-[env(safe-area-inset-top)]">
         <h1 className="px-1 text-3xl font-bold">Today</h1>
+        <div className="flex shrink-0 gap-2">
+        <button type="button" onClick={() => go('words')} className="press flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-surface text-ink" aria-label="Search words">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.500 4.500" /></svg>
+        </button>
         <button type="button" onClick={() => go('settings')} className="press flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-surface text-ink" aria-label="Settings">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z" /></svg>
         </button>
+        </div>
       </div>
 
       <section aria-label="Today's session" className="relative mb-4 overflow-hidden rounded-[28px] bg-hero p-6 text-white">
@@ -40,7 +45,11 @@ export function HomeView({ go }: { go: (r: Route) => void }) {
             {waiting > 0 ? `New today: up to ${settings.newWordsPerDay} words, ${settings.newGrammarPerDay} grammar` : 'No new items waiting'}
           </p>
           <button type="button" onClick={() => go('session')} className="press mt-6 min-h-14 w-full rounded-2xl bg-white text-lg font-bold text-[#9c1d26]">Start session</button>
-          <button type="button" onClick={() => go('flight')} className="press mt-1 min-h-12 w-full rounded-2xl text-base font-semibold text-white">Long session</button>
+          <div className="mt-2 grid grid-cols-2 gap-2">
+            {([['quick', '5 minutes'], ['flight', 'Long session']] as const).map(([route, label]) => (
+              <button key={route} type="button" onClick={() => go(route)} className="press min-h-12 rounded-2xl bg-white/15 px-2 text-base font-semibold text-white">{label}</button>
+            ))}
+          </div>
         </div>
       </section>
 

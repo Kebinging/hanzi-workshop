@@ -1,5 +1,6 @@
 /** JSON backup / restore (spec 5.6). */
-import { db, type WorkshopDB } from './db';
+import { DAY } from '../srs/fsrs';
+import { db, updateSettings, type WorkshopDB } from './db';
 import type {
   DiagnosticResult, DrillRecord, ErrorLog, FSRSCardState, PeekEvent, ReadingRecord, ReviewLog, SessionRecord, Settings, WeaknessState,
 } from '../state/types';
@@ -184,4 +185,22 @@ export async function deliverBackup(file: BackupFile): Promise<'shared' | 'downl
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 5000);
   return 'downloaded';
+}
+
+/** Due when there is progress to lose and the last backup is missing or older than the reminder period. */
+export function isBackupDue(s: Pick<Settings, 'lastBackupAt' | 'backupReminderDays'>, reviews: number, now: number): boolean {
+  return reviews > 0 && (!s.lastBackupAt || now - s.lastBackupAt > s.backupReminderDays * DAY);
+}
+
+export const BACKUP_DONE = { shared: 'Backup shared.', downloaded: 'Backup downloaded.' } as const;
+
+/**
+ * Create a backup, hand it to the learner and remember when. Call straight from a tap: the share sheet needs
+ * one, and if creating the file outlasts it, deliverBackup falls back to a download.
+ */
+export async function exportBackup(contentVersion: string): Promise<'shared' | 'downloaded' | 'cancelled'> {
+  const file = await createBackup(contentVersion);
+  const how = await deliverBackup(file);
+  if (how !== 'cancelled') await updateSettings({ lastBackupAt: file.exportedAt });
+  return how;
 }

@@ -62,7 +62,8 @@ export function weaknessAt(
   for (const r of reviews) {
     if (r.ts > at || r.rating === 1) continue;
     const d = decay(at - r.ts);
-    for (const code of codesForCard(r.cardId, content)) {
+    // Choosing the right hanzi among similar words is evidence against look-alike trouble.
+    for (const code of r.exerciseKind === 'recall' ? ['ORTHO.LOOKALIKE'] : codesForCard(r.cardId, content)) {
       const w = out.get(code);
       if (w) w.score -= 0.5 * d;
     }

@@ -10,11 +10,12 @@ import { ProgressView } from './ProgressView';
 import { SettingsView } from './SettingsView';
 import { GrammarView } from './GrammarView';
 import { setEffectPrefs, stopSpeaking } from '../ui/effects';
+import { WordsView } from './WordsView';
 import { TabBar, type Tab } from '../ui/kit';
 import { ReaderView, ReadingListView } from './ReadingView';
 
-export type Route = 'home' | 'session' | 'flight' | 'diagnostic' | 'progress' | 'settings' | 'grammar' | 'reading' | `read/${string}`;
-const ROUTES: Route[] = ['home', 'session', 'flight', 'diagnostic', 'progress', 'settings', 'grammar', 'reading'];
+export type Route = 'home' | 'session' | 'quick' | 'flight' | 'words' | 'diagnostic' | 'progress' | 'settings' | 'grammar' | 'reading' | `read/${string}`;
+const ROUTES: Route[] = ['home', 'session', 'quick', 'flight', 'words', 'diagnostic', 'progress', 'settings', 'grammar', 'reading'];
 
 function readHash(): Route {
   const r = location.hash.replace(/^#\/?/, '') as Route;
@@ -66,6 +67,8 @@ export function App() {
   const tabs = (current: Tab, view: ReactNode) => <>{view}<TabBar current={current} onGo={go} /></>;
   switch (route) {
     case 'session': return <SessionView key="normal" mode="normal" onExit={home} />;
+    case 'quick': return <SessionView key="quick" mode="quick" onExit={home} />;
+    case 'words': return <WordsView onBack={home} />;
     case 'flight': return <SessionView key="flight" mode="flight" onExit={home} />;
     case 'diagnostic': return <DiagnosticView onDone={home} />;
     case 'progress': return tabs('progress', <ProgressView />);

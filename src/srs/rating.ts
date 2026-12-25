@@ -15,6 +15,7 @@ export interface LatencyBounds { fastMs: number; slowMs: number }
 export const DEFAULT_LATENCY: Record<ExerciseKind, LatencyBounds> = {
   recognition: { fastMs: 2500, slowMs: 8000 },
   lookalike: { fastMs: 2500, slowMs: 8000 },
+  recall: { fastMs: 3500, slowMs: 11000 },
   cloze: { fastMs: 5000, slowMs: 15000 },
   minimal_pair: { fastMs: 5000, slowMs: 15000 },
   slot_builder: { fastMs: 10000, slowMs: 40000 },

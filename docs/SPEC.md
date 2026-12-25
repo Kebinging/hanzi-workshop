@@ -151,7 +151,7 @@ Implementation: **`ts-fsrs`** (FSRS-5/6 algorithm, MIT licence), pinned version,
 |---|---|---|---|
 | **Lexical** | `word.recog` | Hanzi → meaning, in-context (preferred) or isolated | Cloze (target word blank), passage questions, recognition MCQ |
 | **Lexical** | `char.form` | Distinguish a character from its look-alikes | Look-alike discrimination micro-drill |
-| **Lexical** | `word.produce` *(optional, unlocked per word after `recog.stability ≥ 14d`)* | Meaning/context → select correct Hanzi word from same-POS set | Cloze with look-alike/near-synonym distractors |
+| **Lexical** | `word.recog`, from `stability ≥ 14d` | Every other review turns round: meaning → pick the hanzi from four similar words. Rates the same card, so it adds no reviews. Near-synonyms are never offered against each other (`src/exercises/synonyms.ts`) | Recall MCQ |
 | **Syntactic** | `gram.form` | Assemble the pattern in correct order | Slot Builder, Transformation |
 | **Syntactic** | `gram.use` | Choose the pattern/contrast that fits a context | Minimal-Pair, Cloze (grammar blank) |
 
@@ -201,6 +201,9 @@ Session(start)
 #### 1.5.1 Budgets (Settings, with defaults)
 - New words/day: **12** (incl. bridge words). New grammar points/day: **1** (≤ 2).
 - Hard cap on reviews/session: none; but a **"flight mode" session** option builds a long session (60–120 min) by pre-pulling reviews due in the next 3 days and lowering new-item budget to 0 after 30 minutes.
+- **5-minute session:** the 12 most urgent reviews and up to 2 new words, no new grammar, characters or drills; ends at the next item once 5 minutes of study are up.
+- **"I know this"** on a new word sends it to Review with a check in 5 days. It doesn't use the daily new-word budget, and another new word takes its place.
+- **Paused words** (from word search) are never scheduled and don't count as known; progress is kept.
 - New items are **withheld** when due backlog > 150 or the 7-day Again-rate > 25% (overload protection).
 
 #### 1.5.2 Interleaving rules
@@ -1146,6 +1149,7 @@ Unit map in §2.5: units 25–36, 720 new words, 72 patterns (G5-01 … G5-72), 
 | 2026-11-15 | Public GitHub repo + GitHub Pages for install. |
 | 2026-11-15 | English explanations. Default budgets (12 words + 1 grammar point/day) kept. |
 | 2026-12-25 | Sound effects, vibration and spoken answers added (device voice only, plays after answering, both can be turned off). No points or streaks. |
+| 2026-12-25 | Added: "I know this", 5-minute sessions, word search with pausing, meaning → hanzi reviews, and a backup offer after sessions. Automatic file backup left out: Chrome on Android isn't known to keep file permission between visits. |
 | 2026-11-15 | M1 approved. |
 | 2026-11-15 | M1 shipped; M2 approved. |
 | 2026-11-15 | M2: Slot Builder is tap-only (no drag); one retry after a hinted wrong check. |

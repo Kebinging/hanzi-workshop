@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { getSettings, updateSettings } from '../db/db';
 import {
-  createBackup, deliverBackup, listSnapshots, mergeBackup, restoreBackup, restoreSnapshot, validateBackup,
+  BACKUP_DONE, exportBackup, listSnapshots, mergeBackup, restoreBackup, restoreSnapshot, validateBackup,
   type BackupFile, type BackupSummary,
 } from '../db/backup';
 import { play, useCanSpeak } from '../ui/effects';
@@ -27,12 +27,10 @@ export function SettingsView({ onBack, onRecalibrate }: { onBack: () => void; on
   const set = (patch: Partial<Settings>) => void updateSettings(patch);
 
   const doExport = async () => {
-    const file = await createBackup(content.version);
-    const how = await deliverBackup(file);
-    if (how !== 'cancelled') {
-      await updateSettings({ lastBackupAt: file.exportedAt });
-      setMsg(how === 'shared' ? 'Backup shared.' : 'Backup downloaded.');
-    }
+    try {
+      const how = await exportBackup(content.version);
+      if (how !== 'cancelled') setMsg(BACKUP_DONE[how]);
+    } catch { setMsg('The backup could not be created.'); }
   };
 
   const onPick = async (f: File | undefined) => {

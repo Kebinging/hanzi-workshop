@@ -2,10 +2,15 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { content } from '../content';
 import type { GrammarPattern, VocabItem } from '../content/types';
 import {
-  addTwin, advance, buildCurrent, endSession, logFreePeek, presented, startSession, submitExtra, submitGrammar, submitLookalike, submitRecognition,
+  addTwin, advance, buildCurrent, endSession, logFreePeek, markKnown, presented, startSession, submitExtra, submitGrammar, submitLookalike, submitRecall, submitRecognition,
   type Exercise, type GrammarAttempt, type LiveSession, type Outcome, type PeekRecord,
 } from '../srs/controller';
 import { lookalikeErrorCode, type LookalikeExercise, type RecognitionExercise } from '../exercises/build';
+import { exerciseFor } from '../srs/session';
+import { KNOWN_CHECK_DAYS } from '../srs/known';
+import type { SessionMode } from '../state/types';
+import { BackupPrompt } from './BackupPrompt';
+import { RecallView } from './RecallView';
 import { GrammarExerciseView, Prompt, Verdict, heroSize } from './GrammarExerciseView';
 import { RuleCard, RuleSheet, errorInfo } from '../ui/grammarKit';
 import { PeekSheet, WordDetail, CharBreakdown } from '../ui/PeekSheet';
@@ -15,7 +20,9 @@ import { autoSay, play, stopSpeaking } from '../ui/effects';
 import { Confetti, CountUp } from '../ui/Celebrate';
 import { createStopwatch } from '../lib/stopwatch';
 
-interface Props { mode: 'normal' | 'flight'; onExit: () => void }
+interface Props { mode: SessionMode; onExit: () => void }
+
+const TITLE: Record<SessionMode, string> = { normal: 'Session', quick: '5-minute session', flight: 'Long session' };
 
 type Peek = { word?: VocabItem; name?: { t: string; pinyin?: string; glossEn?: string } } | null;
 
@@ -29,6 +36,7 @@ export function SessionView({ mode, onExit }: Props) {
   const [, force] = useState(0);
   const peeks = useRef<PeekRecord[]>([]);
   const [watch] = useState(() => createStopwatch());
+  const lastClaim = useRef(0);
   const busy = useRef(false);   // an answer is being saved: ignore further taps
   const [error, setError] = useState<unknown>(null);
 
@@ -75,18 +83,34 @@ export function SessionView({ mode, onExit }: Props) {
   const onTap = (t: TokenTap) => {
     if (t.token.kind === 'name') { setPeek({ name: t.token }); return; }
     if (!t.word) return;
-    if (!outcome && ex.kind === 'recognition' && t.word.id === ex.word.id) return; // answer first
+    if (!outcome && (ex.kind === 'recognition' || ex.kind === 'recall') && t.word.id === ex.word.id) return; // answer first
     if (!outcome && !isPresentation) peeks.current.push({ wordId: t.word.id, level: t.level, target: t.token.kind === 'target' });
     else void logFreePeek({ wordId: t.word.id, level: t.level });
     setPeek({ word: t.word });
   };
 
   const next = () => {
+    if (isPresentation && busy.current) return; // "I know this" is being saved
     stopSpeaking();
     if (isPresentation) presented(s);
     else advance(s);
     force((n) => n + 1);
     load(s);
+  };
+
+  /** Skip a new word the learner already knows; it is checked again in a few days. */
+  const knowIt = async () => {
+    // The second half of a double tap would land on the next word.
+    if (busy.current || Date.now() - lastClaim.current < 600) return;
+    lastClaim.current = Date.now();
+    busy.current = true;
+    play('tap');
+    stopSpeaking();
+    try {
+      await markKnown(s, content);
+      force((n) => n + 1);
+      load(s); // also releases `busy`
+    } catch (e) { setError(e ?? new Error('Unknown error')); }
   };
 
   /** Save an answer once, however many times it is tapped. */
@@ -105,6 +129,10 @@ export function SessionView({ mode, onExit }: Props) {
     if (ex.kind !== 'recognition') return;
     await saveAnswer(choice, (latency) => submitRecognition(s, ex, choice, latency, peeks.current));
   };
+  const answerRecall = async (choice: number | 'dk') => {
+    if (ex.kind !== 'recall') return;
+    await saveAnswer(choice, (latency) => submitRecall(s, ex, choice, latency, peeks.current));
+  };
   const answerLookalike = async (choice: number) => {
     if (ex.kind !== 'lookalike') return;
     await saveAnswer(choice, (latency) => (item?.extraKey
@@ -116,7 +144,7 @@ export function SessionView({ mode, onExit }: Props) {
   };
 
   const answerGrammar = async (a: Omit<GrammarAttempt, 'latencyMs'>) => {
-    if (ex.kind === 'recognition' || ex.kind === 'lookalike') return;
+    if (ex.kind === 'recognition' || ex.kind === 'recall' || ex.kind === 'lookalike') return;
     await saveAnswer(0, (latency) => (item?.extraKey
       ? submitExtra(s, ex, content, a)
       : submitGrammar(s, ex, { ...a, latencyMs: latency }, peeks.current)));
@@ -135,7 +163,7 @@ export function SessionView({ mode, onExit }: Props) {
   return (
     <div className="flex min-h-dvh flex-col">
       <TopBar
-        title={mode === 'flight' ? 'Flight session' : 'Session'}
+        title={TITLE[mode]}
         onBack={() => { void endSession(s); onExit(); }}
         right={<span className="pr-3 text-sm font-semibold tabular-nums text-ink-2">{Math.min(s.index + 1, total)}/{total}</span>}
       />
@@ -147,6 +175,8 @@ export function SessionView({ mode, onExit }: Props) {
           ? <Presentation ex={ex} s={s} now={now} onTap={onTap} />
           : ex.kind === 'recognition'
             ? <Recognition ex={ex} s={s} now={now} outcome={outcome} onAnswer={answerRecognition} onTap={onTap} />
+            : ex.kind === 'recall'
+              ? <RecallView ex={ex} s={s} now={now} outcome={outcome} onAnswer={answerRecall} onTap={onTap} />
             : ex.kind === 'lookalike'
               ? <Lookalike ex={ex} outcome={outcome} onAnswer={answerLookalike} />
               : <GrammarExerciseView key={`${s.index}:${ex.instanceId}`} ex={ex} cards={s.cards} pool={s.pool} now={now}
@@ -155,7 +185,12 @@ export function SessionView({ mode, onExit }: Props) {
       {(isPresentation || outcome) && (
         <div role="region" aria-label="Next" className="chrome chrome-bottom fixed inset-x-0 bottom-0 z-10 px-4 pb-[calc(1rem+env(safe-area-inset-bottom))] pt-4">
           <div className="mx-auto max-w-xl">
-            {canTwin ? (
+            {isPresentation && ex.kind === 'recognition' ? (
+              <div className="grid grid-cols-2 gap-2">
+                <Button variant="secondary" onClick={() => void knowIt()}>I know this</Button>
+                <Button onClick={next}>Got it</Button>
+              </div>
+            ) : canTwin ? (
               <div className="grid grid-cols-2 gap-2">
                 <Button variant="secondary" onClick={tryTwin}>Try a twin</Button>
                 <Button onClick={next}>Continue</Button>
@@ -179,6 +214,7 @@ export function SessionView({ mode, onExit }: Props) {
 function spokenAnswer(ex: Exercise | null): string {
   switch (ex?.kind) {
     case 'recognition':
+    case 'recall':
     case 'lookalike': return ex.word.hanzi;
     case 'slot':
     case 'transform': return ex.sentence.tokens.map((t) => t.t).join('');
@@ -220,7 +256,7 @@ function Presentation({ ex, s, now, onTap }: { ex: Exercise; s: LiveSession; now
     );
   }
   if (ex.kind !== 'recognition') {
-    if (ex.kind === 'judgement') return null;
+    if (ex.kind === 'judgement' || ex.kind === 'recall') return null;
     return (
       <div className="space-y-3">
         <Pill tone="accent">New grammar point</Pill>
@@ -330,12 +366,18 @@ function Lookalike({ ex, outcome, onAnswer }: {
 function Summary({ s, onExit }: { s: LiveSession; onExit: () => void }) {
   const { reviewed, correct, introduced, again } = s.stats;
   useEffect(() => { if (reviewed > 0) play('finish'); }, [reviewed]);
+  const claimed = [...new Set(s.claimed)];
+  const [stillDue] = useState(() => {
+    if (s.mode !== 'quick') return 0;
+    const now = Date.now();
+    return [...s.cards.values()].filter((c) => !c.suspended && c.state !== 0 && c.due <= now && exerciseFor(c)).length;
+  });
   const uniq = (xs: string[]) => [...new Set(xs)].map((x) => content.vocabById.get(x)?.hanzi ?? x);
   return (
     <div className="flex min-h-dvh flex-col">
       <TopBar title="Session complete" onBack={onExit} />
       <Page>
-        {reviewed === 0 ? (
+        {reviewed === 0 && claimed.length === 0 ? (
           <Card>
             <p className="text-xl font-semibold">Nothing is due right now.</p>
             {s.plan.withheldReason && <p className="mt-2 text-base text-ink-2">{s.plan.withheldReason}</p>}
@@ -343,17 +385,25 @@ function Summary({ s, onExit }: { s: LiveSession; onExit: () => void }) {
           </Card>
         ) : (
           <div className="space-y-4">
-            <Confetti />
-            <div className="grid grid-cols-3 gap-2 text-center">
+            {reviewed > 0 && <Confetti />}
+            {reviewed > 0 && <div className="grid grid-cols-3 gap-2 text-center">
               <Card className="!px-2"><div className="text-3xl font-semibold tabular-nums"><CountUp value={reviewed} /></div><div className="text-sm text-ink-2">answers</div></Card>
               <Card className="!px-2"><div className="text-3xl font-semibold tabular-nums"><CountUp value={Math.round((correct / reviewed) * 100)} suffix="%" /></div><div className="text-sm text-ink-2">recalled</div></Card>
               <Card className="!px-2"><div className="text-3xl font-semibold tabular-nums"><CountUp value={introduced} /></div><div className="text-sm text-ink-2">new items</div></Card>
-            </div>
+            </div>}
+            {stillDue > 0 && <p className="px-1 text-base text-ink-2">{stillDue} more review{stillDue === 1 ? ' is' : 's are'} ready whenever you want {stillDue === 1 ? 'it' : 'them'}.</p>}
             {s.plan.withheldReason && <div className="rounded-3xl bg-warn-soft p-5 text-warn">{s.plan.withheldReason}</div>}
             {s.strengthened.length > 0 && (
               <Card>
                 <h2 className="mb-2 text-base font-semibold text-good">Got stronger</h2>
                 <p className="han text-2xl leading-relaxed">{uniq(s.strengthened).join('　')}</p>
+              </Card>
+            )}
+            {claimed.length > 0 && (
+              <Card>
+                <h2 className="mb-1 text-base font-semibold">Skipped: you know these</h2>
+                <p className="mb-2 text-sm text-ink-2">I’ll check them again in {KNOWN_CHECK_DAYS} days.</p>
+                <p lang="zh-CN" className="han text-2xl leading-relaxed">{claimed.join('　')}</p>
               </Card>
             )}
             {again > 0 && (
@@ -364,6 +414,7 @@ function Summary({ s, onExit }: { s: LiveSession; onExit: () => void }) {
             )}
           </div>
         )}
+        <div className="mt-4"><BackupPrompt /></div>
         <Button className="mt-6 w-full" onClick={onExit}>Done</Button>
       </Page>
     </div>

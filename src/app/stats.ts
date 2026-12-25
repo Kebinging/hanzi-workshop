@@ -68,8 +68,8 @@ export function computeStats(allCards: FSRSCardState[], reviews: ReviewLog[], c:
     grammarMastered,
     grammarTarget: c.bundle.grammar.filter((g) => g.hsk <= level).length,
     dueNow: cards.filter((x) => !x.suspended && x.state !== 0 && x.due <= now && exerciseFor(x)).length,
-    newWaiting: cards.filter((x) => x.state === 0 && exerciseFor(x) && x.origin !== 'bridge').length,
-    bridgeWaiting: cards.filter((x) => x.state === 0 && exerciseFor(x) && x.origin === 'bridge').length,
+    newWaiting: cards.filter((x) => !x.suspended && x.state === 0 && exerciseFor(x) && x.origin !== 'bridge').length,
+    bridgeWaiting: cards.filter((x) => !x.suspended && x.state === 0 && exerciseFor(x) && x.origin === 'bridge').length,
     retention30d: { lexical: ret('lexical'), syntactic: ret('syntactic') },
     unitProgress,
   };

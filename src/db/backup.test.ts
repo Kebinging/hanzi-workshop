@@ -1,7 +1,7 @@
 import 'fake-indexeddb/auto';
 import { describe, expect, it } from 'vitest';
 import { WorkshopDB } from './db';
-import { createBackup, restoreBackup, validateBackup } from './backup';
+import { createBackup, isBackupDue, restoreBackup, validateBackup } from './backup';
 import { newCard, seededReviewCard } from '../srs/fsrs';
 
 const NOW = Date.UTC(2026, 10, 15, 10);
@@ -68,5 +68,18 @@ describe('merge and undo (spec 5.6)', () => {
     const [snap] = await listSnapshots(d);
     await restoreSnapshot(snap.id, d, NOW + 2);
     expect((await d.cards.toArray()).map((c) => c.itemId)).toEqual(['w_keep']);
+  });
+});
+
+describe('isBackupDue', () => {
+  const DAY = 86_400_000;
+  const s = (lastBackupAt?: number) => ({ lastBackupAt, backupReminderDays: 7 });
+  it('is due when never backed up or older than the reminder period', () => {
+    expect(isBackupDue(s(), 1, NOW)).toBe(true);
+    expect(isBackupDue(s(NOW - 8 * DAY), 1, NOW)).toBe(true);
+  });
+  it('is not due when recent, or when there is nothing to lose', () => {
+    expect(isBackupDue(s(NOW - 6 * DAY), 1, NOW)).toBe(false);
+    expect(isBackupDue(s(), 0, NOW)).toBe(false);
   });
 });

@@ -5,7 +5,7 @@ export type Facet = 'word.recog' | 'word.produce' | 'char.form' | 'gram.form' | 
 export type Rating = 1 | 2 | 3 | 4; // Again, Hard, Good, Easy
 export type CardStateCode = 0 | 1 | 2 | 3; // New, Learning, Review, Relearning
 export type ExerciseKind =
-  | 'slot_builder' | 'minimal_pair' | 'transform' | 'cloze' | 'reading' | 'recognition' | 'lookalike';
+  | 'slot_builder' | 'minimal_pair' | 'transform' | 'cloze' | 'reading' | 'recognition' | 'lookalike' | 'recall';
 export type DisplayLevel = 'L0_FULL' | 'L1_PINYIN' | 'L2_BARE';
 
 export interface FSRSCardState {
@@ -99,11 +99,14 @@ export interface Settings {
   speech: boolean;       // say answers aloud with the device's own voice
 }
 
+/** quick = about five minutes; flight = a long one. */
+export type SessionMode = 'normal' | 'quick' | 'flight';
+
 export interface SessionRecord {
   id?: number;
   startedAt: number;
   endedAt?: number;
-  mode: 'normal' | 'flight';
+  mode: SessionMode;
   reviewed: number;
   introduced: number;
   again: number;

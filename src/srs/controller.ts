@@ -1,20 +1,26 @@
 /** Session runtime: glues the pure planner/builders to Dexie. */
-import type { Content } from '../content';
-import type { DisplayLevel, ErrorLog, ExerciseKind, FSRSCardState, PeekEvent, Rating, Settings } from '../state/types';
+import { content as bundled, type Content } from '../content';
+import type { DisplayLevel, ErrorLog, ExerciseKind, FSRSCardState, PeekEvent, Rating, SessionMode, Settings } from '../state/types';
 import { db, getSettings, type WorkshopDB } from '../db/db';
 import { buildExposurePool } from '../gate/pool';
 import { rng } from '../lib/rng';
 import { DAY, review } from './fsrs';
+import { claimKnown } from './known';
 import { adaptiveBounds, rateAttempt, type LatencyBounds } from './rating';
-import { missingCards, planSession, requeueOffset, unlockedUnits, type QueueItem, type SessionPlan } from './session';
+import { missingCards, planSession, replacementWord, requeueOffset, unlockedUnits, type QueueItem, type SessionPlan } from './session';
 import {
   buildLookalike, buildRecognition, lookalikeErrorCode, type LookalikeExercise, type RecognitionExercise,
 } from '../exercises/build';
+import { buildRecall, shouldRecall, type RecallExercise } from '../exercises/recall';
 import { buildGrammar, grammarPlayable, hasUseItems, type GrammarExercise } from '../exercises/grammar';
 import { buildDrill, buildTwin } from '../errors/drill';
 import { drillRelief, triggeredCodes, weaknessAt, TWIN_RELIEF } from '../errors/weakness';
 
-export type Exercise = RecognitionExercise | LookalikeExercise | GrammarExercise;
+export type Exercise = RecognitionExercise | RecallExercise | LookalikeExercise | GrammarExercise;
+
+export const QUICK_MS = 5 * 60_000;
+/** The most one item can add to a quick session's clock, so time away from the app doesn't end it. */
+const MAX_ITEM_MS = 60_000;
 
 /** Exercise kind recorded in review logs / latency bounds for each exercise. */
 export function kindOf(ex: Exercise): ExerciseKind {
@@ -28,7 +34,7 @@ export function kindOf(ex: Exercise): ExerciseKind {
 
 export interface LiveSession {
   sessionId: number;
-  mode: 'normal' | 'flight';
+  mode: SessionMode;
   startedAt: number;
   plan: SessionPlan;
   queue: QueueItem[];
@@ -40,6 +46,12 @@ export interface LiveSession {
   stats: { reviewed: number; introduced: number; again: number; correct: number };
   strengthened: string[];
   weakened: string[];
+  /** Words skipped with "I already know this". */
+  claimed: string[];
+  claiming: boolean;
+  /** Quick mode's study clock: time so far, and when the last item was shown. */
+  activeMs: number;
+  shownAt?: number;
   /** Prebuilt drill / twin exercises keyed by QueueItem.extraKey. */
   extras: Map<string, Exercise>;
   drillScores: Map<string, { correct: number; total: number }>;
@@ -69,7 +81,7 @@ export async function ensureCards(content: Content, now = Date.now(), d: Worksho
   return created.length;
 }
 
-export async function startSession(content: Content, mode: 'normal' | 'flight', now = Date.now(), d: WorkshopDB = db): Promise<LiveSession> {
+export async function startSession(content: Content, mode: SessionMode, now = Date.now(), d: WorkshopDB = db): Promise<LiveSession> {
   const settings = await getSettings(d);
   // Cards for retired content stay stored but are never scheduled.
   let cards = (await d.cards.toArray()).filter((c) => content.hasCardItem(c));
@@ -117,16 +129,17 @@ export async function startSession(content: Content, mode: 'normal' | 'flight', 
     cards = cards.map((c) => m.get(c.id) ?? c);
   }
   const bounds: LiveSession['bounds'] = {};
-  for (const kind of ['recognition', 'lookalike', 'slot_builder', 'transform', 'minimal_pair', 'cloze'] as const) {
+  for (const kind of ['recognition', 'recall', 'lookalike', 'slot_builder', 'transform', 'minimal_pair', 'cloze'] as const) {
     const recent = week.filter((r) => r.exerciseKind === kind).slice(-50).map((r) => r.latencyMs);
     bounds[kind] = adaptiveBounds(kind, recent);
   }
-  // Remedial micro-drills (spec 4.4): up to 2 triggered error codes, 5 items each, at the start.
+  // Remedial micro-drills (spec 4.4): up to 2 triggered error codes, 5 items each, at the start (not in quick sessions).
   const cardMap = new Map(cards.map((c) => [c.id, c]));
   const [errorsAll, reviewsAll, drillsAll] = await Promise.all([d.errors.toArray(), d.reviews.toArray(), d.drills.toArray()]);
   const extras = new Map<string, Exercise>();
   const drillItems: QueueItem[] = [];
-  for (const w of triggeredCodes(weaknessAt(errorsAll, reviewsAll, drillsAll, content, now), drillsAll, now)) {
+  const triggered = mode === 'quick' ? [] : triggeredCodes(weaknessAt(errorsAll, reviewsAll, drillsAll, content, now), drillsAll, now);
+  for (const w of triggered) {
     const avoid = new Set(errorsAll.filter((e) => e.codes.includes(w.code)).map((e) => e.instanceId));
     const exs = buildDrill(w.code, w.itemIds, avoid, content, pool, cardMap, rng(`drill:${w.code}:${now}`), now);
     if (exs.length < 3) continue;
@@ -145,6 +158,7 @@ export async function startSession(content: Content, mode: 'normal' | 'flight', 
     sessionId, mode, startedAt: now, plan, queue: [...drillItems, ...plan.items], index: 0, pool,
     cards: cardMap, settings, bounds,
     stats: { reviewed: 0, introduced: 0, again: 0, correct: 0 }, strengthened: [], weakened: [],
+    claimed: [], claiming: false, activeMs: 0,
     extras, drillScores: new Map(), twinSeq: 0,
   };
 }
@@ -154,7 +168,12 @@ export function currentItem(s: LiveSession): QueueItem | undefined {
 }
 
 /** Build the exercise for the current queue item, skipping items that can't be built. */
-export function buildCurrent(s: LiveSession, content: Content): Exercise | null {
+export function buildCurrent(s: LiveSession, content: Content, now = Date.now()): Exercise | null {
+  if (s.mode === 'quick') {
+    if (s.shownAt !== undefined) s.activeMs += Math.min(MAX_ITEM_MS, Math.max(0, now - s.shownAt));
+    s.shownAt = now;
+    if (s.activeMs >= QUICK_MS) s.index = s.queue.length;
+  }
   while (s.index < s.queue.length) {
     const item = s.queue[s.index];
     if (item.extraKey) {
@@ -168,6 +187,10 @@ export function buildCurrent(s: LiveSession, content: Content): Exercise | null 
     if (item.mode === 'new' && s.mode === 'flight' && Date.now() - s.startedAt > 30 * 60_000) { s.index++; continue; }
     const r = rng(`${item.cardId}:${card?.reps ?? 0}:${s.index}`);
     if (card) {
+      if (item.exercise === 'recognition' && item.mode === 'review' && shouldRecall(card)) {
+        const recall = buildRecall(card, content, s.pool, r);
+        if (recall) return recall;
+      }
       if (item.exercise === 'recognition') return buildRecognition(card, content, s.pool, item.mode === 'new' || card.state === 0, r);
       if (item.exercise === 'grammar') {
         const g = buildGrammar(card, content, s.pool, r);
@@ -187,6 +210,34 @@ export function presented(s: LiveSession): void {
   const item = s.queue[s.index];
   s.queue.splice(Math.min(s.queue.length, s.index + 4), 0, { ...item, mode: 'review' });
   s.index++;
+}
+
+/**
+ * "I already know this" on a new word: straight to Review with an early check, and another new word takes its place.
+ * Does nothing unless a new word is on screen; a word that was reviewed meanwhile keeps its progress.
+ */
+export async function markKnown(s: LiveSession, content: Content, now = Date.now(), d: WorkshopDB = db): Promise<void> {
+  const item = s.queue[s.index];
+  if (s.claiming || item?.mode !== 'new' || item.exercise !== 'recognition') return;
+  s.claiming = true;
+  try {
+    const wordId = item.cardId.slice(item.cardId.indexOf(':') + 1);
+    const card = await d.transaction('rw', d.cards, async () => {
+      const stored = (await d.cards.get(item.cardId)) ?? s.cards.get(item.cardId);
+      if (stored && stored.state !== 0) return stored;
+      const next = claimKnown(wordId, stored, now);
+      await d.cards.put(next);
+      return next;
+    });
+    s.cards.set(card.id, card);
+    s.pool.add(wordId);
+    s.claimed.push(content.vocabById.get(wordId)?.hanzi ?? wordId);
+    const extra = replacementWord(card, s.cards.values(), new Set(s.queue.map((q) => q.cardId)));
+    if (extra) s.queue.push({ cardId: extra.id, mode: 'new', exercise: 'recognition' });
+    s.index++;
+  } finally {
+    s.claiming = false;
+  }
 }
 
 async function applyRating(
@@ -238,6 +289,42 @@ export async function submitRecognition(
     }, now, d);
   }
   await applyRating(s, card, rating, now, 'recognition', ex.instanceId, latencyMs, peeks.length, d);
+  (rating === 1 ? s.weakened : s.strengthened).push(ex.word.hanzi);
+  await handlePeeks(s, peeks, now, d);
+  return { correct, rating, codes };
+}
+
+/** Two words that share a character, or have characters from the same look-alike set. */
+function looksAlike(a: string[], b: string[], content: Content): boolean {
+  return a.some((c) => b.includes(c) || content.confusableSetOf(c)?.chars.some((x) => x !== c && b.includes(x)));
+}
+
+/** Meaning -> hanzi. Tests the same word card as recognition, so it adds no extra reviews. */
+export async function submitRecall(
+  s: LiveSession, ex: RecallExercise, choice: number | 'dk', latencyMs: number, peeks: PeekRecord[],
+  now = Date.now(), d: WorkshopDB = db, content: Content = bundled,
+): Promise<Outcome> {
+  const card = s.cards.get(ex.cardId)!;
+  const correct = choice !== 'dk' && choice === ex.answer;
+  const rating = rateAttempt(
+    { correct, dontKnow: choice === 'dk', latencyMs, reps: card.reps }, s.bounds.recall ?? adaptiveBounds('recall', []),
+  );
+  const codes: string[] = [];
+  if (!correct) {
+    const picked = choice === 'dk' ? undefined : ex.options[choice];
+    const alike = !!picked && looksAlike(ex.word.chars, picked.chars, content);
+    codes.push(!picked ? 'META.DONT_KNOW' : alike ? 'ORTHO.LOOKALIKE' : 'LEX.MEANING');
+    // The characters that differ let a look-alike drill target them.
+    const differing = alike ? [
+      ...ex.word.chars.filter((c) => !picked.chars.includes(c)), ...picked.chars.filter((c) => !ex.word.chars.includes(c)),
+    ] : [];
+    await logError({
+      attemptId: `${s.sessionId}:${s.index}`, exerciseKind: 'recall', instanceId: ex.instanceId, codes,
+      itemIds: [ex.word.id, ...(picked ? [picked.id] : []), ...new Set(differing)],
+      learnerAnswer: picked?.hanzi ?? "I don't know", expected: ex.word.hanzi,
+    }, now, d);
+  }
+  await applyRating(s, card, rating, now, 'recall', ex.instanceId, latencyMs, peeks.length, d);
   (rating === 1 ? s.weakened : s.strengthened).push(ex.word.hanzi);
   await handlePeeks(s, peeks, now, d);
   return { correct, rating, codes };

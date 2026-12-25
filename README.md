@@ -4,6 +4,14 @@ A personal, fully offline PWA for learning Mandarin from HSK 3 onward — readin
 
 The full design lives in [docs/SPEC.md](docs/SPEC.md).
 
+## Everyday features
+
+- **5 minutes** or **Long session** next to the normal session
+- **I know this** on new words, to skip what you already know (checked again after 5 days)
+- **Word search** by hanzi, pinyin or English, with examples, audio and pausing
+- Well-known words are also tested from meaning to hanzi
+- A one-tap backup offer after a session when the last backup is over a week old
+
 ## Status — Milestone 6
 
 - The HSK 5 course: the last 12 units (shown as *HSK 5 · Unit 1–12*), 720 new words and about 295 new characters on top of HSK 1–4 — the syllabus now runs from HSK 3 to the end of HSK 5

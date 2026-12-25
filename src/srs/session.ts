@@ -1,6 +1,6 @@
 /** Session planning (spec 1.5). Pure functions over card state. */
 import type { Content } from '../content';
-import type { FSRSCardState, Settings } from '../state/types';
+import type { FSRSCardState, SessionMode, Settings } from '../state/types';
 import { DAY, newCard, retrievability } from './fsrs';
 
 export type ExerciseFor = 'recognition' | 'lookalike' | 'grammar';
@@ -30,7 +30,7 @@ export interface PlanInput {
   settings: Settings;
   introducedToday: { words: number; chars: number; grammar: number; bridgeGrammar: number; grammarUse: number };
   againRate7d: number;
-  mode: 'normal' | 'flight';
+  mode: SessionMode;
   content: Content;
   /** Whether a card has a gated exercise available now (defaults to true). */
   playable?: (c: FSRSCardState) => boolean;
@@ -42,7 +42,9 @@ export const MAX_BRIDGE_GRAMMAR_PER_DAY = 1;
 export const MAX_NEW_USE_PER_DAY = 2;
 const OVERLOAD_DUE = 150;
 const OVERLOAD_AGAIN = 0.25;
-const REVIEW_CAP = { normal: 100, flight: 400 };
+const REVIEW_CAP: Record<SessionMode, number> = { quick: 12, normal: 100, flight: 400 };
+/** A quick session brings in at most two new words, and no new grammar or characters. */
+export const QUICK_NEW_WORDS = 2;
 
 export function exerciseFor(c: FSRSCardState): ExerciseFor | null {
   if (c.facet === 'word.recog') return 'recognition';
@@ -84,6 +86,7 @@ export function planSession(p: PlanInput): SessionPlan {
     const isNew = (c: FSRSCardState) => c.state === 0 && !c.suspended;
     // Words: bridge first (max 8), then curriculum.
     let budget = Math.max(0, settings.newWordsPerDay - p.introducedToday.words);
+    if (mode === 'quick') budget = Math.min(budget, QUICK_NEW_WORDS);
     const newWords = cards.filter((c) => isNew(c) && c.facet === 'word.recog');
     const byPriority = (a: FSRSCardState, b: FSRSCardState) => (b.priority ?? 0) - (a.priority ?? 0);
     const bridge = newWords.filter((c) => c.origin === 'bridge').sort(byPriority);
@@ -92,6 +95,10 @@ export function planSession(p: PlanInput): SessionPlan {
     budget -= bridgeTake.length;
     for (const c of [...bridgeTake, ...curriculum.slice(0, budget)]) fresh.push({ cardId: c.id, mode: 'new', exercise: 'recognition' });
 
+  }
+  if (!withheldReason && mode !== 'quick') {
+    const isNew = (c: FSRSCardState) => c.state === 0 && !c.suspended;
+    const byPriority = (a: FSRSCardState, b: FSRSCardState) => (b.priority ?? 0) - (a.priority ?? 0);
     // Look-alike characters.
     const charBudget = Math.max(0, MAX_NEW_CHARS_PER_DAY - p.introducedToday.chars);
     for (const c of cards.filter((x) => isNew(x) && x.facet === 'char.form').slice(0, charBudget)) {
@@ -128,6 +135,18 @@ export function planSession(p: PlanInput): SessionPlan {
     withheldReason,
     deferred,
   };
+}
+
+/**
+ * The new word that takes the place of one the learner already knows, so skipping doesn't shorten the lesson.
+ * A foundation gap may be replaced by another; a course word only by a course word (keeps the daily bridge cap).
+ */
+export function replacementWord(claimed: FSRSCardState, cards: Iterable<FSRSCardState>, queued: ReadonlySet<string>): FSRSCardState | undefined {
+  const free = [...cards]
+    .filter((c) => c.facet === 'word.recog' && c.state === 0 && !c.suspended && c.id !== claimed.id && !queued.has(c.id))
+    .sort((a, b) => (b.priority ?? 0) - (a.priority ?? 0));
+  const course = free.find((c) => c.origin !== 'bridge');
+  return claimed.origin === 'bridge' ? free.find((c) => c.origin === 'bridge') ?? course : course;
 }
 
 /** One new item after every `every` reviews; leftovers appended. */
