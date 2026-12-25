@@ -99,15 +99,21 @@ export async function restoreBackup(file: BackupFile, d: WorkshopDB = db, now = 
   });
 }
 
+/** Placed in Review without ever being answered (calibration, skipping it, or "I know this"). */
+const isGuess = (c: FSRSCardState) => c.state === 2 && c.introducedAt === undefined && c.reps <= 1;
+
 /**
- * Pure merge of two table sets (spec 5.6): per card keep the one reviewed most recently;
+ * Pure merge of two table sets (spec 5.6): per card keep the one reviewed most recently, except that real
+ * answers always beat a guess, so restoring after skipping calibration can't lose progress;
  * logs are unioned by their natural key; the current device's settings are kept.
  */
 export function mergeTables(current: BackupTables, incoming: BackupTables): BackupTables {
   const cards = new Map(current.cards.map((c) => [c.id, c]));
   for (const c of incoming.cards) {
     const mine = cards.get(c.id);
-    if (!mine || (c.last_review ?? 0) > (mine.last_review ?? 0)) cards.set(c.id, c);
+    const answered = (x: FSRSCardState) => x.state !== 0 && !isGuess(x);
+    const better = !mine || (answered(c) !== answered(mine) ? answered(c) : (c.last_review ?? 0) > (mine.last_review ?? 0));
+    if (better) cards.set(c.id, c);
   }
   const union = <T extends { id?: number }>(a: T[], b: T[], key: (x: T) => string): T[] => {
     const seen = new Set(a.map(key));

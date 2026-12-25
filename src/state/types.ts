@@ -82,6 +82,8 @@ export interface DiagnosticResult {
   grammarClusters: Record<string, 'known' | 'weak'>;
   knownWords: number;
   bridgeWords: number;
+  /** Calibration was skipped: HSK 1–2 is taken as known, not measured. */
+  skipped?: boolean;
 }
 
 export interface Settings {

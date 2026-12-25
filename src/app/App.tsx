@@ -27,7 +27,10 @@ function readHash(): Route {
 export function App() {
   const [route, setRoute] = useState<Route>(readHash);
   const settings = useLiveQuery(() => getSettings(), []);
-  const needsCalibration = useLiveQuery(async () => (await db.diagnostic.count()) === 0 && (await db.cards.count()) === 0, []);
+  const isEmpty = useLiveQuery(async () => (await db.diagnostic.count()) === 0 && (await db.cards.count()) === 0, []);
+  // Calibration has just saved its result; the query above catches up a moment later and must not send the learner back.
+  const [calibrated, setCalibrated] = useState(false);
+  const needsCalibration = isEmpty && !calibrated;
 
   useEffect(() => {
     const onHash = () => setRoute(readHash());
@@ -72,7 +75,7 @@ export function App() {
     case 'words': return <WordsView onBack={home} />;
     case 'listen': return <ListeningView onExit={home} />;
     case 'flight': return <SessionView key="flight" mode="flight" onExit={home} />;
-    case 'diagnostic': return <DiagnosticView onDone={home} />;
+    case 'diagnostic': return <DiagnosticView onDone={() => { setCalibrated(true); home(); }} />;
     case 'progress': return tabs('progress', <ProgressView />);
     case 'settings': return <SettingsView onBack={home} onRecalibrate={() => go('diagnostic')} />;
     case 'grammar': return tabs('grammar', <GrammarView />);

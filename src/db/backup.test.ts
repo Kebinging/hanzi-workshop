@@ -83,3 +83,15 @@ describe('isBackupDue', () => {
     expect(isBackupDue(s(), 0, NOW)).toBe(false);
   });
 });
+
+describe('restoring after skipping calibration', () => {
+  it('keeps real answers over a newer guess, whichever side they are on', async () => {
+    const { mergeTables } = await import('./backup');
+    const d = new WorkshopDB('test-merge-guess');
+    const empty = (await createBackup('v', d, NOW)).tables;
+    const real = { ...seededReviewCard('word.recog', 'w', 'diagnostic', NOW - 9 * 86_400_000, 40, 50), reps: 6, introducedAt: NOW - 90 * 86_400_000 };
+    const guess = seededReviewCard('word.recog', 'w', 'diagnostic', NOW, 15, 10);
+    expect(mergeTables({ ...empty, cards: [guess] }, { ...empty, cards: [real] }).cards).toEqual([real]);
+    expect(mergeTables({ ...empty, cards: [real] }, { ...empty, cards: [guess] }).cards).toEqual([real]);
+  });
+});

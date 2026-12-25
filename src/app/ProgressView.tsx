@@ -86,7 +86,7 @@ export function ProgressView() {
           {diag && (
             <Card>
               <h2 className="mb-1 text-lg font-semibold">Calibration</h2>
-              <p className="text-base text-ink-2">{new Date(diag.ts).toLocaleDateString()}: {diag.knownWords} known, {diag.bridgeWords} foundation gaps.</p>
+              <p className="text-base text-ink-2">{new Date(diag.ts).toLocaleDateString()}: {diag.skipped ? 'skipped, so HSK 1–2 counts as known. You can run it any time in Settings.' : `${diag.knownWords} known, ${diag.bridgeWords} foundation gaps.`}</p>
             </Card>
           )}
         </div>

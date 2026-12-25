@@ -254,3 +254,21 @@ export function seedsFromDiagnostic(s: DiagState, content: Content, now: number)
     result: { id: 'latest', ts: now, bandOutcomes: outcomes, grammarClusters, knownWords: known, bridgeWords: bridge },
   };
 }
+
+/**
+ * Skipping calibration: the course assumes HSK 1–2, so all of it counts as known. First checks are spread over
+ * a month and come sooner than after a real calibration, so words that aren't known surface as reviews.
+ */
+export function seedsForSkip(content: Content, now: number): DiagnosticSeeds {
+  const r = rng(`skip:${now}`);
+  const seed = (facet: 'word.recog' | 'gram.form', id: string) =>
+    seededReviewCard(facet, id, 'diagnostic', now, 15, randInt(3, 30, r));
+  return {
+    cards: [...content.foundation.map((w) => seed('word.recog', w.id)), ...content.clusters.map((c) => seed('gram.form', c.id))],
+    result: {
+      id: 'latest', ts: now, skipped: true, knownWords: content.foundation.length, bridgeWords: 0,
+      bandOutcomes: Object.fromEntries(Array.from({ length: BANDS }, (_, i) => [i + 1, 'assumed' as const])),
+      grammarClusters: Object.fromEntries(content.clusters.map((c) => [c.id, 'known' as const])),
+    },
+  };
+}
