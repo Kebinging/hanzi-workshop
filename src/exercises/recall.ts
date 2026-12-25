@@ -39,13 +39,25 @@ export function recallPrompt(word: VocabItem): string {
 const FILLER = new Set(['the', 'and', 'for', 'with', 'not', 'one', 'someone', 'something', 'sb', 'sth', 'very', 'more', 'out', 'from', 'into', 'that', 'this', 'up', 'be', 'to', 'of', 'in', 'on', 'at', 'a', 'an', 'it', 'as', 'or', 'by', 'off', 'is']);
 const keywords = (gloss: string) => meaningsOf(gloss).flatMap((m) => m.split(/[^a-z']+/)).filter((w) => w.length > 1 && !FILLER.has(w));
 
+/** A word's meanings and key words, worked out once: every question compares its word with all the known ones. */
+const senseCache = new WeakMap<VocabItem, { meanings: Set<string>; words: Set<string> }>();
+function sensesOf(w: VocabItem) {
+  let c = senseCache.get(w);
+  if (!c) {
+    const glosses = w.senses.map((s) => s.gloss);
+    c = { meanings: new Set(glosses.flatMap(meaningsOf)), words: new Set(glosses.flatMap(keywords)) };
+    senseCache.set(w, c);
+  }
+  return c;
+}
+const overlap = (a: Set<string>, b: Set<string>) => { for (const x of a) if (b.has(x)) return true; return false; };
+
 /** Could `other` also be a right answer? Any shared meaning or key word counts, so near-synonyms are kept out. */
 export function couldAlsoFit(word: VocabItem, other: VocabItem): boolean {
   if (areSynonyms(word.id, other.id)) return true;
-  const glosses = (w: VocabItem) => w.senses.map((s) => s.gloss);
-  const meanings = new Set(glosses(word).flatMap(meaningsOf));
-  const words = new Set(glosses(word).flatMap(keywords));
-  return glosses(other).some((g) => meaningsOf(g).some((m) => meanings.has(m)) || keywords(g).some((k) => words.has(k)));
+  const a = sensesOf(word);
+  const b = sensesOf(other);
+  return overlap(a.meanings, b.meanings) || overlap(a.words, b.words);
 }
 
 /** The word appears once, whole, and none of its characters show up elsewhere in the sentence. */
