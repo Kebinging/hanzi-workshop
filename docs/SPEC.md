@@ -1151,6 +1151,7 @@ Unit map in §2.5: units 25–36, 720 new words, 72 patterns (G5-01 … G5-72), 
 | 2026-11-15 | Public GitHub repo + GitHub Pages for install. |
 | 2026-11-15 | English explanations. Default budgets (12 words + 1 grammar point/day) kept. |
 | 2026-12-25 | Sound effects, vibration and spoken answers added (device voice only, plays after answering, both can be turned off). No points or streaks. |
+| 2026-12-26 | Added: help for stubborn words. After a miss on a word missed on 3+ different days in the last 60, the answer card shows the word it is usually confused with, an example, and a switch to put it off for 2 weeks (only the due date moves). It appears after the miss, never before the question, so it can't inflate a rating. Calibration can be skipped (HSK 1–2 is taken as known). |
 | 2026-12-25 | Added: "I know this", 5-minute sessions, word search with pausing, meaning → hanzi reviews, and a backup offer after sessions. Automatic file backup left out: Chrome on Android isn't known to keep file permission between visits. |
 | 2026-12-25 | Added: short reads, Listening (device voice, writes no ratings: hearing is a different skill from reading), and word reviews inside a sentence. |
 | 2026-11-15 | M1 approved. |

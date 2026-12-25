@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import type { LiveSession, Outcome } from '../srs/controller';
 import { blankSentence, recallPrompt, type RecallExercise } from '../exercises/recall';
 import { PinyinText, SentenceView, type TokenTap } from '../ui/Hanzi';
@@ -6,9 +7,9 @@ import { Button, Card, OptionButton, Pill } from '../ui/kit';
 import { Prompt, Verdict } from './GrammarExerciseView';
 
 /** Meaning → hanzi: pick the word from four similar ones. */
-export function RecallView({ ex, s, now, outcome, onAnswer, onTap }: {
+export function RecallView({ ex, s, now, outcome, help, onAnswer, onTap }: {
   ex: RecallExercise; s: LiveSession; now: number; outcome: (Outcome & { choice: number | 'dk' }) | null;
-  onAnswer: (c: number | 'dk') => void; onTap: (t: TokenTap) => void;
+  help: ReactNode; onAnswer: (c: number | 'dk') => void; onTap: (t: TokenTap) => void;
 }) {
   const card = s.cards.get(ex.cardId);
   return (
@@ -41,6 +42,7 @@ export function RecallView({ ex, s, now, outcome, onAnswer, onTap }: {
         })}
       </div>
       {!outcome && <Button variant="ghost" className="w-full" onClick={() => onAnswer('dk')}>I don't know</Button>}
+      {help}
       {outcome && (
         <Card className="space-y-3">
           <Verdict correct={outcome.correct}>{outcome.correct ? 'Correct' : outcome.choice === 'dk' ? 'Here’s the word' : 'Not quite'}</Verdict>

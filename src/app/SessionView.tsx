@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { content } from '../content';
 import type { GrammarPattern, VocabItem } from '../content/types';
 import {
@@ -8,9 +8,11 @@ import {
 import { lookalikeErrorCode, type LookalikeExercise, type RecognitionExercise } from '../exercises/build';
 import { exerciseFor } from '../srs/session';
 import { KNOWN_CHECK_DAYS } from '../srs/known';
+import { restWord, trickyHelp, type TrickyHelp } from '../srs/tricky';
 import type { SessionMode } from '../state/types';
 import { BackupPrompt } from './BackupPrompt';
 import { RecallView } from './RecallView';
+import { TrickyCard } from './TrickyCard';
 import { GrammarExerciseView, Prompt, Verdict, heroSize } from './GrammarExerciseView';
 import { RuleCard, RuleSheet, errorInfo } from '../ui/grammarKit';
 import { PeekSheet, WordDetail, CharBreakdown } from '../ui/PeekSheet';
@@ -30,6 +32,8 @@ export function SessionView({ mode, onExit }: Props) {
   const [s, setS] = useState<LiveSession | null>(null);
   const [ex, setEx] = useState<Exercise | null>(null);
   const [outcome, setOutcome] = useState<(Outcome & { choice: number | 'dk' }) | null>(null);
+  const [help, setHelp] = useState<TrickyHelp | null>(null);
+  const [resting, setResting] = useState(false);   // saved on leaving the card, so it can be undone until then
   const [done, setDone] = useState(false);
   const [peek, setPeek] = useState<Peek>(null);
   const [rule, setRule] = useState<GrammarPattern | null>(null);
@@ -37,6 +41,7 @@ export function SessionView({ mode, onExit }: Props) {
   const peeks = useRef<PeekRecord[]>([]);
   const [watch] = useState(() => createStopwatch());
   const lastClaim = useRef(0);
+  const leaving = useRef(false);
   const busy = useRef(false);   // an answer is being saved: ignore further taps
   const [error, setError] = useState<unknown>(null);
 
@@ -46,6 +51,8 @@ export function SessionView({ mode, onExit }: Props) {
     peeks.current = [];
     busy.current = false;
     setOutcome(null);
+    setHelp(null);
+    setResting(false);
     setEx(next);
     watch.reset();
     if (!next) {
@@ -89,9 +96,18 @@ export function SessionView({ mode, onExit }: Props) {
     setPeek({ word: t.word });
   };
 
-  const next = () => {
+  const saveRest = async () => {
+    if (resting && (ex.kind === 'recognition' || ex.kind === 'recall')) await restWord(s, ex.word.id);
+  };
+
+  const next = async () => {
     if (isPresentation && busy.current) return; // "I know this" is being saved
+    if (leaving.current) return;
     stopSpeaking();
+    if (resting) {
+      leaving.current = true;
+      try { await saveRest(); } catch (e) { setError(e ?? new Error('Unknown error')); return; } finally { leaving.current = false; }
+    }
     if (isPresentation) presented(s);
     else advance(s);
     force((n) => n + 1);
@@ -119,6 +135,7 @@ export function SessionView({ mode, onExit }: Props) {
     busy.current = true;
     try {
       const res = await submit(watch.elapsed());
+      if (!res.correct && (ex.kind === 'recognition' || ex.kind === 'recall')) setHelp(await trickyHelp(s, ex.word.id, content));
       setOutcome({ ...res, choice });
       if (choice !== 'dk') play(res.correct ? 'correct' : 'wrong');
       autoSay(spokenAnswer(ex));
@@ -156,15 +173,19 @@ export function SessionView({ mode, onExit }: Props) {
     if (ex.kind === 'slot' || ex.kind === 'transform' || ex.kind === 'pair' || ex.kind === 'cloze') {
       addTwin(s, ex, outcome?.codes[0] ?? 'ORDER.GENERAL', content);
     }
-    next();
+    void next();
   };
+
+  const tricky = help && (ex.kind === 'recognition' || ex.kind === 'recall') && (
+    <TrickyCard help={help} word={ex.word} s={s} now={now} showExample={!ex.context} resting={resting} onRest={setResting} onTap={onTap} />
+  );
 
   const total = s.queue.length;
   return (
     <div className="flex min-h-dvh flex-col">
       <TopBar
         title={TITLE[mode]}
-        onBack={() => { void endSession(s); onExit(); }}
+        onBack={() => { void saveRest(); void endSession(s); onExit(); }}
         right={<span className="pr-3 text-sm font-semibold tabular-nums text-ink-2">{Math.min(s.index + 1, total)}/{total}</span>}
       />
       <Bar value={s.index} max={total} className="rounded-none" />
@@ -174,9 +195,9 @@ export function SessionView({ mode, onExit }: Props) {
         {isPresentation
           ? <Presentation ex={ex} s={s} now={now} onTap={onTap} />
           : ex.kind === 'recognition'
-            ? <Recognition ex={ex} s={s} now={now} outcome={outcome} onAnswer={answerRecognition} onTap={onTap} />
+            ? <Recognition ex={ex} s={s} now={now} outcome={outcome} help={tricky} onAnswer={answerRecognition} onTap={onTap} />
             : ex.kind === 'recall'
-              ? <RecallView ex={ex} s={s} now={now} outcome={outcome} onAnswer={answerRecall} onTap={onTap} />
+              ? <RecallView ex={ex} s={s} now={now} outcome={outcome} help={tricky} onAnswer={answerRecall} onTap={onTap} />
             : ex.kind === 'lookalike'
               ? <Lookalike ex={ex} outcome={outcome} onAnswer={answerLookalike} />
               : <GrammarExerciseView key={`${s.index}:${ex.instanceId}`} ex={ex} cards={s.cards} pool={s.pool} now={now}
@@ -188,15 +209,15 @@ export function SessionView({ mode, onExit }: Props) {
             {isPresentation && ex.kind === 'recognition' ? (
               <div className="grid grid-cols-2 gap-2">
                 <Button variant="secondary" onClick={() => void knowIt()}>I know this</Button>
-                <Button onClick={next}>Got it</Button>
+                <Button onClick={() => void next()}>Got it</Button>
               </div>
             ) : canTwin ? (
               <div className="grid grid-cols-2 gap-2">
                 <Button variant="secondary" onClick={tryTwin}>Try a twin</Button>
-                <Button onClick={next}>Continue</Button>
+                <Button onClick={() => void next()}>Continue</Button>
               </div>
             ) : (
-              <Button className="w-full" onClick={next}>{isPresentation ? 'Got it' : 'Continue'}</Button>
+              <Button className="w-full" onClick={() => void next()}>{isPresentation ? 'Got it' : 'Continue'}</Button>
             )}
           </div>
         </div>
@@ -280,9 +301,9 @@ function Presentation({ ex, s, now, onTap }: { ex: Exercise; s: LiveSession; now
   );
 }
 
-function Recognition({ ex, s, now, outcome, onAnswer, onTap }: {
+function Recognition({ ex, s, now, outcome, help, onAnswer, onTap }: {
   ex: RecognitionExercise; s: LiveSession; now: number; outcome: (Outcome & { choice: number | 'dk' }) | null;
-  onAnswer: (c: number | 'dk') => void; onTap: (t: TokenTap) => void;
+  help: ReactNode; onAnswer: (c: number | 'dk') => void; onTap: (t: TokenTap) => void;
 }) {
   const card = s.cards.get(ex.cardId);
   return (
@@ -321,6 +342,7 @@ function Recognition({ ex, s, now, outcome, onAnswer, onTap }: {
         })}
         {!outcome && <Button variant="ghost" onClick={() => onAnswer('dk')}>I don't know</Button>}
       </div>
+      {help}
       {outcome && (
         <Card className="space-y-3">
           <Verdict correct={outcome.correct}>{outcome.correct ? 'Correct' : outcome.choice === 'dk' ? 'Here’s what it means' : 'Not quite'}</Verdict>

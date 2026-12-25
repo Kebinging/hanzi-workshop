@@ -8,6 +8,7 @@ The full design lives in [docs/SPEC.md](docs/SPEC.md).
 
 - **5 minutes** or **Long session** next to the normal session
 - **I know this** on new words, to skip what you already know (checked again after 5 days)
+- **Help with stubborn words**: miss one on 3 different days and you see what you mix it up with, plus the option of a 2-week break
 - **Word search** by hanzi, pinyin or English, with examples, audio and pausing
 - Word reviews show the word marked inside a short sentence of words you know, when there is one
 - Well-known words are also tested from meaning to hanzi
