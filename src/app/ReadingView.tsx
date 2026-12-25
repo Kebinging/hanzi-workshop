@@ -4,7 +4,7 @@ import { content } from '../content';
 import type { ReadingPassage, Token, TokenRange, VocabItem } from '../content/types';
 import type { FSRSCardState } from '../state/types';
 import { db } from '../db/db';
-import { gradeQuestion, passageStatus, queueBlockingWords, readingPool, xrayLayout } from '../reading/reading';
+import { gradeQuestion, passageStatus, queueBlockingWords, readingPool, shortReadStatus, xrayLayout } from '../reading/reading';
 import { displayLevelFor } from '../ui/displayLevel';
 import { WordRuby } from '../ui/Hanzi';
 import { PeekSheet } from '../ui/PeekSheet';
@@ -35,6 +35,34 @@ function LockIcon({ size = 14 }: { size?: number }) {
 
 // ---------------- List ----------------
 
+const SHORT_SHOWN = 5;
+
+function ShortReads({ pool, readIds, onOpen }: { pool: ReadonlySet<string>; readIds: ReadonlySet<string>; onOpen: (id: string) => void }) {
+  const [all, setAll] = useState(false);
+  const ready = content.bundle.shortReads.filter((p) => !shortReadStatus(p, pool).locked);
+  if (!ready.length) return null;
+  const sorted = [...ready.filter((p) => !readIds.has(p.id)), ...ready.filter((p) => readIds.has(p.id))];
+  return (
+    <section className="mb-7">
+      <SectionTitle>Short reads</SectionTitle>
+      <Card className="py-2">
+        {sorted.slice(0, all ? undefined : SHORT_SHOWN).map((p) => (
+          <button key={p.id} type="button" onClick={() => onOpen(p.id)} className="press flex min-h-12 w-full items-center gap-3 text-left">
+            <span lang="zh-CN" className="han shrink-0 text-lg">{p.title}</span>
+            <span className="min-w-0 flex-1 truncate text-sm text-ink-2">{p.titleEn}</span>
+            {readIds.has(p.id) && (
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" className="shrink-0 text-good" role="img" aria-label="Read"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+            )}
+          </button>
+        ))}
+        {!all && sorted.length > SHORT_SHOWN && (
+          <button type="button" onClick={() => setAll(true)} className="press min-h-12 w-full text-left text-sm font-semibold text-accent">Show all {sorted.length}</button>
+        )}
+      </Card>
+    </section>
+  );
+}
+
 export function ReadingListView({ onOpen }: { onOpen: (id: string) => void }) {
   const data = useReadingData();
   if (!data) return null;
@@ -43,7 +71,8 @@ export function ReadingListView({ onOpen }: { onOpen: (id: string) => void }) {
     <div className="min-h-dvh">
       <TopBar title="Reading" />
       <Page>
-        <p className="mb-5 px-1 text-sm text-ink-2">A passage opens once you know at least 95% of its words.</p>
+        <ShortReads pool={data.pool} readIds={new Set(data.records.map((r) => r.passageId))} onOpen={onOpen} />
+        <p className="mb-5 px-1 text-sm text-ink-2">Longer passages open once you know at least 95% of their words.</p>
         <div className="space-y-7">
           {units.map((u) => (
             <section key={u}>
@@ -112,10 +141,13 @@ function TokenLine({ tokens, cards, pool, now, onTap, inert = false }: {
 }
 
 export function ReaderView({ passageId, onBack }: { passageId: string; onBack: () => void }) {
-  const passage = content.bundle.passages.find((p) => p.id === passageId);
+  const long = content.bundle.passages.find((p) => p.id === passageId);
+  const passage = long ?? content.bundle.shortReads.find((p) => p.id === passageId);
+  const short = !long;
   const data = useReadingData();
   const [xray, setXray] = useState(false);
   const usedXray = useRef(false);
+  const opened = useRef(false);
   const [qi, setQi] = useState(-1);                 // -1 = reading, then question index
   const [picked, setPicked] = useState<number[]>([]);
   const [checked, setChecked] = useState<boolean | null>(null);
@@ -131,18 +163,20 @@ export function ReaderView({ passageId, onBack }: { passageId: string; onBack: (
 
   if (!passage) return <Page><p>Passage not found.</p></Page>;
   if (!data) return null;
-  const status = passageStatus(passage, data.pool);
+  const status = short ? shortReadStatus(passage, data.pool) : passageStatus(passage, data.pool);
   const now = data.now;
+  // Stay open once open: a word fading past the threshold must not lock the text mid-read.
+  if (!status.locked) opened.current = true;
 
-  if (status.locked) {
+  if (!opened.current) {
     const ids = status.blocking.slice(0, Math.max(status.needed, 6));
     return (
       <div className="min-h-dvh">
         <TopBar title={passage.title} onBack={onBack} />
         <Page>
           <Card className="space-y-3">
-            <p className="flex items-start gap-2 text-lg font-semibold"><span className="pt-0.5"><LockIcon size={20} /></span><span>Learn {status.needed} more word{status.needed === 1 ? '' : 's'} to unlock this passage.</span></p>
-            <p className="text-sm text-ink-2">You know {Math.round(status.ratio * 100)}% of its words; it opens at 95%.</p>
+            <p className="flex items-start gap-2 text-lg font-semibold"><span className="pt-0.5"><LockIcon size={20} /></span><span>Learn {status.needed} more word{status.needed === 1 ? '' : 's'} to unlock this {short ? 'short read' : 'passage'}.</span></p>
+            <p className="text-sm text-ink-2">{short ? 'Short reads open when you know every word.' : `You know ${Math.round(status.ratio * 100)}% of its words; it opens at 95%.`}</p>
             <div className="flex flex-wrap gap-2">
               {ids.map((id) => {
                 const w = content.vocabById.get(id)!;
@@ -198,12 +232,12 @@ export function ReaderView({ passageId, onBack }: { passageId: string; onBack: (
 
   return (
     <div className="min-h-dvh">
-      <TopBar title={passage.title} onBack={onBack} right={
+      <TopBar title={passage.title} onBack={onBack} right={short ? undefined :
         <button type="button" onClick={() => setXray(!xray)} aria-pressed={xray}
           className={`press mr-2 min-h-11 shrink-0 rounded-full px-4 text-sm font-semibold ${xray ? 'bg-accent text-accent-ink' : 'bg-surface-2 text-ink'}`}>X-ray</button>
       } />
       <Page>
-        <div className="mb-3 px-1 text-sm text-ink-2">{passage.review ? 'Review passage' : GENRE[passage.genre]} · {passage.titleEn}</div>
+        <div className="mb-3 px-1 text-sm text-ink-2">{short ? 'Short read' : passage.review ? 'Review passage' : GENRE[passage.genre]} · {passage.titleEn}</div>
         {xray && (
           <div className="mb-3 flex flex-wrap gap-x-4 gap-y-2 rounded-2xl bg-surface-2 px-4 py-3 text-sm text-ink-2">
             <span className="xr-clause-odd px-1">clause</span><span className="xr-sub">subordinate</span>
@@ -298,7 +332,9 @@ export function ReaderView({ passageId, onBack }: { passageId: string; onBack: (
           {finished && (
             <Card className="space-y-2 text-center">
               <div className="text-3xl font-semibold tabular-nums">{score} / {passage.questions.length}</div>
-              <p className="text-base text-ink-2">{usedXray.current ? 'You used X-ray this time — try reading it clean next time.' : 'Read clean — no X-ray needed.'}</p>
+              {short
+                ? <p className="whitespace-pre-line text-left text-base text-ink-2">{passage.en}</p>
+                : <p className="text-base text-ink-2">{usedXray.current ? 'You used X-ray this time — try reading it clean next time.' : 'Read clean — no X-ray needed.'}</p>}
               <Button className="w-full" onClick={onBack}>Back to reading</Button>
             </Card>
           )}

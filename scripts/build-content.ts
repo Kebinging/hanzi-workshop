@@ -27,6 +27,7 @@ import { patternsU11 } from '../content/src/grammar-u11';
 import { patternsU12 } from '../content/src/grammar-u12';
 import { passages as passagesU01to06 } from '../content/src/passages';
 import { passagesU07to12 } from '../content/src/passages-u07-12';
+import { shortReads as shortReadSources } from '../content/src/short-reads';
 import { pairsU07to12 } from '../content/src/pairs-u07-12';
 import { examplesU01 } from '../content/src/examples-u01';
 import { examplesByUnit } from '../content/src/examples-u02-12';
@@ -37,7 +38,7 @@ import { confusables } from '../content/src/confusables';
 import { syllabus } from '../content/src/syllabus';
 import { hsk4 } from '../content/src/hsk4';
 import { hsk5 } from '../content/src/hsk5';
-import type { PatternSource, SentenceSrc, Distractor } from '../content/src/authoring';
+import type { PassageSrc, PatternSource, SentenceSrc, Distractor } from '../content/src/authoring';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const src = (f: string) => join(root, 'content', 'src', f);
@@ -442,8 +443,7 @@ function findSpan(paragraphs: { tokens: Token[] }[], span: string, where: string
   return undefined;
 }
 
-const passageSources = [...passagesU01to06, ...passagesU07to12, ...hsk4.passages, ...hsk5.passages];
-const passages: ReadingPassage[] = passageSources.map((src) => {
+function compilePassage(src: PassageSrc): ReadingPassage {
   const paragraphs = src.paragraphs.map((t, i) => parseParagraph(t, `${src.id}:p${i + 1}`));
   const charCount = paragraphs.flatMap((p) => p.tokens).filter((t) => t.kind !== 'punct').reduce((n, t) => n + [...t.t].length, 0);
   for (const pid of src.patternIds) if (!grammarById.has(pid)) errors.push(`${src.id}: unknown pattern ${pid}`);
@@ -462,12 +462,14 @@ const passages: ReadingPassage[] = passageSources.map((src) => {
   });
   return {
     id: src.id, unit: src.unit, review: !!src.review, title: src.title, titleEn: src.titleEn, genre: src.genre,
-    charCount, paragraphs, patternIds: src.patternIds, questions,
+    charCount, paragraphs, patternIds: src.patternIds, questions, ...(src.en !== undefined && { en: src.en }),
   };
-});
+}
+const passages = [...passagesU01to06, ...passagesU07to12, ...hsk4.passages, ...hsk5.passages].map(compilePassage);
+const shortReads = shortReadSources.map(compilePassage);
 
 const bundle: ContentBundle = {
-  passages,
+  passages, shortReads,
   syllabus, vocab, chars, grammar, vocabExamples, cloze, pairs, transforms,
   errors: errorInfos, generators, clusters, confusables,
 };
@@ -488,4 +490,4 @@ const pool12 = vocab.filter((w) => w.hsk <= 2).length;
 const perLevel = [3, 4, 5].map((l) => `HSK ${l}: ${vocab.filter((w) => w.hsk === l).length}`).join(', ');
 console.log(`✓ bundle: ${vocab.length} words (${pool12} HSK 1–2, ${perLevel}), ${chars.length} chars, ${grammar.length} patterns, ` +
   `${cloze.length} cloze, ${pairs.length} pairs, ${transforms.length} transforms, ` +
-  `${grammar.reduce((n, g) => n + (g.generated?.length ?? 0), 0)} generated, ${clusters.length} clusters, ${passages.length} passages`);
+  `${grammar.reduce((n, g) => n + (g.generated?.length ?? 0), 0)} generated, ${clusters.length} clusters, ${passages.length} passages, ${shortReads.length} short reads`);

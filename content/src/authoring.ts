@@ -72,6 +72,8 @@ export interface PassageSrc {
     why: string;
     evidence: string[];   // text spans (no spaces) to highlight in the passage
   }[];
+  /** Whole-text translation; short reads only. */
+  en?: string;
 }
 
 /** Minimal-pair source: "___" marks each gap; option parts are joined with "|". */

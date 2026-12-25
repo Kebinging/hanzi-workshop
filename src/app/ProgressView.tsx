@@ -20,8 +20,10 @@ export function ProgressView() {
       .sort((a, b) => b.score - a.score)
       .slice(0, 8)
       .map((w) => ({ ...w, due: dueDrills.has(w.code), series: weaknessSeries(w.code, errors, reviews, drills, content, now) }));
-    const passagesRead = new Set(reading.map((r) => r.passageId)).size;
-    const clean = new Set(reading.filter((r) => !r.usedXray).map((r) => r.passageId)).size;
+    const longIds = new Set(content.bundle.passages.map((p) => p.id)); // short reads are not counted here
+    const long = reading.filter((r) => longIds.has(r.passageId));
+    const passagesRead = new Set(long.map((r) => r.passageId)).size;
+    const clean = new Set(long.filter((r) => !r.usedXray).map((r) => r.passageId)).size;
     return {
       stats: computeStats(cards, reviews, content, now), scores, diag, passagesRead, clean,
       reviews30: reviews.filter((r) => r.ts > now - 30 * DAY).length,

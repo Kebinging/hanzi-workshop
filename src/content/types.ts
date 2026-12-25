@@ -209,10 +209,14 @@ export interface ReadingPassage {
   paragraphs: { tokens: Token[]; chunks: ChunkAnnotation[] }[];
   patternIds: string[];
   questions: PassageQuestion[];
+  /** Whole-text translation; short reads only. */
+  en?: string;
 }
 
 export interface ContentBundle {
   passages: ReadingPassage[];
+  /** Very short pieces (S01…) offered only when every word is known. */
+  shortReads: ReadingPassage[];
   syllabus: Syllabus;
   vocab: VocabItem[];
   chars: CharItem[];

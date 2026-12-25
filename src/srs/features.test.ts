@@ -8,7 +8,7 @@ import { computeStats } from '../app/stats';
 import { DAY, newCard, seededReviewCard } from './fsrs';
 import { KNOWN_CHECK_DAYS } from './known';
 import { planSession } from './session';
-import { QUICK_MS, buildCurrent, currentItem, markKnown, startSession, submitRecall } from './controller';
+import { QUICK_MS, buildCurrent, currentItem, markKnown, startSession, submitRecall, submitRecognition } from './controller';
 
 const NOW = Date.UTC(2026, 11, 25, 10);
 
@@ -91,6 +91,22 @@ describe('submitRecall', () => {
     expect((await submitRecall(s, ex, 2, 5000, [], NOW, d)).codes).toEqual(['LEX.MEANING']);
     expect(await submitRecall(s, ex, 'dk', 5000, [], NOW, d)).toMatchObject({ rating: 1, codes: ['META.DONT_KNOW'] });
     expect((await d.reviews.toArray()).map((r) => [r.cardId, r.exerciseKind])).toEqual(Array(4).fill([ex.cardId, 'recall']));
+  });
+});
+
+describe('submitRecognition', () => {
+  it('allows time to read the sentence before calling an answer slow', async () => {
+    const d = new WorkshopDB('test-sentence-time');
+    const w = content.vocab.find((x) => x.hanzi === '图书馆')!;
+    await d.cards.put(seededReviewCard('word.recog', w.id, 'curriculum', NOW - 30 * DAY, 20, 1));
+    const s = await startSession(content, 'normal', NOW, d);
+    s.index = s.queue.findIndex((q) => q.cardId === `word.recog:${w.id}`);
+    const base = {
+      kind: 'recognition' as const, cardId: `word.recog:${w.id}`, word: w, isNew: false, instanceId: 'x',
+      question: { options: [{ wordId: w.id, gloss: 'library', lookalike: false }], answer: 0 },
+    };
+    expect((await submitRecognition(s, { ...base, context: content.sentences[0] }, 0, 10_000, [], NOW, d)).rating).toBe(3);
+    expect((await submitRecognition(s, base, 0, 10_000, [], NOW, d)).rating).toBe(2);
   });
 });
 

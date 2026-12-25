@@ -61,7 +61,7 @@ export function couldAlsoFit(word: VocabItem, other: VocabItem): boolean {
 }
 
 /** The word appears once, whole, and none of its characters show up elsewhere in the sentence. */
-function hidesCleanly(s: AnnotatedSentence, word: VocabItem): boolean {
+export function hidesCleanly(s: AnnotatedSentence, word: VocabItem): boolean {
   const target = s.tokens.filter((t) => t.ref === word.id);
   if (target.length !== 1 || target[0].t !== word.hanzi) return false;
   const rest = s.tokens.filter((t) => t !== target[0]).map((t) => t.t).join('');

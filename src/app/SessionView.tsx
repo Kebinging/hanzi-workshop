@@ -204,7 +204,8 @@ export function SessionView({ mode, onExit }: Props) {
       {rule && <RuleSheet pattern={rule} onClose={() => setRule(null)} />}
       {peek && (
         <PeekSheet word={peek.word} name={peek.name} card={peek.word ? s.cards.get(`word.recog:${peek.word.id}`) : undefined}
-          now={now} onClose={() => setPeek(null)} />
+          now={now} hide={!isPresentation && !outcome && (ex.kind === 'recognition' || ex.kind === 'recall') ? ex.word.chars : undefined}
+          onClose={() => setPeek(null)} />
       )}
     </div>
   );
@@ -269,10 +270,10 @@ function Presentation({ ex, s, now, onTap }: { ex: Exercise; s: LiveSession; now
     <div className="space-y-4">
       <Pill tone={card?.origin === 'bridge' ? 'warn' : 'accent'}>{card?.origin === 'bridge' ? 'Foundation gap' : 'New word'}</Pill>
       <Card><WordDetail word={ex.word} card={card} now={now} /></Card>
-      {ex.context && (
+      {ex.example && (
         <Card>
-          <SentenceView sentence={ex.context} cards={s.cards} pool={s.pool} now={now} highlightWordId={ex.word.id} onTap={onTap} />
-          <p className="mt-2 text-sm text-ink-2">{ex.context.en}</p>
+          <SentenceView sentence={ex.example} cards={s.cards} pool={s.pool} now={now} highlightWordId={ex.word.id} onTap={onTap} />
+          <p className="mt-2 text-sm text-ink-2">{ex.example.en}</p>
         </Card>
       )}
     </div>
@@ -285,21 +286,25 @@ function Recognition({ ex, s, now, outcome, onAnswer, onTap }: {
 }) {
   const card = s.cards.get(ex.cardId);
   return (
-    <div className="space-y-5">
+    <div className="space-y-4">
       <div className="flex items-center justify-between gap-2">
-        <Prompt>What does it mean?</Prompt>
+        {/* The word's reading takes the question's place once answered, so nothing below moves. */}
+        <div className="grid min-h-7 items-center *:col-start-1 *:row-start-1">
+          <div className={outcome && ex.context ? 'invisible' : ''}><Prompt>{ex.context ? 'What does the marked word mean?' : 'What does it mean?'}</Prompt></div>
+          {outcome && ex.context && <PinyinText pinyin={ex.word.pinyin} className="text-lg font-semibold" />}
+        </div>
         {card?.origin === 'bridge' && <Pill tone="warn">Foundation</Pill>}
       </div>
-      <div className="py-6 text-center">
-        <div lang="zh-CN" className="han whitespace-nowrap font-medium leading-tight text-ink no-select" style={{ fontSize: heroSize(ex.word.hanzi) }}>{ex.word.hanzi}</div>
-        {outcome && <PinyinText pinyin={ex.word.pinyin} className="mt-2 block text-2xl" />}
-      </div>
-      {ex.context && (
-        <Card>
+      {ex.context ? (
+        <Card className="!px-4 !py-2">
           <SentenceView sentence={ex.context} cards={s.cards} pool={s.pool} now={now} testedWordId={outcome ? undefined : ex.word.id}
-            highlightWordId={ex.word.id} onTap={onTap} />
-          {outcome && <p className="mt-2 text-sm text-ink-2">{ex.context.en}</p>}
+            markWordId={ex.word.id} onTap={onTap} className="!text-[length:calc(var(--hanzi-size)+6px)] !leading-[2.2]" />
         </Card>
+      ) : (
+        <div className="py-4 text-center">
+          <div lang="zh-CN" className="han whitespace-nowrap font-medium leading-tight text-ink no-select" style={{ fontSize: heroSize(ex.word.hanzi) }}>{ex.word.hanzi}</div>
+          <div className="mt-2 min-h-8">{outcome && <PinyinText pinyin={ex.word.pinyin} className="block text-2xl" />}</div>
+        </div>
       )}
       <div className="grid gap-2">
         {ex.question.options.map((o, i) => {
@@ -319,6 +324,7 @@ function Recognition({ ex, s, now, outcome, onAnswer, onTap }: {
       {outcome && (
         <Card className="space-y-3">
           <Verdict correct={outcome.correct}>{outcome.correct ? 'Correct' : outcome.choice === 'dk' ? 'Here’s what it means' : 'Not quite'}</Verdict>
+          {ex.context && <p className="text-base text-ink-2">{ex.context.en}</p>}
           <WordDetail word={ex.word} card={s.cards.get(ex.cardId)} now={now} />
         </Card>
       )}

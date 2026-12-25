@@ -9,7 +9,10 @@ The full design lives in [docs/SPEC.md](docs/SPEC.md).
 - **5 minutes** or **Long session** next to the normal session
 - **I know this** on new words, to skip what you already know (checked again after 5 days)
 - **Word search** by hanzi, pinyin or English, with examples, audio and pausing
+- Word reviews show the word marked inside a short sentence of words you know, when there is one
 - Well-known words are also tested from meaning to hanzi
+- **Short reads**: 30 tiny stories at the top of Reading, shown once you know every word
+- **Listening** (on Today): hear a known sentence or word and pick its meaning. Practice only; needs an offline Chinese voice on the phone
 - A one-tap backup offer after a session when the last backup is over a week old
 
 ## Status — Milestone 6

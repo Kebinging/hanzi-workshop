@@ -2,7 +2,7 @@
 import type { Content } from '../content';
 import type { ChunkAnnotation, PassageQuestion, ReadingPassage, Token } from '../content/types';
 import type { FSRSCardState } from '../state/types';
-import { checkCoverage } from '../gate/coverage';
+import { checkCoverage, sentencePasses } from '../gate/coverage';
 import { buildExposurePool } from '../gate/pool';
 import { newCard } from '../srs/fsrs';
 import { unlockedUnits } from '../srs/session';
@@ -42,6 +42,13 @@ export function passageStatus(p: ReadingPassage, pool: ReadonlySet<string>): Pas
     needed++;
   }
   return { locked: cov.ratio < PASSAGE_THRESHOLD, ratio: cov.ratio, blocking, needed };
+}
+
+/** Short reads open only when every word of the text and its questions is known. */
+export function shortReadStatus(p: ReadingPassage, pool: ReadonlySet<string>): PassageStatus {
+  const tokens = [...p.paragraphs.flatMap((x) => x.tokens), ...p.questions.flatMap((q) => [q.stem, ...q.options].flat())];
+  const cov = checkCoverage(tokens, pool);
+  return { locked: !sentencePasses(tokens, pool), ratio: cov.ratio, blocking: cov.unknown, needed: cov.unknown.length };
 }
 
 export function gradeQuestion(q: PassageQuestion, answer: number[]): boolean {

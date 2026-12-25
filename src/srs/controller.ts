@@ -18,6 +18,8 @@ import { drillRelief, triggeredCodes, weaknessAt, TWIN_RELIEF } from '../errors/
 
 export type Exercise = RecognitionExercise | RecallExercise | LookalikeExercise | GrammarExercise;
 
+/** Allowance for reading the sentence a word is tested in. */
+export const SENTENCE_MS = 3000;
 export const QUICK_MS = 5 * 60_000;
 /** The most one item can add to a quick session's clock, so time away from the app doesn't end it. */
 const MAX_ITEM_MS = 60_000;
@@ -275,7 +277,8 @@ export async function submitRecognition(
   const card = s.cards.get(ex.cardId)!;
   const correct = choice !== 'dk' && choice === ex.question.answer;
   const rating = rateAttempt(
-    { correct, dontKnow: choice === 'dk', latencyMs, reps: card.reps },
+    // Reading the sentence isn't thinking time.
+    { correct, dontKnow: choice === 'dk', latencyMs: Math.max(0, latencyMs - (ex.context ? SENTENCE_MS : 0)), reps: card.reps },
     s.bounds.recognition ?? adaptiveBounds('recognition', []),
   );
   const codes: string[] = [];

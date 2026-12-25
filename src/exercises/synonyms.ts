@@ -179,6 +179,7 @@ const PAIRS: readonly (readonly [string, string])[] = [
   ['w_tigao', 'w_shenggao'], // 提高 / 升高
   ['w_tigong', 'w_gongying'], // 提供 / 供应
   ['w_tongnian', 'w_shaonian'], // 童年 / 少年
+  ['w_tongxue', 'w_xuesheng'], // 同学 / 学生
   ['w_tuice', 'w_yuce'], // 推测 / 预测
   ['w_turan', 'w_jingran'], // 突然 / 竟然
   ['w_wan', 'w_wancheng'], // 完 / 完成

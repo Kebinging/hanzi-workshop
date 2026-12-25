@@ -60,6 +60,11 @@ export function HomeView({ go }: { go: (r: Route) => void }) {
         </button>
       )}
 
+      <button type="button" onClick={() => go('listen')} className="press card mb-4 flex min-h-14 w-full items-center justify-between gap-3 rounded-3xl bg-surface px-5 py-3 text-left">
+        <span><span className="block text-lg font-semibold">Listening</span><span className="block text-sm text-ink-2">Hear it, pick the meaning</span></span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="shrink-0 text-ink-3" aria-hidden><path d="M9 6l6 6-6 6" /></svg>
+      </button>
+
       <Card className="mb-4">
         <div className="mb-4 flex items-baseline justify-between"><h2 className="text-lg font-semibold">Your progress</h2><span className="text-sm text-ink-2">Up to HSK {stats.level}</span></div>
         <div className="grid grid-cols-3 gap-2">

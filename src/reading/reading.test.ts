@@ -1,7 +1,7 @@
 import 'fake-indexeddb/auto';
 import { describe, expect, it } from 'vitest';
 import { content } from '../content';
-import { gradeQuestion, passageStatus, queueBlockingWords, xrayLayout } from './reading';
+import { gradeQuestion, passageStatus, queueBlockingWords, shortReadStatus, xrayLayout } from './reading';
 import { newCard, seededReviewCard } from '../srs/fsrs';
 import { WorkshopDB } from '../db/db';
 import { createBackup, validateBackup, restoreBackup, sha256 } from '../db/backup';
@@ -64,6 +64,53 @@ describe('passages (spec 3.5)', () => {
     expect(out[0].priority).toBe(1_000_000);
     expect(out[1].due).toBe(NOW);
     expect(out[2].state).toBe(0);
+  });
+});
+
+describe('short reads', () => {
+  const { passages, shortReads } = content.bundle;
+
+  it('are kept apart from the 84 passages', () => {
+    expect(passages).toHaveLength(84);
+    expect(shortReads).toHaveLength(30);
+    expect(new Set([...passages, ...shortReads].map((p) => p.id)).size).toBe(114);
+  });
+
+  it('every piece is ready once its unit is learned', () => {
+    for (const p of shortReads) expect(shortReadStatus(p, unitPool(p.unit)), p.id).toMatchObject({ locked: false, needed: 0 });
+  });
+
+  it('one missing word locks a piece, in the text or only in a question', () => {
+    const p = shortReads.find((x) => x.id === 'S05')!;
+    const text = new Set(p.paragraphs.flatMap((x) => x.tokens).flatMap((t) => t.ref ?? []));
+    const asked = p.questions.flatMap((q) => [q.stem, ...q.options].flat()).flatMap((t) => t.ref ?? []);
+    const onlyAsked = asked.find((id) => !text.has(id))!;
+    expect(onlyAsked).toBeDefined();
+    for (const id of [[...text][0], onlyAsked]) {
+      const pool = unitPool(0);
+      pool.delete(id);
+      expect(shortReadStatus(p, pool)).toMatchObject({ locked: true, blocking: [id], needed: 1 });
+    }
+  });
+
+  it('names and numbers never lock a piece', () => {
+    const p = shortReads.find((x) => x.id === 'S05')!;
+    expect(p.paragraphs[0].tokens[0].kind).toBe('name');
+    const withNumber = { ...p, paragraphs: [...p.paragraphs, { tokens: [{ t: '2026', kind: 'num' as const }], chunks: [] }] };
+    expect(shortReadStatus(withNumber, unitPool(0)).locked).toBe(false);
+  });
+
+  it('questions have one valid answer, distinct options and evidence', () => {
+    for (const p of shortReads) {
+      expect(p.en, p.id).toBeTruthy();
+      expect([1, 2], p.id).toContain(p.questions.length);
+      for (const q of p.questions) {
+        expect(q.answer, q.id).toHaveLength(1);
+        expect(q.options[q.answer[0]], q.id).toBeDefined();
+        expect(new Set(q.options.map((o) => o.map((t) => t.t).join(''))).size, q.id).toBe(q.options.length);
+        expect(q.evidence.length, q.id).toBeGreaterThan(0);
+      }
+    }
   });
 });
 

@@ -14,9 +14,9 @@
 - Offline-only operation, local persistence, JSON backup/restore.
 
 ### 0.2 Explicitly out of scope
-Speaking, listening exercises, handwriting/stroke drills, accounts, sync, cloud, social features, streaks-as-currency, coins, hearts, leaderboards, notifications that guilt-trip. The only "progress" shown is measured mastery (see §1.6).
+Speaking, handwriting/stroke drills, accounts, sync, cloud, social features, streaks-as-currency, coins, hearts, leaderboards, notifications that guilt-trip. The only "progress" shown is measured mastery (see §1.6).
 
-*Sound effects and spoken answers were out of scope until 2026-12-25; see the decisions log. Speech uses only voices installed on the device, and nothing is spoken before an answer.*
+*Sound effects and spoken answers were out of scope until 2026-12-25; see the decisions log. Speech uses only voices installed on the device, and nothing is spoken before an answer, except in Listening, where hearing it is the exercise. Listening is unrated practice.*
 
 ### 0.3 Syllabus scope (decided 2026-11-15)
 - **Scope now runs HSK 1 → HSK 5.** The learner starts at HSK 3; HSK 1–2 is handled only by the diagnostic + bridge queue (§1.2). HSK 3 is the first full course (§2); HSK 4 and HSK 5 follow as further courses with the same machinery.
@@ -149,7 +149,7 @@ Implementation: **`ts-fsrs`** (FSRS-5/6 algorithm, MIT licence), pinned version,
 #### 1.4.1 Tracks and facets
 | Track | Facet | What a review tests | Exercise types allowed |
 |---|---|---|---|
-| **Lexical** | `word.recog` | Hanzi → meaning, in-context (preferred) or isolated | Cloze (target word blank), passage questions, recognition MCQ |
+| **Lexical** | `word.recog` | Hanzi → meaning, marked in a sentence of ≤ 14 characters whose other words are all known (preferred), or alone | Cloze (target word blank), passage questions, recognition MCQ |
 | **Lexical** | `char.form` | Distinguish a character from its look-alikes | Look-alike discrimination micro-drill |
 | **Lexical** | `word.recog`, from `stability ≥ 14d` | Every other review turns round: meaning → pick the hanzi from four similar words. Rates the same card, so it adds no reviews. Near-synonyms are never offered against each other (`src/exercises/synonyms.ts`) | Recall MCQ |
 | **Syntactic** | `gram.form` | Assemble the pattern in correct order | Slot Builder, Transformation |
@@ -601,6 +601,8 @@ Rule card → G3-08
 | `function` | 第二句中"不过"表达什么？ (contrast/concession) |
 | `gist` | 这段话主要说的是什么？ |
 Questions and options are in Chinese (gated); English rationale in feedback.
+
+**Short reads** (`content/src/short-reads.ts`, ids S01–S30) are 3–6 sentence stories for HSK 1–2 up to Unit 12, with 1–2 questions and an English translation at the end. They appear only when every word is known, have no X-ray, and are not counted in "Passages read".
 
 ---
 
@@ -1150,6 +1152,7 @@ Unit map in §2.5: units 25–36, 720 new words, 72 patterns (G5-01 … G5-72), 
 | 2026-11-15 | English explanations. Default budgets (12 words + 1 grammar point/day) kept. |
 | 2026-12-25 | Sound effects, vibration and spoken answers added (device voice only, plays after answering, both can be turned off). No points or streaks. |
 | 2026-12-25 | Added: "I know this", 5-minute sessions, word search with pausing, meaning → hanzi reviews, and a backup offer after sessions. Automatic file backup left out: Chrome on Android isn't known to keep file permission between visits. |
+| 2026-12-25 | Added: short reads, Listening (device voice, writes no ratings: hearing is a different skill from reading), and word reviews inside a sentence. |
 | 2026-11-15 | M1 approved. |
 | 2026-11-15 | M1 shipped; M2 approved. |
 | 2026-11-15 | M2: Slot Builder is tap-only (no drag); one retry after a hinted wrong check. |

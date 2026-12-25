@@ -64,17 +64,19 @@ export function stopSpeaking() {
   synth?.cancel();
 }
 
-/** Say Chinese text now (`delayMs` lets an answer sound finish first). */
-export function say(text: string, delayMs = 0) {
+/** Say Chinese text now (`delayMs` lets an answer sound finish first). `rate`: 1 is the voice's normal speed. */
+export function say(text: string, delayMs = 0, rate = 0.85) {
   stopSpeaking();
   const v = voice();
   if (!synth || !v || !text) return;
   timer = setTimeout(() => {
-    const u = new SpeechSynthesisUtterance(text);
-    u.voice = v;
-    u.lang = v.lang;
-    u.rate = 0.85;
-    synth.speak(u);
+    try {
+      const u = new SpeechSynthesisUtterance(text);
+      u.voice = v;
+      u.lang = v.lang;
+      u.rate = rate;
+      synth.speak(u);
+    } catch { /* speech is a bonus: never break the screen over it */ }
   }, delayMs);
 }
 

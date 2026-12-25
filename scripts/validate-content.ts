@@ -116,6 +116,28 @@ for (const p of bundle.passages) {
   for (const pid of p.patternIds) if (!bundle.grammar.some((g) => g.id === pid && (g.unit ?? 0) <= p.unit)) errors.push(`${p.id}: pattern ${pid} is beyond its unit`);
 }
 
+// ---- Short reads: 3–6 sentences, every word known at the piece's unit (0 = HSK 1–2) ----
+for (const p of bundle.shortReads) {
+  const pool = unitPool(p.unit);
+  const tokens = p.paragraphs.flatMap((x) => x.tokens);
+  if (!/^S\d\d$/.test(p.id)) errors.push(`${p.id}: short read ids are S01, S02, …`);
+  if (!sentencePasses(tokens, pool)) errors.push(`${p.id}: text uses words beyond unit ${p.unit}`);
+  if ([...tokens, ...p.questions.flatMap((q) => [q.stem, ...q.options].flat())].some((t) => t.kind === 'gloss')) errors.push(`${p.id}: glossed words are not allowed`);
+  const sentences = tokens.filter((t) => /^[。！？]$/.test(t.t)).length;
+  if (sentences < 3 || sentences > 6) errors.push(`${p.id}: ${sentences} sentences (needs 3–6)`);
+  if (p.charCount < 40 || p.charCount > 120) errors.push(`${p.id}: ${p.charCount} chars (needs 40–120)`);
+  if (!p.en?.trim()) errors.push(`${p.id}: needs an English translation`);
+  if (p.questions.length < 1 || p.questions.length > 2) errors.push(`${p.id}: needs 1–2 questions`);
+  for (const q of p.questions) {
+    for (const toks of [q.stem, ...q.options]) if (!sentencePasses(toks, pool)) errors.push(`${q.id}: question text uses words beyond unit ${p.unit}`);
+    if (q.options.length < 2 || q.options.length > 3) errors.push(`${q.id}: needs 2–3 options`);
+    if (!q.why.trim()) errors.push(`${q.id}: needs a why`);
+    if (!q.evidence.length) errors.push(`${q.id}: no evidence span`);
+  }
+}
+const readIds = [...bundle.passages, ...bundle.shortReads].map((p) => p.id);
+for (const id of new Set(readIds.filter((x, i) => readIds.indexOf(x) !== i))) errors.push(`${id}: duplicate passage id`);
+
 const patternsWithUse = new Set([...bundle.pairs.flatMap((p) => p.patternIds), ...bundle.cloze.map((c) => c.patternId)]);
 for (const g of bundle.grammar) if (!patternsWithUse.has(g.id)) warnings.push(`${g.id}: no minimal-pair or cloze items (form-only for now)`);
 
